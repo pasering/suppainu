@@ -10,20 +10,55 @@
 canvas{ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent; }
 html,body{overscroll-behavior-y:none}
 html.game-touch-active,html.game-touch-active body{overscroll-behavior:none;}
+
+/* Mobile-first single-play presentation */
+main{max-width:760px;padding:10px 10px 18px}
+header{margin-bottom:10px}
+.summary{gap:6px}.tile{min-width:86px;padding:7px 10px}.tile strong{font-size:18px}
+.layout{display:block}.side{display:none}.history{display:none}
+.stage{border-radius:18px;overflow:hidden}.stagebar{padding:9px 10px}.stagebar span{font-size:11px}.controls{width:100%;justify-content:flex-end;flex-wrap:wrap}
+.controls button{font-size:12px;padding:8px 10px}
+.flavorbar{padding:8px 10px}.flavorbar>strong{font-size:11px}
+footer{margin-top:10px}
+.result-overlay[hidden]{display:none!important}.result-overlay{position:fixed;inset:0;z-index:50;background:rgba(33,23,17,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.result-sheet{width:min(100%,420px);background:#fffaf3;border:1px solid #dfd2c5;border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.22);padding:14px}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.result-head h2{margin:0;font-size:18px}.iconbtn{width:36px;height:36px;border-radius:999px;padding:0;font-size:20px;line-height:1}
+.result-shot{width:100%;display:block;border-radius:16px;border:1px solid #e4d6c8;background:#f4e8d8;aspect-ratio:4/5;object-fit:cover}
+.result-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.chip{background:#f7ede2;border:1px solid #ead9c7;border-radius:12px;padding:8px 10px}.chip small{display:block;font-size:10px;color:#85756e}.chip strong{display:block;font-size:18px;line-height:1.3}
+.result-copy{font-size:12px;line-height:1.6;color:#6b5951;background:#fff4e9;border:1px solid #eedcca;border-radius:12px;padding:10px 12px;margin:0 0 10px;white-space:pre-line}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{min-height:42px;font-weight:700}.subactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sheetnote{font-size:10px;color:#85756e;line-height:1.55;margin-top:10px}
+@media(min-width:851px){main{max-width:860px}.stagebar span{font-size:12px}}
+
+.summary{display:none} .result-overlay{align-items:center;padding:8px;overflow:auto;overscroll-behavior:contain}
+.result-sheet{width:min(100%,420px);max-height:none;padding:10px;display:flex;flex-direction:column;gap:6px}
+.result-head{margin:0;justify-content:center}.result-head h2{font-size:15px}
+.result-shot{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px);align-self:center;object-fit:contain;aspect-ratio:4/5;-webkit-touch-callout:default;user-select:auto}
+.share-main{font-size:15px;min-height:44px;width:100%}.actions{gap:6px}.actions button{min-height:38px;padding:6px;font-size:12px}.sheetnote{margin:0;font-size:10px;line-height:1.35;min-height:28px}
+@media(max-height:480px){.result-overlay{align-items:flex-start}.result-shot{max-height:none;width:100%}}
 </style></head><body><main>
-<header><div><div class="eyebrow">SOFT SERVE WORKSHOP</div><h1>ソフトクリーム職人 <small style="font-size:12px;color:#85756e">Ver.8</small></h1><p>高く、美しく、崩さずに。あなたの腕で一本を仕上げよう。</p></div><div class="summary"><div class="tile"><small>累計売上利益</small><strong id="balance">¥0</strong></div><div class="tile"><small>最高得点</small><strong id="best">0.00</strong></div><div class="tile"><small>完成 / 挑戦</small><strong id="count">0 / 0</strong></div></div></header>
-<div class="layout"><div><div class="stage"><div class="flavorbar"><strong>フレーバー</strong><div class="flavors" id="flavors" role="group" aria-label="クリームの味"></div><span class="flavorhint" id="flavorhint">味を選んで巻き始めよう</span></div><canvas id="game" width="840" height="620" aria-label="ソフトクリームを巻くゲーム画面"></canvas><div class="stagebar"><span><span class="desktop-tip">左クリック長押しで抽出・離して完成　｜　コーンはマウスで移動</span><span class="touch-tip">コーンの下の方を長押しして抽出・そのまま動かし、指を離して完成</span></span><div class="controls"><button id="guide" aria-pressed="true">ガイド ON</button><button id="sound" aria-pressed="false">音 OFF</button><button class="primary" id="next">新しいコーン</button></div></div></div><div class="history" id="history"></div></div>
+<header><div><div class="eyebrow">SOFT SERVE WORKSHOP</div><h1>ソフトクリーム職人 <small style="font-size:12px;color:#85756e">Ver.10</small></h1><p>スマホで1本勝負。巻いて、仕上げて、結果をシェアしよう。</p></div><div class="summary"><div class="tile"><small>累計売上利益</small><strong id="balance">¥0</strong></div><div class="tile"><small>最高得点</small><strong id="best">0.00</strong></div><div class="tile"><small>完成 / 挑戦</small><strong id="count">0 / 0</strong></div></div></header>
+<div class="layout"><div><div class="stage"><div class="flavorbar"><strong>フレーバー</strong><div class="flavors" id="flavors" role="group" aria-label="クリームの味"></div><span class="flavorhint" id="flavorhint">味を選んで巻き始めよう</span></div><canvas id="game" width="840" height="620" aria-label="ソフトクリームを巻くゲーム画面"></canvas><div class="stagebar"><span><span class="desktop-tip">左クリック長押しで抽出・離して完成　｜　コーンはマウスで移動</span><span class="touch-tip">コーンの下の方を長押しして抽出・そのまま動かし、指を離して完成</span></span><div class="controls"><button id="guide" aria-pressed="true">ガイド ON</button><button id="sound" aria-pressed="false">音 OFF</button><button class="primary" id="next">やりなおし</button></div></div></div><div class="history" id="history"></div></div>
 <aside class="side"><section class="panel"><h2>現在のソフトクリーム</h2><div class="livegrid"><div class="stat"><small>高さ</small><strong id="height">0.0 <i>cm</i></strong></div><div class="stat"><small>抽出量</small><strong id="grams">0 <i>g</i></strong></div><div class="stat"><small>折り返し数</small><strong id="turns">0.00</strong></div><div class="stat"><small>弁償見込額</small><strong id="cost">¥0</strong></div></div><div class="riskline"><span>こぼれた量</span><b id="spilled">0.0 g</b></div><div class="riskline"><span>崩落危険度</span><b id="risktext">0%</b></div><div class="track"><div id="riskbar"></div></div><p class="hint" id="hint">点線にコーンを合わせ、底からゆっくり巻きましょう。</p></section>
 <section class="panel"><h2>品質チェック <span style="font-weight:400;color:#85756e;font-size:10px">各100点</span></h2><div id="metrics"></div></section>
 <section class="panel result"><h2>審査結果</h2><div id="result"><div class="resultbig" style="color:#a99b90">—</div><div class="resultsub">完成すると採点と利益が表示されます。</div></div></section>
-<section class="panel"><h2>巻き方のコツ</h2><p class="how"><b>①</b> ノズルの下で押し、底から少しずつ左右に動かす。<br><b>②</b> 左右にゆっくり往復しながら少しずつ下げる。<br><b>③</b> 上の巻きほど左右の幅を狭くする。<br><b>④</b> 中央で離して先端を仕上げる。</p><details><summary>採点・売上の仕組み</summary>一本のクリームを実際に折り重ね、コーン上の高さと6項目の品質を小数第2位まで計算。積み重ねの重心・接触面・急な操作・高さで崩落を判定します。完成品は品質と高さに応じて販売。材料費はコーン20円＋クリーム0.9円/g。崩落時は全材料費と清掃費30円を弁償します。ガイドは採点に影響しません。</details></section></aside></div><footer>記録はこのブラウザ内に保存されます。画面サイズに応じて操作範囲が変わります。</footer></main>
+<section class="panel"><h2>巻き方のコツ</h2><p class="how"><b>①</b> ノズルの下で押し、底から少しずつ左右に動かす。<br><b>②</b> 左右にゆっくり往復しながら少しずつ下げる。<br><b>③</b> 上の巻きほど左右の幅を狭くする。<br><b>④</b> 中央で離して先端を仕上げる。</p><details><summary>採点・売上の仕組み</summary>一本のクリームを実際に折り重ね、コーン上の高さと6項目の品質を小数第2位まで計算。積み重ねの重心・接触面・急な操作・高さで崩落を判定します。完成品は品質と高さに応じて販売。材料費はコーン20円＋クリーム0.9円/g。崩落時は全材料費と清掃費30円を弁償します。ガイドは採点に影響しません。</details></section></aside></div><footer>記録はこのブラウザ内に保存されます。画面サイズに応じて操作範囲が変わります。</footer><div id="resultOverlay" class="result-overlay" hidden>
+<div class="result-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="result-head"><h2 id="sheetTitle">今回の結果</h2></div>
+<img id="shareShot" class="result-shot" alt="今回作ったソフトクリームと成績の画像">
+<button id="shareNative" class="primary share-main">画像付きでSNSにシェア</button>
+<div class="actions"><button id="saveCard">画像を保存</button><button id="copyResult">投稿文をコピー</button></div>
+<div class="actions"><button id="shareX">X投稿画面を開く</button><button id="replay">もう1回あそぶ</button></div>
+<p class="sheetnote" id="shareStatus" aria-live="polite">共有先でXを選択。画像が渡らない場合は画像を保存し、X投稿画面で添付してください。</p>
+</div></div></main>
 <script>
 'use strict';
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);const W=840,H=620,NX=420,NY=126,BASE=NY+12,T=1.04,STEP=25,GRAMS=27,DT=1/60;
+const canvas=document.getElementById('game'),$=id=>document.getElementById(id);let ctx=canvas.getContext('2d');const W=840,H=620,NX=420,NY=126,BASE=NY+12,T=1.04,STEP=25,GRAMS=27,DT=1/60;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0, rms=a=>Math.sqrt(avg(a.map(v=>v*v))),yen=v=>(v<0?'−':'')+'¥'+Math.abs(Math.round(v)).toLocaleString('ja-JP');
 const names=['中心の揃い','巻き幅・先細り','層の間隔','巻きの均等さ','操作の滑らかさ','先端の仕上げ'];const weights=[.23,.23,.19,.15,.12,.08];
 $('metrics').innerHTML=names.map((n,i)=>`<div class="metric"><span>${n}</span><b id="m${i}">—</b><div class="track"><div id="b${i}"></div></div></div>`).join('');
 let record={best:0,balance:0,success:0,attempt:0,history:[]};try{record={...record,...JSON.parse(localStorage.getItem('softserve-v1')||'{}')}}catch(e){}
+const GAME_URL='https://pasering.github.io/suppainu/softunk.html';
+let lastResultURL='',lastResultBlob=null,lastResultMeta=null,queuedResult=null;
 const FLAVORS={
  vanilla:{name:'バニラ',label:'VANILLA',shadow:'#ad8d67',base:'#d9bd91',mid:'#efdbb4',light:'#fff2d5',shine:'#fff9e9',spec:'#fffdf4',bg:'#fff4db'},
  chocolate:{name:'チョコ',label:'CHOCOLATE',shadow:'#543027',base:'#794632',mid:'#a5684d',light:'#c58b6b',shine:'#d9a485',spec:'#eed0b6',bg:'#f0ddd0'},
@@ -32,8 +67,8 @@ const FLAVORS={
 };
 let flavorKey='vanilla';try{let key=localStorage.getItem('softserve-flavor');if(Object.hasOwn(FLAVORS,key))flavorKey=key}catch(e){}
 const flavor=()=>FLAVORS[flavorKey];
-function updateFlavors(){for(const b of $('flavors').children){b.setAttribute('aria-pressed',String(b.dataset.flavor===flavorKey));b.disabled=mode==='pour';}$('flavorhint').textContent=mode==='pour'?'抽出中は変更できません':mode==='ready'?'味を選んで巻き始めよう':'味を変更すると新しいコーンになります';}
-function initFlavors(){for(const [key,f] of Object.entries(FLAVORS)){let b=document.createElement('button');b.type='button';b.dataset.flavor=key;b.style.setProperty('--flavor-bg',f.bg);b.style.setProperty('--flavor-light',f.light);b.style.setProperty('--flavor-edge',f.base);let swatch=document.createElement('span');swatch.className='swatch';swatch.setAttribute('aria-hidden','true');b.append(swatch,document.createTextNode(f.name));b.onclick=()=>{if(mode==='pour'||key===flavorKey)return;flavorKey=key;try{localStorage.setItem('softserve-flavor',key)}catch(e){}if(mode==='done'||mode==='failed')reset();else updateFlavors();play(550,.06)};$('flavors').append(b)}updateFlavors()}
+function updateFlavors(){for(const b of $('flavors').children){b.setAttribute('aria-pressed',String(b.dataset.flavor===flavorKey));b.disabled=mode!=='ready';}$('flavorhint').textContent=mode==='pour'?'抽出中は変更できません':mode==='ready'?'味を選んで巻き始めよう':'味を変更すると新しいコーンになります';}
+function initFlavors(){for(const [key,f] of Object.entries(FLAVORS)){let b=document.createElement('button');b.type='button';b.dataset.flavor=key;b.style.setProperty('--flavor-bg',f.bg);b.style.setProperty('--flavor-light',f.light);b.style.setProperty('--flavor-edge',f.base);let swatch=document.createElement('span');swatch.className='swatch';swatch.setAttribute('aria-hidden','true');b.append(swatch,document.createTextNode(f.name));b.onclick=()=>{if(mode==='pour'||key===flavorKey)return;flavorKey=key;try{localStorage.setItem('softserve-flavor',key)}catch(e){}if(mode==='done'||mode==='failed')return;else updateFlavors();play(550,.06)};$('flavors').append(b)}updateFlavors()}
 let guide=true,sound=false,audio=null,mode='ready',cone={x:NX,y:BASE},mouse={x:NX,y:BASE},layers=[],samples=[],time=0,grams=0,risk=0,damage=0,spill=0,quality=[0,0,0,0,0,0],finalHeight=0,lastPoint=null,particles=[],collapseTime=0,reason='',tick=0,acc=0,frame=0,lastTs=0,pointer=null,score=0;
 let flowDrops=[],fx=null,prevRisk=0,prevMilestone=0,loose=[],fallSide=1;
 // A material strand, not a height field or a pre-shaped ice cream.
@@ -152,11 +187,93 @@ function sim(dt){if(mode!=='pour')return;simClock+=dt;
  if(pendingFinish){pendingFinish+=dt;if(pendingFinish>1.2){complete();return}}
 }
 function play(freq=440,dur=.1,type='sine'){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
-function reset(){nodes=[];feed=pendingFinish=totalTime=surfaceTop=peakHeight=peakCount=badTime=cutCount=simClock=settledCount=folds=lostNodes=0;cached=[];prevRisk=prevMilestone=0;flowDrops=[];loose=[];fx=null;mode='ready';pointer=null;layers=[];samples=[];time=grams=risk=damage=spill=score=0;quality=[0,0,0,0,0,0];lastPoint=null;particles=[];cone={x:NX,y:BASE};mouse={...cone};reason='';finalHeight=0;$('result').innerHTML='<div class="resultbig" style="color:#a99b90">—</div><div class="resultsub">完成すると採点と利益が表示されます。</div>';updateFlavors();updateUI()}
+
+function resultText(meta){
+ if(!meta)return '';
+ const headline=meta.failed?`${meta.flavor}で挑戦！ 崩落… ${meta.costText}弁償。`:`${meta.flavor}で ${meta.score.toFixed(2)}pt！ 評価${meta.rank} / 高さ${(meta.height/8).toFixed(1)}cm${meta.newBest?' NEW RECORD!':''}`;
+ return `${headline}
+#ソフトクリーム職人 #ブラウザゲーム
+${GAME_URL}`;
+}
+function makeCardBlob(){
+  if(!lastResultURL)return null;
+  const bin=atob(lastResultURL.split(',')[1]);
+  const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:'image/png'});
+}
+function productPicture(meta){
+ const shot=document.createElement('canvas');shot.width=840;shot.height=620;
+ const oldCtx=ctx;ctx=shot.getContext('2d');
+ try{
+  let g=ctx.createLinearGradient(0,0,0,620);g.addColorStop(0,flavor().bg);g.addColorStop(1,'#f1dfc8');ctx.fillStyle=g;ctx.fillRect(0,0,840,620);
+  if(meta.failed){
+   // Preserve the actual collapsed strands on the floor, after the animation.
+   ctx.fillStyle='#e6cdb0';ctx.fillRect(0,548,840,72);drawCone(cone.x,cone.y);
+   for(const p of loose){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);if(p.land)ctx.scale(1.1,.65);rope(p.pts,R*2);ctx.restore()}
+  }else{
+   // Fit the actual final strand and cone into a clean portrait area.
+   const kept=nodes.filter(p=>!p.lost&&!p.ground);
+   const x0=Math.min(cone.x-56,...kept.map(p=>cone.x+p.x-R-3)),x1=Math.max(cone.x+56,...kept.map(p=>cone.x+p.x+R+3));
+   const y0=Math.min(cone.y-15,...kept.map(p=>cone.y+p.y-R-8)),y1=cone.y+114;
+   const scale=Math.min(2.45,700/Math.max(1,x1-x0),520/Math.max(1,y1-y0));
+   ctx.save();ctx.translate(420,310);ctx.scale(scale,scale);ctx.translate(-(x0+x1)/2,-(y0+y1)/2);
+   drawCone(cone.x,cone.y);
+   try{drawCream(true)}finally{ctx.restore()}
+  }
+ }finally{ctx=oldCtx}
+ return shot;
+}
+function buildResultCard(meta){
+  const card=document.createElement('canvas');
+  card.width=1080;card.height=1350;
+  const c=card.getContext('2d');
+  const bg=c.createLinearGradient(0,0,0,card.height);bg.addColorStop(0,'#f8ecdd');bg.addColorStop(1,'#f2dfc9');c.fillStyle=bg;c.fillRect(0,0,card.width,card.height);
+  c.fillStyle='#fffaf3';c.strokeStyle='#decebf';c.lineWidth=4;c.beginPath();c.roundRect(48,48,984,1254,34);c.fill();c.stroke();
+  c.fillStyle='#9b5d4f';c.font='700 34px system-ui';c.fillText('SOFT SERVE WORKSHOP',92,115);
+  c.fillStyle='#433730';c.font='900 62px system-ui';c.fillText('ソフトクリーム職人',92,185);
+  c.font='500 26px system-ui';c.fillStyle='#7b6a62';c.fillText(meta.failed?'今回の挑戦は崩落しました':'今回の完成品',92,228);
+  c.fillStyle='#f3e4d1';c.strokeStyle='#e0cfbe';c.lineWidth=3;c.beginPath();c.roundRect(92,260,896,660,28);c.fill();c.stroke();
+  c.drawImage(productPicture(meta),120,280,840,620);
+  c.fillStyle='#fff4e8';c.strokeStyle='#ead8c4';c.lineWidth=2;
+  [[92,950,426,150],[562,950,426,150],[92,1120,426,120],[562,1120,426,120]].forEach(r=>{c.beginPath();c.roundRect(r[0],r[1],r[2],r[3],22);c.fill();c.stroke();});
+  c.fillStyle='#8b766d';c.font='700 24px system-ui';c.fillText('スコア',120,994);c.fillText('評価',590,994);c.fillText('フレーバー',120,1164);c.fillText(meta.failed?'弁償額':'収支',590,1164);
+  c.fillStyle=meta.failed?'#b34c49':'#3d3330';c.font='900 56px system-ui';c.fillText(meta.failed?'0.00 pt':`${meta.score.toFixed(2)} pt`,120,1065);
+  c.fillStyle='#3d3330';c.fillText(meta.rank,590,1065);
+  c.font='800 42px system-ui';c.fillText(meta.flavor,120,1212);c.fillStyle=(meta.failed||meta.profit<0)?'#b34c49':'#457c71';c.fillText(meta.failed?meta.costText:(meta.profit>=0?'+':'')+meta.profitText,590,1212);
+  c.fillStyle='#7b6a62';c.font='500 26px system-ui';
+  const lines=(meta.failed?`材料費 ${meta.matCostText} / 清掃費 ¥30\n${meta.message}`:`品質 ${meta.quality.toFixed(2)} / 100   高さ ${(meta.height/8).toFixed(1)}cm\n販売 ${meta.saleText} / 原価 ${meta.matCostText}`).split('\n');
+  lines.forEach((line,i)=>c.fillText(line,92,1262+i*31,896));
+  c.fillStyle='#9b5d4f';c.font='700 20px system-ui';c.fillText('#ソフトクリーム職人  #ブラウザゲーム',92,1333);
+  return card.toDataURL('image/png');
+}
+function showResultOverlay(meta){
+ lastResultMeta=meta;lastResultURL=buildResultCard(meta);lastResultBlob=makeCardBlob();
+ $('shareShot').src=lastResultURL;$('shareStatus').textContent='共有先でXを選択。画像が渡らない場合は画像を保存し、X投稿画面で添付してください。';
+ $('resultOverlay').hidden=false;document.body.style.overflow='hidden';
+}
+function hideResultOverlay(){$('resultOverlay').hidden=true;document.body.style.overflow='';}
+function status(msg){$('shareStatus').textContent=msg;}
+async function shareNative(){
+ if(!lastResultMeta||!lastResultBlob)return;
+ const text=resultText(lastResultMeta);
+ try{
+  const files=[new File([lastResultBlob],'softcream-result.png',{type:'image/png'})];
+  if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({files}))){
+   await navigator.share({text,files});
+   status('投稿先で画像と投稿文が入っているか確認してください。');return;
+  }
+ }catch(e){if(e.name==='AbortError')return;}
+ status('このブラウザでは画像付き共有が使えません。画像を保存し、X投稿画面で添付してください。');
+}
+function shareX(){if(!lastResultMeta)return;const url='https://x.com/intent/tweet?text='+encodeURIComponent(resultText(lastResultMeta));status('保存した結果画像をXの投稿画面で添付してください。');window.open(url,'_blank','noopener');}
+function saveCard(){if(!lastResultURL)return;const a=document.createElement('a');a.href=lastResultURL;a.download='softcream-result.png';document.body.append(a);a.click();a.remove();status('画像を保存できない場合は、結果画像を長押しして保存してください。');}
+async function copyResultText(){if(!lastResultMeta)return;const text=resultText(lastResultMeta);try{await navigator.clipboard.writeText(text);status('投稿文をコピーしました。');}catch(e){window.prompt('投稿文をコピーしてください',text);}}
+
+function reset(){queuedResult=null;lastResultMeta=null;lastResultBlob=null;lastResultURL='';hideResultOverlay();nodes=[];feed=pendingFinish=totalTime=surfaceTop=peakHeight=peakCount=badTime=cutCount=simClock=settledCount=folds=lostNodes=0;cached=[];prevRisk=prevMilestone=0;flowDrops=[];loose=[];fx=null;mode='ready';pointer=null;layers=[];samples=[];time=grams=risk=damage=spill=score=0;quality=[0,0,0,0,0,0];lastPoint=null;particles=[];cone={x:NX,y:BASE};mouse={...cone};reason='';finalHeight=0;$('result').innerHTML='<div class="resultbig" style="color:#a99b90">—</div><div class="resultsub">完成すると採点と利益が表示されます。</div>';updateFlavors();updateUI()}
 function begin(){if(mode!=='ready')return;if(Math.abs(cone.x-NX)>55||Math.abs(cone.y-BASE)>25){reason='ノズル直下の開始位置に合わせてください';return}mode='pour';updateFlavors();reason='';record.attempt++;updateRecord();play(480,.08)}
 function finish(){if(mode!=='pour'||pendingFinish)return;pendingFinish=DT;}
-function complete(){if(mode!=='pour')return;if(calcHeight()<4||time<.30){collapse('クリームが少なすぎます');return}let ls=getLayers();finalHeight=calcHeight(ls);quality=estimate(ls,true);let q=quality.reduce((s,v,i)=>s+v*weights[i],0);let lengthScore=Math.pow(finalHeight/20.5,.90)*115;let multiplier=(.12+.88*Math.pow(q/100,1.65))*(.35+.65*Math.pow(quality[1]/100,1.35));score=Math.max(0,lengthScore*multiplier*(1-Math.min(.8,spill/Math.max(1,grams))));let sale=Math.round(90+score*.57);let profit=sale-matCost();mode='done';updateFlavors();let drop=Math.min(25,435-cone.y);cone.y+=drop;for(let p of nodes)if(p.lost||p.ground){p.y-=drop;p.py-=drop}record.success++;let newBest=score>record.best;record.best=Math.max(record.best,score);record.balance+=profit;let rank=q>=95?'匠':q>=85?'S':q>=72?'A':q>=56?'B':q>=40?'C':'D';$('result').innerHTML=`<div class="resultbig">${score.toFixed(2)} <small>pt</small></div><div class="resultsub">${flavor().name}　品質 ${q.toFixed(2)} / 100　評価 ${rank}<br>販売 ${yen(sale)} ／ 原価 ${yen(matCost())}</div><div class="profit ${profit<0?'bad':''}">${profit>=0?'+':''}${yen(profit)} 利益</div>`;saveHistory(flavor().name+' '+score.toFixed(2)+'pt '+(profit>=0?'+':'')+yen(profit));fx={kind:'win',start:performance.now(),duration:score>=750?3500:2200,newBest,rank,q,score};fanfare(score,newBest)}
-function collapse(msg){if(mode!=='pour')return;let ls=getLayers();finalHeight=calcHeight(ls);quality=estimate(ls,true);mode='failed';updateFlavors();risk=100;reason=msg;collapseTime=performance.now();particles=[];loose=[];fallSide=avg(cached.map(p=>p.x))>=0?1:-1;for(let i=0;i<nodes.length;i+=12){let a=nodes.slice(i,i+12).filter(p=>!p.ground);if(!a.length)continue;let cx=avg(a.map(p=>p.x)),cy=avg(a.map(p=>p.y));loose.push({x:cone.x+cx,y:cone.y+cy,vx:fallSide*(25+Math.max(0,-cy)*.3)+(Math.random()-.5)*30,vy:15,rot:0,vr:fallSide*.7,pts:a.map(p=>({x:p.x-cx,y:p.y-cy})),land:false})}fx={kind:'lose',start:performance.now(),duration:1800};let cost=matCost()+30;record.balance-=cost;$('result').innerHTML=`<div class="resultbig bad">崩落 <small>0.00 pt</small></div><div class="resultsub">${msg}<br>材料費 ${yen(matCost())} ／ 清掃費 ¥30</div><div class="profit bad">−${yen(cost)} 弁償</div>`;saveHistory(flavor().name+' 崩落 −'+yen(cost));play(125,.32,'triangle')}
+function complete(){if(mode!=='pour')return;if(calcHeight()<4||time<.30){collapse('クリームが少なすぎます');return}let ls=getLayers();finalHeight=calcHeight(ls);quality=estimate(ls,true);let q=quality.reduce((s,v,i)=>s+v*weights[i],0);let lengthScore=Math.pow(finalHeight/20.5,.90)*115;let multiplier=(.12+.88*Math.pow(q/100,1.65))*(.35+.65*Math.pow(quality[1]/100,1.35));score=Math.max(0,lengthScore*multiplier*(1-Math.min(.8,spill/Math.max(1,grams))));let sale=Math.round(90+score*.57);let profit=sale-matCost();mode='done';updateFlavors();let drop=Math.min(25,435-cone.y);cone.y+=drop;for(let p of nodes)if(p.lost||p.ground){p.y-=drop;p.py-=drop}record.success++;let newBest=score>record.best;record.best=Math.max(record.best,score);record.balance+=profit;let rank=q>=95?'匠':q>=85?'S':q>=72?'A':q>=56?'B':q>=40?'C':'D';$('result').innerHTML=`<div class="resultbig">${score.toFixed(2)} <small>pt</small></div><div class="resultsub">${flavor().name}　品質 ${q.toFixed(2)} / 100　評価 ${rank}<br>販売 ${yen(sale)} ／ 原価 ${yen(matCost())}</div><div class="profit ${profit<0?'bad':''}">${profit>=0?'+':''}${yen(profit)} 利益</div>`;saveHistory(flavor().name+' '+score.toFixed(2)+'pt '+(profit>=0?'+':'')+yen(profit));fx={kind:'win',start:performance.now(),duration:score>=750?3500:2200,newBest,rank,q,score};queuedResult=({failed:false,flavor:flavor().name,score,rank,quality:q,height:finalHeight,sale,profit,newBest,saleText:yen(sale),profitText:yen(profit),matCostText:yen(matCost())});fanfare(score,newBest)}
+function collapse(msg){if(mode!=='pour')return;let ls=getLayers();finalHeight=calcHeight(ls);quality=estimate(ls,true);mode='failed';updateFlavors();risk=100;reason=msg;collapseTime=performance.now();particles=[];loose=[];fallSide=avg(cached.map(p=>p.x))>=0?1:-1;for(let i=0;i<nodes.length;i+=12){let a=nodes.slice(i,i+12).filter(p=>!p.ground);if(!a.length)continue;let cx=avg(a.map(p=>p.x)),cy=avg(a.map(p=>p.y));loose.push({x:cone.x+cx,y:cone.y+cy,vx:fallSide*(25+Math.max(0,-cy)*.3)+(Math.random()-.5)*30,vy:15,rot:0,vr:fallSide*.7,pts:a.map(p=>({x:p.x-cx,y:p.y-cy})),land:false})}fx={kind:'lose',start:performance.now(),duration:1800};let cost=matCost()+30;record.balance-=cost;$('result').innerHTML=`<div class="resultbig bad">崩落 <small>0.00 pt</small></div><div class="resultsub">${msg}<br>材料費 ${yen(matCost())} ／ 清掃費 ¥30</div><div class="profit bad">−${yen(cost)} 弁償</div>`;saveHistory(flavor().name+' 崩落 −'+yen(cost));queuedResult=({failed:true,flavor:flavor().name,rank:'崩落',quality:0,height:finalHeight,score:0,profit:-cost,costText:yen(cost),profitText:yen(-cost),matCostText:yen(matCost()),message:msg});play(125,.32,'triangle')}
 function saveHistory(s){record.history.unshift(s);record.history=record.history.slice(0,7);updateRecord();try{localStorage.setItem('softserve-v1',JSON.stringify(record))}catch(e){}}
 function updateRecord(){$('balance').textContent=yen(record.balance);$('balance').classList.toggle('bad',record.balance<0);$('best').textContent=record.best.toFixed(2);$('count').textContent=record.success+' / '+record.attempt;$('history').replaceChildren(...record.history.map(t=>{let s=document.createElement('span');s.textContent=t;return s}))}
 function updateUI(){let h=(mode==='done'||mode==='failed')?finalHeight:calcHeight();$('height').innerHTML=(h/8).toFixed(1)+' <i>cm</i>';$('grams').innerHTML=Math.round(grams)+' <i>g</i>';$('turns').textContent=String(folds);$('cost').textContent=yen(grams?matCost()+30:0);$('spilled').textContent=spill.toFixed(1)+' g';$('risktext').textContent=Math.round(Math.min(100,risk))+'%';$('riskbar').style.width=Math.min(100,risk)+'%';$('riskbar').style.background=risk>75?'#bf524b':risk>45?'#c69a48':'#457c71';$('hint').textContent=mode==='ready'?(reason||'点線にコーンを合わせ、底からゆっくり巻きましょう。'):mode==='done'?'完成！ 新しいコーンで次の挑戦へ。':mode==='failed'?reason+'。新しいコーンで再挑戦。':reason;quality.forEach((v,i)=>{$('m'+i).textContent=mode==='ready'?'—':v.toFixed(1);$('b'+i).style.width=v+'%';$('b'+i).style.background=v>=70?'#528778':v>=40?'#c69a48':'#bf524b'})}
@@ -171,10 +288,10 @@ function rope(pts,width=24,shadow=true){if(!pts.length)return;let f=flavor();ctx
   smoothPath(pts);ctx.lineWidth=width;ctx.strokeStyle=f.base;ctx.stroke();smoothPath(pts,0,-1.8);ctx.lineWidth=width*.84;ctx.strokeStyle=f.mid;ctx.stroke();smoothPath(pts,-1,-3.2);ctx.lineWidth=width*.65;ctx.strokeStyle=f.light;ctx.stroke();smoothPath(pts,-1.4,-5.2);ctx.lineWidth=width*.32;ctx.strokeStyle=f.shine;ctx.stroke();smoothPath(pts,-2,-6.6);ctx.lineWidth=width*.12;ctx.strokeStyle=f.spec;ctx.stroke();ctx.restore()}
 // Paint the actual strand, in order, with its folds visible. No synthetic rings.
 function strandPaths(filter,anchor=false){let out=[],part=[];for(let p of nodes){if(p.broken||!filter(p)){if(part.length)out.push(part);part=[]}if(filter(p))part.push({x:cone.x+p.x,y:cone.y+p.y})}if(anchor&&part.length&&!nodes.at(-1)?.lost)part.push({x:NX,y:NY});if(part.length)out.push(part);return out}
-function drawCream(){if(mode==='failed')return;let x=cone.x,y=cone.y;
+function drawCream(productOnly=false){if(mode==='failed')return;let x=cone.x,y=cone.y;
  function paint(paths){for(let path of paths){rope(path,R*2)}}
  // Actual exterior material can fall beside the cone, never through its wall.
- paint(strandPaths(p=>!p.inside && (p.y>0||p.lost)));
+ if(!productOnly)paint(strandPaths(p=>!p.inside && (p.y>0||p.lost)));
  ctx.save();ctx.beginPath();ctx.rect(0,0,W,y+1);ctx.clip();paint(strandPaths(p=>!p.lost,mode==='pour'&&!pendingFinish));ctx.restore();
  ctx.save();ctx.beginPath();ctx.moveTo(x-44,y-1);ctx.lineTo(x+44,y-1);ctx.lineTo(x+3,y+96);ctx.lineTo(x-3,y+96);ctx.closePath();ctx.clip();paint(strandPaths(p=>!p.lost && (p.inside||p.y<0),mode==='pour'&&!pendingFinish));ctx.restore();
  ctx.save();ctx.beginPath();ctx.moveTo(x-49,y+1);ctx.quadraticCurveTo(x,y+17,x+49,y+1);ctx.strokeStyle='#c58b50';ctx.lineWidth=3;ctx.stroke();ctx.restore();
@@ -186,9 +303,9 @@ function effect(now){if(!fx)return;let age=now-fx.start,t=age/fx.duration;if(t>=
  let scale=1+Math.max(0,.22-age/1000)*2;ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.shadowColor=peak?'#ff4fd8':'#ffb52d';ctx.shadowBlur=22;ctx.fillStyle='#382218ed';ctx.strokeStyle=peak?'#ff9eea':'#ffd96c';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-238,-91,476,178,18);ctx.fill();ctx.stroke();ctx.shadowBlur=0;text(peak?'超絶職人！！':epic?'激アツ！ GREAT!!':'完成！ SUCCESS',0,-49,epic?31:25,'#fff2a5','center',900);text(fx.newBest?'NEW RECORD':'RANK '+fx.rank,0,-15,16,'#ffd26b','center',800);ctx.font='900 59px system-ui';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#8c4e1b';let sc=(fx.score*Math.min(1,age/600)).toFixed(2);ctx.strokeText(sc,0,48);ctx.fillStyle='#fff5b0';ctx.fillText(sc,0,48);text('POINTS',0,70,12,'#fff','center',800);
  }else if(fx.kind==='lose'){ctx.globalAlpha=fade*.35;ctx.fillStyle='#bd2222';ctx.fillRect(0,0,W,H);ctx.globalAlpha=fade;ctx.translate(Math.sin(age/21)*6*(1-t),0);ctx.fillStyle='#401c20e8';ctx.fillRect(0,210,W,115);text('崩 落 ！！',W/2,260,48,'#ffb9a5','center',900);text('弁償  '+yen(matCost()+30),W/2,300,23,'#fff1de','center',800)}else{ctx.globalAlpha=fade;let message=fx.turns+' 巻き突破！';ctx.shadowColor='#e2a937';ctx.shadowBlur=14;text(message,420,205-30*t,30,'#a55f24','center',900)}ctx.restore()}
 function drawGuide(){if(!guide||!['ready','pour'].includes(mode))return;let start=mode==='ready'?{x:NX,y:BASE}:guideAt(time);ctx.save();ctx.setLineDash([4,7]);ctx.strokeStyle='#538b7d88';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=36;i++){let p=guideAt(time+i*.025);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}if(mode==='pour')ctx.stroke();ctx.setLineDash([5,4]);ellipse(start.x,start.y,14,14,null,'#477f70');ctx.restore();ellipse(start.x,start.y,3,3,'#477f70');text(mode==='ready'?'ここからスタート':'次の目安',start.x+38,start.y+5,11,'#477f70')}
-function draw(now){background();if(mode==='failed'){drawCone(cone.x,cone.y,.06*Math.sin(now/90)*Math.max(0,1-(now-collapseTime)/1000));for(let p of loose){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);if(p.land)ctx.scale(1.1,.65);rope(p.pts,R*2);ctx.restore()}}else{drawCone(cone.x,cone.y);drawCream();drawStream(now)}for(let p of flowDrops)ellipse(p.x,p.y,p.r,p.r*1.4,flavor().light,flavor().base);drawGuide();if(mode==='ready'){round(228,483,384,47,12,'#fff9eddd','#d6c2aa');text(matchMedia('(pointer:coarse)').matches?'コーンの下を長押しして巻き始める':'コーンを合わせ、クリック長押しで巻き始める',420,512,15,'#6e594c','center',700)}else if(mode==='done'||mode==='failed'){round(245,24,350,55,12,mode==='done'?'#fff9ec':'#fbe4dd','#d7c0a5');text(mode==='done'?'完成  '+score.toFixed(2)+' pt':'崩落！  '+yen(matCost()+30)+' 弁償',420,58,21,mode==='done'?'#477f70':'#b34c49','center',800)}else{round(640,24,174,54,10,'#fff8ec','#d8c4ac');text('抽出中  '+totalTime.toFixed(2)+' 秒',727,45,12,'#a94e52','center',700);text('離すと完成',727,63,11,'#85756e','center')}
+function draw(now){background();if(mode==='failed'){drawCone(cone.x,cone.y,.06*Math.sin(now/90)*Math.max(0,1-(now-collapseTime)/1000));for(let p of loose){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);if(p.land)ctx.scale(1.1,.65);rope(p.pts,R*2);ctx.restore()}}else{drawCone(cone.x,cone.y);drawCream();drawStream(now)}for(let p of flowDrops)ellipse(p.x,p.y,p.r,p.r*1.4,flavor().light,flavor().base);drawGuide();if(mode==='ready'){round(228,483,384,47,12,'#fff9eddd','#d6c2aa');text(matchMedia('(pointer:coarse)').matches?'コーンの下を長押しして巻き始める':'コーンを合わせ、クリック長押しで巻き始める',420,512,15,'#6e594c','center',700)}else if(mode==='done'||mode==='failed'){round(245,24,350,55,12,mode==='done'?'#fff9ec':'#fbe4dd','#d7c0a5');text(mode==='done'?'完成  '+score.toFixed(2)+' pt':'崩落！  '+yen(matCost()+30)+' 弁償',420,58,21,mode==='done'?'#477f70':'#b34c49','center',800)}else{round(640,24,174,54,10,'#fff8ec','#d8c4ac');text('抽出中',727,45,12,'#a94e52','center',700);text('離すと完成',727,63,11,'#85756e','center')}
 if(mode==='pour'&&risk>75){ctx.strokeStyle=`rgba(180,65,60,${.20+.14*Math.sin(now/100)})`;ctx.lineWidth=10;ctx.strokeRect(5,5,W-10,H-10);round(265,420,310,47,8,'#501e21de','#ff9264');text('危険！ 崩落寸前',420,451,23,'#ffda94','center',900)} effect(now); }
-function loop(ts){let dt=Math.min(.10,(ts-(lastTs||ts))/1000);lastTs=ts;acc+=dt;while(acc>=DT){sim(DT);for(let p of flowDrops){p.vy+=DT*720;p.y+=p.vy*DT;p.x+=p.vx*DT}flowDrops=flowDrops.filter(p=>p.y<570);if(mode==='failed'){for(let p of loose){if(p.land)continue;p.vy+=DT*680;p.x+=p.vx*DT;p.y+=p.vy*DT;p.rot+=p.vr*DT;if(p.y>538){p.y=538;p.land=true}}for(let p of particles){p.vy+=DT*490;p.x+=p.vx*DT;p.y+=p.vy*DT;if(p.y>545){p.y=545;p.vy*= -.22;p.vx*=.72}}}acc-=DT}draw(ts);if(ts-tick>85){updateUI();tick=ts}requestAnimationFrame(loop)}
+function loop(ts){let dt=Math.min(.10,(ts-(lastTs||ts))/1000);lastTs=ts;acc+=dt;while(acc>=DT){sim(DT);for(let p of flowDrops){p.vy+=DT*720;p.y+=p.vy*DT;p.x+=p.vx*DT}flowDrops=flowDrops.filter(p=>p.y<570);if(mode==='failed'){for(let p of loose){if(p.land)continue;p.vy+=DT*680;p.x+=p.vx*DT;p.y+=p.vy*DT;p.rot+=p.vr*DT;if(p.y>538){p.y=538;p.land=true}}for(let p of particles){p.vy+=DT*490;p.x+=p.vx*DT;p.y+=p.vy*DT;if(p.y>545){p.y=545;p.vy*= -.22;p.vx*=.72}}}acc-=DT}draw(ts);if(queuedResult&&!fx){const meta=queuedResult;queuedResult=null;showResultOverlay(meta)}if(ts-tick>85){updateUI();tick=ts}requestAnimationFrame(loop)}
 let gripX=0,gripY=0;
 function rawPosition(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,scale:W/r.width};}
 function startGrip(e){gripX=gripY=0;if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;let p=rawPosition(e),dx=p.x-cone.x,dy=p.y-cone.y;let tolerance=14*p.scale;let halfWidth=Math.max(5,50*(1-clamp(dy,0,106)/106));if(dy>=-tolerance&&dy<=108+tolerance&&Math.abs(dx)<=halfWidth+tolerance){gripX=dx;gripY=dy;}}
@@ -206,7 +323,7 @@ function releaseTouch(){activeTouch=null;document.documentElement.classList.remo
 canvas.addEventListener('touchstart',e=>{
   stopGesture(e);
   if(activeTouch!==null||pointer!==null||pendingFinish||!e.changedTouches.length)return;
-  if(mode==='done'||mode==='failed')reset();
+  if(mode==='done'||mode==='failed')return;
   const t=e.changedTouches[0],p=asTouch(t);
   activeTouch=t.identifier;document.documentElement.classList.add('game-touch-active');
   startGrip(p);position(p);begin();
@@ -233,11 +350,11 @@ for(const type of ['gesturestart','gesturechange','gestureend','contextmenu']){
 }
 function skipPointer(e){return activeTouch!==null||(nativeTouch&&e.pointerType==='touch');}
 canvas.addEventListener('pointermove',e=>{if(skipPointer(e))return;if(pointer!==null&&e.pointerId!==pointer)return;if(pointer===null){if(e.pointerType==='touch'||e.pointerType==='pen')return;gripX=gripY=0;}position(e)});
-canvas.addEventListener('pointerdown',e=>{if(skipPointer(e)||e.button!==0||pointer!==null||pendingFinish)return;stopGesture(e);if(mode==='done'||mode==='failed')reset();startGrip(e);position(e);begin();if(mode==='pour'){pointer=e.pointerId;try{canvas.setPointerCapture(e.pointerId)}catch(_){}}});
+canvas.addEventListener('pointerdown',e=>{if(skipPointer(e)||e.button!==0||pointer!==null||pendingFinish)return;stopGesture(e);if(mode==='done'||mode==='failed')return;startGrip(e);position(e);begin();if(mode==='pour'){pointer=e.pointerId;try{canvas.setPointerCapture(e.pointerId)}catch(_){}}});
 canvas.addEventListener('pointerup',e=>{if(skipPointer(e)||e.pointerId!==pointer)return;position(e);pointer=null;gripX=gripY=0;finish()});
 function endPointer(e){if(e.pointerId!==pointer)return;pointer=null;gripX=gripY=0;finish();}
 canvas.addEventListener('pointercancel',endPointer);canvas.addEventListener('lostpointercapture',endPointer);
 function endInput(){if(mode==='pour')finish();pointer=null;releaseTouch();}
 window.addEventListener('blur',endInput);window.addEventListener('pagehide',endInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)endInput()});
-$('guide').onclick=()=>{guide=!guide;$('guide').textContent='ガイド '+(guide?'ON':'OFF');$('guide').setAttribute('aria-pressed',guide)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',sound);play(500,.1)};$('next').onclick=()=>{if(mode==='pour')collapse('抽出を中断しました');else reset()};window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pour'){collapse('抽出を中断しました');pointer=null;releaseTouch()}});initFlavors();updateRecord();reset();requestAnimationFrame(loop);
+$('guide').onclick=()=>{guide=!guide;$('guide').textContent='ガイド '+(guide?'ON':'OFF');$('guide').setAttribute('aria-pressed',guide)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',sound);play(500,.1)};$('next').onclick=()=>{if(mode==='ready')reset()};$('shareX').onclick=shareX;$('shareNative').onclick=shareNative;$('saveCard').onclick=saveCard;$('copyResult').onclick=copyResultText;$('replay').onclick=()=>reset();window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pour'){collapse('抽出を中断しました');pointer=null;releaseTouch()}});initFlavors();updateRecord();reset();requestAnimationFrame(loop);
 </script></body></html>
