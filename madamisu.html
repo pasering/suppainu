@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>無限マダミス | AIシナリオ制作＆オンラインプレイ</title>
+<title>無限マダミス | AIで作る・みんなで遊ぶ</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1018;--panel:#151c28;--panel2:#1b2533;--line:#344052;--text:#f2f3f6;--muted:#a1afc0;--accent:#dcb783;--accent2:#f0d4a5;--blue:#9dc7da;--bad:#efa5a4;--good:#9fd2ae;--shadow:0 12px 35px #0005}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% -10%,#273347 0%,#101725 42%,#0c1018 78%);color:var(--text);font-family:system-ui,-apple-system,'Noto Sans JP','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;font-size:14px;line-height:1.7}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:var(--accent2)}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(480px,1fr) 285px;gap:0}.sidebar{border-right:1px solid var(--line);background:#111823dd;min-height:100vh;padding:22px 15px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:2.5px;font-weight:700;color:var(--accent);line-height:1.1;padding:8px 12px}.brand small{display:block;font-family:inherit;font-size:10px;font-weight:400;letter-spacing:2px;color:var(--muted);margin-top:10px}.sidecap{font-size:11px;color:var(--muted);letter-spacing:1.8px;padding:23px 11px 10px}.nav{display:grid;gap:5px}.nav button{color:var(--muted);background:transparent;border:1px solid transparent;display:flex;gap:10px;align-items:center;text-align:left;border-radius:11px;padding:12px 10px;width:100%}.nav button:hover{background:#263247;color:white}.nav button.active{background:#3e3b3c;border:1px solid #79654a;color:#ffdfac}.navnum{font-size:11px;width:25px;height:25px;flex:none;display:grid;place-items:center;border:1px solid #59616a;border-radius:50%}.nav button.active .navnum{border-color:var(--accent)}.sidebottom{padding:22px 10px 15px;border-top:1px solid #394252;margin-top:22px;color:var(--muted);font-size:12px}.sidebottom button{margin-top:12px;width:100%}.main{padding:32px clamp(22px,4vw,62px) 70px;min-width:0;max-width:1150px;width:100%;margin:auto}.right{padding:28px 19px;border-left:1px solid var(--line);background:#111823dd;position:sticky;top:0;height:100vh;overflow:auto}.eyebrow{letter-spacing:2px;color:var(--accent);font-size:11px;font-weight:700}.headline{font-family:Georgia,'Noto Serif JP',serif;font-size:clamp(26px,2.8vw,40px);line-height:1.35;letter-spacing:.5px;margin:10px 0 12px}.lead{color:var(--muted);font-size:14px;max-width:790px;margin-bottom:28px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:5px 11px}.status{color:var(--good);font-size:12px}.panel{background:linear-gradient(155deg,#1a2433,#151d28);border:1px solid #344356;border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}.panel h2{font-size:17px;margin:0 0 13px;font-weight:650}.panel h3{font-size:14px;margin:0 0 8px}.panel p{margin:5px 0;color:var(--muted)}.field{margin:0 0 18px}.field:last-child{margin-bottom:0}.field label,.field>span{display:block;color:#f6ebdc;font-size:13px;font-weight:600;margin-bottom:7px}.hint{font-size:12px;color:var(--muted);margin:4px 0 8px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}input[type=text],input[type=number],select,textarea{display:block;background:#0d1420;border:1px solid #485366;color:var(--text);border-radius:9px;padding:10px 12px;width:100%;min-width:0;transition:border-color .15s}textarea{resize:vertical;min-height:84px}input:focus,textarea:focus,select:focus{border-color:#dcb783}::placeholder{color:#78889c}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 18px}.sectionhead p{margin:0;color:var(--muted)}.btn{border:1px solid #637086;background:#273449;color:#fff;border-radius:9px;padding:10px 15px;font-weight:600;transition:background .12s}.btn:hover{background:#364960}.btn.primary{background:#b48c56;border-color:#ddb780;color:#151719}.btn.primary:hover{background:#d4a668}.btn.ghost{background:#101825;color:#d5dfed}.btn.danger{border-color:#9d6261;color:#f3b4ae;background:#362428}.btn.small{padding:6px 10px;font-size:12px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{display:flex;justify-content:space-between;gap:10px;align-items:center}.stagefooter{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:23px}.entrylayout{display:grid;grid-template-columns:minmax(210px, .8fr) minmax(0,1.2fr);gap:15px}.entrylist{display:grid;align-content:start;gap:9px;min-width:0}.entry{padding:12px;border:1px solid #425166;background:#121a27;border-radius:11px;cursor:pointer;text-align:left;color:var(--text);width:100%}.entry:hover{border-color:#8c9eaa}.entry.active{border-color:#dfb981;background:#3c3430}.entry b{display:block;font-size:13px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entry small{display:block;color:var(--muted)}.empty{padding:24px;border:1px dashed #546174;border-radius:11px;color:var(--muted);text-align:center}.tag{display:inline-block;background:#303e52;border:1px solid #475a71;color:#d3dfed;padding:2px 8px;border-radius:999px;font-size:11px;margin:2px 4px 2px 0}.tag.truth{background:#47373d;color:#f7c3bd;border-color:#80565b}.tag.evidence{background:#33493d;color:#bde7c8;border-color:#506d59}.info{padding:12px 14px;border-left:3px solid #bc9b69;background:#242b36;color:#e3d9c9;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:12px}.tip{color:var(--muted);font-size:12px;margin-top:14px}.righttitle{color:#e9d5b6;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:12px}.bigscore{font-family:Georgia,serif;font-size:42px;color:var(--accent);line-height:1.1}.bar{height:7px;background:#303a49;border-radius:20px;overflow:hidden;margin:12px 0 8px}.bar b{display:block;height:100%;background:linear-gradient(90deg,#b48c56,#e1c394);border-radius:20px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#1b2533;padding:13px;border-radius:9px}.stat b{display:block;font-size:22px;color:#e0cfb4}.stat small{font-size:11px;color:var(--muted)}.checklist{margin:0;padding:0;list-style:none}.checklist li{padding:10px 0;border-bottom:1px solid #344052;font-size:12px;color:var(--muted)}.checklist li b{color:var(--text)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d5ac64;margin-right:8px}.dot.ok{background:#9fd2ae}.dot.err{background:#e5aaa8}.toggleline{display:flex;gap:10px;align-items:center;margin-bottom:9px;color:var(--muted);font-size:12px}.toggleline input{accent-color:#dcb783}.graphwrap{background:#0f1723;border:1px solid #38485a;border-radius:14px;padding:10px;overflow:auto}.graph{width:100%;height:auto;min-width:300px}.graph text{font:13px system-ui,sans-serif;fill:#e8ebef;pointer-events:none}.graph line{stroke:#7d90a7;stroke-width:2}.graph line.secret{stroke:#d5a06d;stroke-dasharray:6 5}.graph circle{fill:#293749;stroke:#9db6c6;stroke-width:2}.graph circle.culprit{stroke:#edb09f;stroke-width:3}.graph .label{font-size:11px;fill:#e9d0a8}.timeline{border-left:2px solid #5f6670;margin:15px 0 0 10px;padding:0 0 0 19px}.eventblock{position:relative;margin:0 0 12px;border:1px solid #3e4c5f;border-radius:11px;background:#131c29;padding:12px}.eventblock:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#d0ab73;left:-25px;top:18px}.eventblock.claim:before{background:#8fb9d1}.eventblock.active{border-color:#d1ad75}.eventblock header{display:flex;gap:9px;align-items:center;justify-content:space-between}.eventblock strong{font-size:14px}.eventblock .smalltext{font-size:12px;color:var(--muted)}.eventblock p{margin:6px 0}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.choices{display:flex;flex-wrap:wrap;gap:6px}.choices label{display:flex;gap:5px;align-items:center;padding:5px 9px;border:1px solid #4d5b68;border-radius:8px;color:#d1dce9;font-size:12px;cursor:pointer}.choices input{accent-color:#dcb783}.exportpreview{height:340px;min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.6;white-space:pre;resize:vertical}.audit-item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #354355}.audit-item .mark{font-weight:bold;font-size:17px;width:23px;flex:none}.audit-item.good .mark{color:var(--good)}.audit-item.warn .mark{color:#e4c082}.audit-item.bad .mark{color:var(--bad)}.audit-item strong{font-size:13px}.audit-item p{font-size:12px;color:var(--muted);margin:1px 0}.notice{border:1px solid #5c6255;background:#2c312b;padding:13px 15px;border-radius:10px;color:#e5dec9;font-size:12px;margin-bottom:16px}.logo-sub{color:var(--muted);font-size:12px;padding:0 12px}.kbd{background:#26364a;border:1px solid #4a5868;padding:1px 5px;border-radius:4px;font-size:11px}.counts{color:var(--muted);font-size:12px}.screen-only{}.sep{border:0;border-top:1px solid #344052;margin:21px 0}.hide{display:none}.linkbtn{color:#e7c594;background:none;border:0;padding:3px;text-decoration:underline;text-underline-offset:3px}.saveflash{animation:pop .5s}@keyframes pop{0%{opacity:.3}100%{opacity:1}}
@@ -736,7 +736,7 @@ if(action==='resume-last'){let prev=null;try{prev=JSON.parse(localStorage.getIte
 if(!room.mode)return;
 if(action==='copy-code'){copy(room.code);return;}if(action==='leave'){leaveRoom();return;}if(action==='reconnect'){if(room.mode==='guest')joinRoom(room.code);return;}
 if(action==='role-preview'){if(room.state?.assignments[room.token]&&room.mode!=='guest')return;v6Pick=id;renderPlay();return;}if(action==='role-cancel'){v6Pick='';renderPlay();return;}if(action==='role-confirm'){if(!v6Pick)return;if(confirm('「'+(room.mode==='guest'?room.view?.public?.characters:room.state&&data.characters)?.find(x=>x.id===v6Pick)?.name+'」で確定しますか？'))emitAction('role',{role:v6Pick});return;}
-if(action==='session-ready'){emitAction('ready');return;}if(action==='read-tab'){v6ReadTab=b.dataset.tab;renderPlay();return;}if(action==='round-tab'){v6RoundTab=b.dataset.tab;renderPlay();return;}if(action==='deck-draw'){emitAction('draw',{deckId:id,cardId:b.dataset.card||''});return;}if(action==='card-share'){const c=v6DeckCard(id);if(confirm(`「${c?.title||'情報カード'}」を${b.dataset.to==='all'?'全員':(room.mode==='guest'?room.view?.public?.characters:data.characters)?.find(x=>x.id===b.dataset.to)?.name||'指定した相手'}に見せますか？\n秘密の内容が含まれる場合は個人目標にも影響します。`))emitAction('share-card',{cardId:id,to:b.dataset.to});return;}
+if(action==='session-ready'){emitAction('ready');return;}if(action==='read-tab'){v6ReadTab=b.dataset.tab;renderPlay();return;}if(action==='round-tab'){v6RoundTab=b.dataset.tab;renderPlay();return;}if(action==='deck-draw'){emitAction('draw',{deckId:id,cardId:b.dataset.card||''});return;}if(action==='card-share'){const c=v6DeckCard(id);if(confirm(`「${c?.title||'情報カード'}」を${b.dataset.to==='all'?'全員':(room.mode==='guest'?room.view?.public?.characters:data.characters)?.find(x=>x.id===b.dataset.to)?.name||'指定した相手'}に見せますか？\nカードを共有しても「秘密を明かした」とは自動判定されません。`))emitAction('share-card',{cardId:id,to:b.dataset.to});return;}
 if(action==='chat-send'){const msg=document.getElementById('v6-chat-msg')?.value||'',to=document.getElementById('v6-chat-to')?.value||'all';if(msg.trim())emitAction('message',{to,text:msg});return;}if(action==='secret-record'){const level=document.getElementById('v6-secret-level')?.value,to=document.getElementById('v6-secret-to')?.value||'all';if(confirm('実際にこの範囲の秘密を明かしましたか？ 判定に反映されます。'))emitAction('disclose',{level,to});return;}if(action==='vote-submit'){const choice=document.querySelector('input[name="v6-vote"]:checked')?.value||'unknown';if(confirm('この内容で投票を確定しますか？ 投票後は変更できません。'))emitAction('vote',{choice});return;}
 if(['host','local'].includes(room.mode)){
 if(action==='timer-toggle'){const t=room.state.timer;if(room.state.scene!=='rounds')return;t.running=!t.running;if(t.running)t.endsAt=Date.now()+Math.max(0,t.remaining)*1000;sendSnapshot();return;}if(action==='ending-choose'){if(room.state.endingCandidates.includes(id))v6Finish(id);return;}if(action==='session-export'){download(JSON.stringify({title:data.meta.title,session:room.state},null,2),'casecraft_session_'+room.code+'.json','application/json');return;}if(action==='session-reset'){resetRoom();return;}if(action==='release-role'){const entry=Object.entries(room.state.assignments).find(([tok,r])=>r===b.dataset.role&&!room.state.members[tok]?.online);if(entry){delete room.state.assignments[entry[0]];delete room.state.ready[entry[0]];delete room.state.members[entry[0]];sendSnapshot();}return;}if(action==='demo-votes'&&room.mode==='local'){for(const [token,role] of Object.entries(room.state.assignments)){if(token.startsWith('local-demo-')&&!room.state.votes[role])room.state.votes[role]=data.truth.culpritId;}v6CountVotes();return;}if(action==='demo-fill'&&room.mode==='local'){const roles=PCIDS(),hostRole=room.state.assignments[room.token]||roles[0];let index=0;for(const role of roles){if(role===hostRole)continue;const token='local-demo-'+role;setMember(token,'テスト参加者'+(++index),true);if(room.state.scene==='casting')room.state.assignments[token]=role;room.state.ready[token]=true;}if(room.state.scene==='casting'&&v6Players().every(x=>x.role)&&v6Players().length===roles.length)v6Advance();else sendSnapshot();return;}}
@@ -1481,7 +1481,7 @@ makeCompletePrompt=function(){return v74OldCompletePrompt()+`
 makeBridgePrompt=makeCompletePrompt;
 document.title='無限マダミス v7.4 | シナリオ事前設定・ワンクリック開始';
 
-// 無限マダミス v7.5 — import diagnostics and full-file AI repair prompt.
+// 無限マダミス v7.6 — import diagnostics and full-file AI repair prompt.
 // Source JSON is never modified by diagnostics or by producing a repair request.
 function v75Issues(file, baseResult=null){
  const issues=[];
@@ -1627,7 +1627,1356 @@ render=function(){
   if(foot)foot.insertAdjacentHTML('beforebegin',ui);else main.insertAdjacentHTML('beforeend',ui);
  }}
 };
-document.title='無限マダミス v7.5 | AI修正依頼を自動作成';
+// 無限マダミス v7.6 — chat portraits and device-only personal notes.
+(function(){
+  const css=document.createElement('style');
+  css.id='mm76-style';
+  css.textContent=`
+    .mm76-chatlog{max-height:520px;overflow:auto;padding:12px;background:#0f1a29;border:1px solid #394d65;border-radius:13px;margin:12px 0 17px;display:flex;flex-direction:column;gap:9px}
+    .mm76-chatmsg{display:flex;align-items:flex-start;gap:11px;border:1px solid #34465e;background:#1b293b;padding:11px;border-radius:13px;min-width:0}
+    .mm76-chatmsg.mm76-private{background:#29243b;border-color:#77618f}
+    .mm76-chatmsg.mm76-own{border-left:3px solid #d5b27e}
+    .mm76-chat-avatar{width:47px;height:49px;flex:0 0 47px;display:block;overflow:hidden;border-radius:9px}
+    .mm76-chat-avatar>.v6-avatar{width:47px!important;height:49px!important;margin:0!important;border-radius:9px!important;display:flex!important}
+    .mm76-chat-avatar>.v6-avatar.v67-original .v67-cell{width:100%;height:100%}
+    .mm76-chat-contents{flex:1;min-width:0}
+    .mm76-chat-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:12px;color:#bfcddd;margin-bottom:5px}
+    .mm76-chat-meta strong{color:#f1dfc7;font-size:13px}
+    .mm76-chat-meta time{color:#9daabd;font-variant-numeric:tabular-nums}
+    .mm76-chat-tag{padding:2px 8px;border-radius:999px;color:#b9dfef;background:#234358;border:1px solid #466880;font-size:11px}
+    .mm76-chat-tag.mm76-tag-private{color:#e9cef9;background:#4c3864;border-color:#86649d}
+    .mm76-chat-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;color:#eef3fa}
+    .mm76-system{display:flex;gap:10px;align-items:center;color:#aebed1;padding:8px 11px;background:#172230;border:1px dashed #405069;border-radius:10px;font-size:12px;line-height:1.6}
+    .mm76-system-mark{font-weight:750;font-size:12px;color:#d9bf92;border-radius:50%;border:1px solid #786647;display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px}
+    .mm76-chat-send-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0 10px}
+    .mm76-chat-send-row select{flex:0 1 210px}.mm76-chat-send-row input{flex:1 1 230px;min-width:160px}
+    .mm76-chat-disclose{margin-top:22px;padding-top:16px;border-top:1px solid #3e5067}
+    .mm76-chat-disclose summary{cursor:pointer;color:#c6d2df;font-size:13px;font-weight:600}
+    .mm76-note{position:fixed;bottom:18px;right:18px;z-index:60;width:min(355px,calc(100vw - 28px));background:#19273a;border:1px solid #9a8059;border-radius:15px;color:#e9eff7;box-shadow:0 14px 36px #0009;overflow:hidden;font-family:system-ui,-apple-system,sans-serif}
+    .mm76-note-toggle{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;padding:13px 15px;border:0;background:#293750;color:#f5dfb9;font-weight:750;font-size:14px;cursor:pointer;text-align:left}
+    .mm76-note-toggle small{font-weight:500;color:#b6c5d5}
+    .mm76-note-panel{display:none;padding:14px 15px 15px}
+    .mm76-note[data-expanded="true"] .mm76-note-panel{display:flex;flex-direction:column;gap:8px}
+    .mm76-note-description{font-size:11px;line-height:1.65;color:#bac8d7;margin:0}
+    .mm76-note textarea{display:block;width:100%;height:min(46vh,360px);min-height:150px;max-height:55vh;box-sizing:border-box;background:#0f1b2d;color:#f0f4f9;border:1px solid #647992;border-radius:8px;padding:12px;font:14px/1.7 system-ui,sans-serif;resize:vertical;outline-offset:2px;white-space:pre-wrap}
+    .mm76-note textarea:focus{outline:2px solid #b89a70}
+    .mm76-note-bottom{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap;font-size:11px;color:#aec2d5}
+    .mm76-note-bottom button{border:1px solid #5a6d82;border-radius:7px;padding:6px 10px;background:#24344a;color:#e2e8f2;cursor:pointer;font-size:11px}
+    @media (min-width:1160px){.mm76-note[data-expanded="true"]{top:106px;bottom:auto}.mm76-notes-open .v6-content{max-width:none;margin-left:clamp(16px,3vw,45px);margin-right:385px;padding-right:10px}}
+    @media (max-width:1159px){.mm76-note[data-expanded="true"]{bottom:12px;right:12px;width:min(380px,calc(100vw - 24px))}.mm76-note textarea{height:min(38vh,290px)}}
+    @media print{.mm76-note{display:none!important}}
+  `;
+  document.head.appendChild(css);
+  let draft='',draftTo='all',draftRoom='';
+  v6Talk=function(v,role){
+    const s=v.session,p=v.public;
+    const getName=id=>p.characters.find(c=>c.id===id)?.name||id;
+    const validTo=draftTo==='all'||p.characters.some(c=>c.id===draftTo&&c.id!==role);
+    if(!validTo)draftTo='all';
+    const history=(s.messages||[]).map(m=>{
+      if(m.from==='SYSTEM')return `<div class="mm76-system"><span class="mm76-system-mark" aria-hidden="true">i</span><span>${E(m.time||'')}　${E(nice(m.text||''))}</span></div>`;
+      const priv=m.to!=='all',self=m.from===role;
+      const name=getName(m.from),toName=getName(m.to);
+      const tag=priv?`<span class="mm76-chat-tag mm76-tag-private">密談 · ${E(name)} → ${E(toName)}</span>`:'<span class="mm76-chat-tag">全員へ</span>';
+      return `<article class="mm76-chatmsg${priv?' mm76-private':''}${self?' mm76-own':''}"><span class="mm76-chat-avatar" aria-label="${E(name)}のアイコン">${v6Avatar(m.from)}</span><div class="mm76-chat-contents"><div class="mm76-chat-meta"><strong>${E(name)}</strong><time>${E(m.time||'')}</time>${tag}</div><div class="mm76-chat-text">${E(nice(m.text||''))}</div></div></article>`;
+    }).join('')||'<p class="v6-muted">まだ発言はありません。</p>';
+    const send=role?`<div class="mm76-chat-send-row"><select id="v6-chat-to" aria-label="送信先"><option value="all" ${draftTo==='all'?'selected':''}>全員へ</option>${p.characters.filter(x=>x.id!==role).map(x=>`<option value="${E(x.id)}" ${draftTo===x.id?'selected':''}>${E(x.name)}にだけ密談</option>`).join('')}</select><input id="v6-chat-msg" maxlength="500" placeholder="発言を入力" autocomplete="off" value="${E(draft)}"><button class="btn primary" data-v6="chat-send">送信</button></div>`:'';
+    const disclosure=role?`<details class="mm76-chat-disclose"><summary>秘密の開示を記録する</summary><p class="v6-muted">実際に秘密を話した場合だけ記録してください。</p><div class="v6-inline"><select id="v6-secret-level"><option value="partial">秘密の一部を明かした</option><option value="core">核心を明かした</option><option value="full">秘密をすべて明かした</option></select><select id="v6-secret-to"><option value="all">全員に</option>${p.characters.filter(x=>x.id!==role).map(x=>`<option value="${E(x.id)}">${E(x.name)}だけに</option>`).join('')}</select><button class="btn" data-v6="secret-record">開示を記録</button></div></details>`:'';
+    return `<div class="v6-panel mm76-talk"><h2>情報交換・密談</h2><p class="v6-muted">発言者の画像を表示します。紫色は当事者だけが読める密談、青色は全体発言です。個人メモは他人に送信されません。</p><div class="mm76-chatlog" role="log" aria-label="チャット履歴">${history}</div>${send}${disclosure}<details class="mm76-chat-disclose"><summary>秘密の開示履歴（${(s.disclosures||[]).length}件）</summary>${(s.disclosures||[]).map(x=>`<p class="v6-muted">${E(x.time)}　${E(getName(x.from))} → ${E(x.to==='all'?'全員':getName(x.to))}：${E({partial:'断片',core:'核心',full:'全面'}[x.level]||x.level)}</p>`).join('')||'<p class="v6-muted">まだ開示されていません。</p>'}</details></div>`;
+  };
+  const MEMO_PREFIX='mugen-madamis:personal-memo:v1:';
+  let memoKey='',memoOpen=window.innerWidth>=1160;
+  const memoElem=()=>document.getElementById('mm76-personal-memo');
+  function memoIdentity(v){
+    if(!room.mode||!v)return '';
+    const role=v.private?.role||((['host','local'].includes(room.mode)&&kit().mode==='gm')?'GM':'');
+    if(!role||!['reading','rounds','voting','ending'].includes(v.session?.scene))return '';
+    return MEMO_PREFIX+encodeURIComponent([v.public?.title||'',room.code||'',room.token||'',role].join('|'));
+  }
+  function setMemoMsg(text){const s=document.getElementById('mm76-memo-status');if(s)s.textContent=text;}
+  function clearMemoUI(){memoElem()?.remove();document.body.classList.remove('mm76-notes-open');memoKey='';}
+  function loadMemo(key){try{return localStorage.getItem(key)||'';}catch{return '';}}
+  function storeMemo(value){if(!memoKey)return;try{localStorage.setItem(memoKey,value.slice(0,15000));setMemoMsg('この端末に自動保存済み');}catch{setMemoMsg('保存できません。ブラウザの空き容量を確認してください。');}}
+  function ensureMemo(v){
+    const key=memoIdentity(v);
+    if(!key){clearMemoUI();return;}
+    let root=memoElem();
+    if(root&&memoKey===key)return;
+    if(root)root.remove();
+    memoKey=key;
+    root=document.createElement('aside');root.id='mm76-personal-memo';root.className='mm76-note';root.dataset.expanded=String(memoOpen);
+    root.setAttribute('aria-label','個人用メモ');
+    root.innerHTML=`<button type="button" class="mm76-note-toggle" data-mm76="toggle" aria-expanded="${memoOpen}"><span>✎ 個人メモ</span><small data-mm76-caption>${memoOpen?'閉じる ▲':'開く ▼'}</small></button><section class="mm76-note-panel"><p class="mm76-note-description">推理・疑問・時系列を自由に記録できます。<strong>このブラウザ内だけ</strong>に保存され、チャット・ホスト・他の参加者・シナリオJSONには共有されません。共有端末では閲覧に注意してください。</p><label for="mm76-note-text" style="font-size:12px;color:#ead1a7;font-weight:700">自分だけの推理メモ</label><textarea id="mm76-note-text" maxlength="15000" spellcheck="false" placeholder="例：19:40 カイトのアリバイに矛盾？&#10;・証拠Aと録音ログを照合&#10;・ヒカリに確認したいこと"></textarea><div class="mm76-note-bottom"><span id="mm76-memo-status">この端末に自動保存</span><button type="button" data-mm76="clear">メモを消去</button></div></section>`;
+    document.body.appendChild(root);
+    root.querySelector('textarea').value=loadMemo(key);
+    root.addEventListener('input',e=>{if(e.target.id==='mm76-note-text')storeMemo(e.target.value);});
+    root.addEventListener('click',e=>{const b=e.target.closest('[data-mm76]');if(!b)return;if(b.dataset.mm76==='toggle'){memoOpen=!memoOpen;root.dataset.expanded=String(memoOpen);b.setAttribute('aria-expanded',String(memoOpen));root.querySelector('[data-mm76-caption]').textContent=memoOpen?'閉じる ▲':'開く ▼';document.body.classList.toggle('mm76-notes-open',memoOpen);}
+      else if(b.dataset.mm76==='clear'){if(!confirm('このセッションの個人メモを消去しますか？'))return;const ta=root.querySelector('textarea');ta.value='';storeMemo('');ta.focus();}
+    });
+    document.body.classList.toggle('mm76-notes-open',memoOpen);
+  }
+  const previousRenderPlay=renderPlay;
+  renderPlay=function(){
+    previousRenderPlay();
+    const v=room.mode==='guest'?room.view:room.state?snapshot(room.token):null;
+    ensureMemo(v);
+    const log=document.querySelector('.mm76-chatlog');if(log)log.scrollTop=log.scrollHeight;
+  };
+  const previousRender=render;
+  render=function(){previousRender();if(!room.mode)clearMemoUI();};
+  appRoot.addEventListener('input',e=>{if(e.target.id==='v6-chat-msg')draft=e.target.value;},true);
+  appRoot.addEventListener('change',e=>{if(e.target.id==='v6-chat-to')draftTo=e.target.value;},true);
+  appRoot.addEventListener('click',e=>{const b=e.target.closest('[data-v6="chat-send"]');if(!b)return;const text=document.getElementById('v6-chat-msg')?.value||'';if(text.trim())draft='';},true);
+  const beforeMemoHost=hostRoom;
+  hostRoom=function(...args){const next=String(args[1]||'');if(next!==draftRoom){draft='';draftTo='all';draftRoom=next;}return beforeMemoHost(...args);};
+  const beforeMemoJoin=joinRoom;
+  joinRoom=function(...args){draft='';draftTo='all';draftRoom=String(args[0]||'');return beforeMemoJoin(...args);};
+  const beforeMemoLeave=leaveRoom;
+  leaveRoom=function(...args){const result=beforeMemoLeave(...args);if(!room.mode){clearMemoUI();draft='';draftTo='all';draftRoom='';}return result;};
+})();
+document.title='無限マダミス v7.6 | キャラアイコン付きチャット・個人メモ';
+
+
+// 無限マダミス v7.7 — single front door, four role-based routes, and expandable help.
+// Keep scenario JSON schema and all playable mechanisms unchanged.
+(function(){
+ const css=document.createElement('style');css.id='mm77-style';css.textContent=`
+ .mm77-app{grid-template-columns:248px minmax(0,1fr)}
+ .mm77-app .main{max-width:1150px}
+ .mm77-sidebar .brand{cursor:pointer}
+ .mm77-sidebar .nav button{font-size:13px}
+ .mm77-sidebar .mm77-subnav button{padding:8px 10px;font-size:12px}
+ .mm77-sidebar .mm77-section{border-top:1px solid #334256;margin-top:16px;padding-top:12px}
+ .mm77-sidebar details summary{color:#bbcadb;font-size:12px;cursor:pointer;padding:9px 10px;list-style:revert}
+ .mm77-sidebar .mm77-section .sidecap{padding-top:5px}
+ .mm77-sidebar .mm77-foot{font-size:11px;color:#9aabbe;margin:20px 10px 8px;line-height:1.75}
+ .mm77-side-button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;color:#cdd8e6;background:transparent;border:1px solid transparent;border-radius:11px}
+ .mm77-side-button:hover{background:#283447}.mm77-side-button.active{color:#ffe1b4;background:#383332;border-color:#7e6a50}
+ .mm77-side-button .mm77-sideicon{font-size:15px;flex:0 0 23px;text-align:center;color:#d9bd8c}
+ .mm77-hero{padding:30px 31px;border:1px solid #706044;border-radius:22px;background:radial-gradient(ellipse at 94% -20%,#5d4a2a 0%,#26354a 48%,#172233 90%);margin-bottom:25px;position:relative;overflow:hidden}
+ .mm77-hero:after{content:'∞';position:absolute;right:32px;top:-30px;font:200px/1 Georgia,serif;color:#e7cb9420;pointer-events:none}
+ .mm77-hero>*{position:relative;z-index:1}
+ .mm77-hero h1{font-size:clamp(34px,4vw,52px);font-weight:760;letter-spacing:.06em;color:#f6e5c9;margin:6px 0 14px}
+ .mm77-hero p{font-size:16px;color:#dee7ef;max-width:650px;margin:0 0 17px}
+ .mm77-eyebrow{font-size:11px;font-weight:750;color:#e7c99a;letter-spacing:2px}
+ .mm77-flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:17px 0 5px}
+ .mm77-flow span{border:1px solid #75849a80;background:#141e2b99;border-radius:8px;padding:7px 11px;font-size:12px;color:#dbe5f0}
+ .mm77-flow i{font-style:normal;color:#e2c28f}
+ .mm77-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:17px 0 24px}
+ .mm77-entry{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:left;border-radius:16px;background:linear-gradient(160deg,#1d2d40,#172333);border:1px solid #43556d;padding:23px 22px;min-height:185px;color:#eaf0f6;transition:transform .12s,border-color .12s,background .12s}
+ .mm77-entry:hover{transform:translateY(-2px);border-color:#c6a475;background:linear-gradient(160deg,#293a4c,#1b2939)}
+ .mm77-entry.mm77-join{border-color:#556f83;background:linear-gradient(145deg,#1c3548,#192331)}
+ .mm77-entry small{font-size:11px;color:#d3b78a;font-weight:750;letter-spacing:1px}
+ .mm77-entry strong{font-size:20px;letter-spacing:.015em;line-height:1.35}
+ .mm77-entry p{font-size:13px;color:#b8c7d8;line-height:1.7;margin:0;flex:1}
+ .mm77-entry span{font-size:12px;color:#e8cba1;font-weight:750;align-self:flex-start}
+ .mm77-headrow{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+ .mm77-headrow h2{font-size:18px;margin:0}
+ .mm77-project{border:1px solid #4f6c65;background:#1b2e32;padding:16px 20px;border-radius:14px;margin-bottom:22px}
+ .mm77-project b{color:#d2e4d9}
+ .mm77-project p{font-size:13px;color:#b9c8d5;margin:6px 0 12px}
+ .mm77-guide-short{padding:20px 24px;border:1px solid #3d5066;border-radius:15px;background:#172333;margin:20px 0}
+ .mm77-guide-short p{color:#b8c7d8;font-size:13px;margin:4px 0 13px}
+ .mm77-guide-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 20px;padding:10px 12px;border:1px solid #394b60;border-radius:12px;background:#172434}
+ .mm77-guide-strip span{font-size:12px;padding:6px 9px;color:#a9b9cb}
+ .mm77-guide-strip .current{background:#453b32;color:#f4d2a4;border-radius:7px}
+ .mm77-guide-strip .arrow{color:#c5a778;padding:2px}
+ .mm77-help-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 27px}
+ .mm77-help-overview button{background:#1c2b3d;border:1px solid #405872;border-radius:13px;padding:13px;min-height:130px;text-align:left;color:#e8ecf1}
+ .mm77-help-overview button:hover{border-color:#d9ac74}
+ .mm77-help-overview b{display:block;font-size:13px;margin:8px 0 6px}.mm77-help-overview small{font-size:11px;line-height:1.6;color:#b2c1d1}
+ .mm77-help-card{background:#182536;border:1px solid #394f65;border-radius:13px;margin:12px 0;overflow:hidden}
+ .mm77-help-card summary{padding:16px 18px;cursor:pointer;font-size:15px;font-weight:720;color:#f3e4cf}
+ .mm77-help-card[open] summary{border-bottom:1px solid #3d4d60}
+ .mm77-help-card .inside{padding:17px 20px;color:#c8d4e3;font-size:13px;line-height:1.9}
+ .mm77-help-card .inside p{margin:0 0 12px}
+ .mm77-help-card .inside ul{padding-left:22px;margin:5px 0 13px}
+ .mm77-help-card .inside li{margin:5px 0}
+ .mm77-help-card .btn{font-size:12px}
+ .mm77-single{max-width:700px;margin:0 auto}
+ .mm77-single .panel{padding:27px}
+ .mm77-single input{font-size:21px;font-weight:720;letter-spacing:.11em;text-align:center;padding:13px 15px}
+ .mm77-route-footer{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 0}
+ .mm77-inline-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+ .mm77-status{background:#243d36;border:1px solid #5d8a72;border-radius:12px;padding:12px 16px;margin:14px 0;color:#d5e8dc}
+ .mm77-status.warn{background:#382d24;border-color:#967354;color:#eedac4}
+ .mm77-hint{font-size:12px;color:#acbed0;line-height:1.8;margin-top:10px}
+ @media(max-width:1280px){.mm77-app{grid-template-columns:210px minmax(0,1fr)}}
+ @media(max-width:820px){.mm77-app{display:block}.mm77-sidebar .mm77-section,.mm77-sidebar .mm77-foot{display:none}.mm77-sidebar .mm77-primary{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.mm77-sidebar .mm77-side-button{width:auto;white-space:nowrap;flex:none;padding:8px 11px}.mm77-sidebar .mm77-side-button .mm77-sideicon{display:none}.mm77-hero{padding:23px 20px}.mm77-hero:after{right:-15px;top:5px;font-size:130px}}
+ @media(max-width:610px){.mm77-menu{grid-template-columns:1fr;gap:10px}.mm77-entry{min-height:145px;padding:17px 18px}.mm77-entry strong{font-size:18px}.mm77-help-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.mm77-single .panel{padding:19px}.mm77-guide-strip{gap:4px}.mm77-flow{gap:4px}}
+ @media print{.mm77-sidebar,.mm77-guide-strip,.mm77-menu button{display:none!important}}
+ `;document.head.appendChild(css);
+
+ let mm77Imported=false;
+ let mm77LastRoute=-3;
+ const mm77HasScenario=()=>!!(String(data.meta?.title||'').trim()&&data.characters.some(c=>c.isPlayer));
+ const mm77Go=target=>{stage=target;mm77LastRoute=target;render();try{window.scrollTo(0,0)}catch{}};
+ const mm77Button=(target,label,icon,selected)=>`<button class="mm77-side-button ${selected?'active':''}" data-mm77="go" data-target="${target}"><span class="mm77-sideicon">${icon}</span><span>${label}</span></button>`;
+ const beforeSidebar=sidebar;
+ sidebar=function(){
+   const authorContext=stage===8||stage===14||(stage>=0&&stage<=12)||stage===16;
+   const detailed=stage>=0&&stage<=8;
+   const savedTitle=String(data.meta?.title||'').trim();
+   return `<aside class="sidebar mm77-sidebar"><div class="brand" data-mm77="go" data-target="-3" role="button" tabindex="0" title="トップページへ">無限マダミス<small>MUGEN MURDER MYSTERY</small></div>
+     <div class="logo-sub">AIで作る。みんなで遊ぶ。何度でも。</div>
+     <div class="sidecap">MAIN MENU</div>
+     <nav class="mm77-primary">${mm77Button(-3,'トップページ','⌂',stage===-3)}${mm77Button(-1,'かんたん制作・AI指示','✦',stage===-1)}${mm77Button(-2,'読み込み・管理編集','▤',stage===-2||authorContext)}${mm77Button(13,'セッションを作成','▶',stage===13)}${mm77Button(15,'セッションに参加','↳',stage===15)}${mm77Button(-4,'使い方','?',stage===-4)}</nav>
+     ${authorContext?`<div class="mm77-section"><div class="sidecap">SCENARIO MANAGEMENT</div><nav class="nav mm77-subnav">
+       <button class="${stage===9?'active':''}" data-action="stage" data-stage="9">📖 あらすじ・導入</button>
+       <button class="${stage===10?'active':''}" data-action="stage" data-stage="10">👤 キャラシート</button>
+       <button class="${stage===11?'active':''}" data-action="stage" data-stage="11">▦ マップ</button>
+       <button class="${stage===12?'active':''}" data-action="stage" data-stage="12">▤ 証拠・情報カード</button>
+       <button class="${stage===14?'active':''}" data-action="stage" data-stage="14">⚙ 結末・分岐設定</button>
+       <button class="${stage===8?'active':''}" data-action="stage" data-stage="8">▣ 配布原稿・個別HO</button>
+       <button class="${stage===7?'active':''}" data-action="stage" data-stage="7">✓ 自動検証・AI修正</button>
+       </nav><details ${detailed?'open':''}><summary>詳細項目の編集</summary><nav class="nav mm77-subnav">${sections.slice(0,7).map((x,i)=>`<button data-action="stage" data-stage="${i}" class="${stage===i?'active':''}">${String(i+1).padStart(2,'0')} ${E(x[0])}</button>`).join('')}</nav></details></div>`:''}
+     ${savedTitle?`<div class="mm77-foot"><b>現在の作品</b><div>${E(savedTitle)}</div><span>データはこのブラウザに自動保存されます。</span></div>`:'<div class="mm77-foot">制作途中のデータはこのブラウザに保存されます。</div>'}
+     <div class="sidebottom"><button class="btn ghost small" data-action="export-json">設計データをJSON保存</button><button class="btn ghost small" data-action="import-json">旧形式の設計JSONを開く</button><input id="importFile" hidden type="file" accept=".json,application/json"></div>
+   </aside>`;
+ };
+ // Prevent inspector updates from replacing the new navigation with legacy detailed-step buttons.
+ refreshInspector=function(){const x=document.querySelector('.right');if(x)x.outerHTML=inspector();};
+
+ function mm77Frame(inner){document.getElementById('app').innerHTML=`<div class="app mm77-app">${sidebar()}<main class="main mm77-main">${inner}</main></div>`;}
+ function mm77Flow(current){
+   const parts=[
+     ['かんたん制作',1],['AIで詳細を生成',2],['シナリオを読み込む',3],['自分好みに改変',4],['セッション開始',5]
+   ];
+   return `<div class="mm77-guide-strip mm79-guide-strip" aria-label="シナリオ制作からセッション開始までの流れ">${parts.map(([label,n],i)=>`${i?'<b class="arrow" aria-hidden="true">›</b>':''}<span class="${current===n?'current':''} ${n===4?'mm79-optional':''}">${n}. ${label}${n===4?'<em>任意</em>':''}</span>`).join('')}</div>`;
+ }
+ function mm77Home(){
+   const ready=mm77HasScenario();
+   return `<div class="mm77-hero"><span class="mm77-eyebrow">AI × MURDER MYSTERY</span><h1>無限マダミス</h1><p>かんたんな条件からAIにシナリオを作ってもらい、読み込むだけでみんなと遊べるマーダーミステリー制作・プレイツール。</p>
+      <div class="mm77-flow mm79-home-flow" aria-label="制作からプレイまでの5ステップ"><span>かんたん制作</span><i>→</i><span>AIで詳細を生成</span><i>→</i><span>シナリオを読み込む</span><i>→</i><span class="mm79-optional">自分好みに改変 <em>省略OK</em></span><i>→</i><span>セッション開始</span></div>
+      <div class="mm79-hero-note">編集はお好みで。AIが作った作品をそのまま遊ぶこともできます。</div></div>
+      ${ready?`<div class="mm77-project"><b>前回の作品：${E(data.meta.title)}</b><p>読み込み済みのシナリオを続けて管理・プレイできます。保存データはこのブラウザ内に保持されています。</p><div class="mm77-inline-links"><button class="btn primary small" data-mm77="go" data-target="13">この作品でセッションを作成</button><button class="btn small" data-mm77="go" data-target="9">作品を管理・編集</button><button class="btn ghost small" data-mm77="go" data-target="-2">別のシナリオを読み込む</button></div></div>`:''}
+      <div class="mm77-headrow"><h2>何をしますか？</h2><button class="btn ghost small" data-mm77="go" data-target="-4">使い方を見る ↗</button></div>
+      <div class="mm77-menu"><button class="mm77-entry" data-mm77="go" data-target="-1"><small>01 — CREATE</small><strong>かんたん制作・AI指示</strong><p>人数・時間・舞台・雰囲気などの希望を選ぶと、AIへの指示文ができあがります。</p><span>シナリオを新しく作る →</span></button>
+      <button class="mm77-entry" data-mm77="go" data-target="-2"><small>02 — IMPORT & EDIT</small><strong>シナリオの読み込み・管理編集</strong><p>AIが作った作品を読み込みます。必要なら登場人物・証拠・結末などを自分好みに改変できます。</p><span>作品を読み込む・管理する →</span></button>
+      <button class="mm77-entry" data-mm77="go" data-target="13"><small>03 — HOST</small><strong>セッションを作成</strong><p>読み込み済みの作品で部屋を作成。細かい設定をし直さず、そのまま遊べます。</p><span>主催者はこちら →</span></button>
+      <button class="mm77-entry mm77-join" data-mm77="go" data-target="15"><small>04 — JOIN</small><strong>セッションに参加</strong><p>作る人とは別の入口です。主催者から教わった部屋番号を入れるだけで参加できます。</p><span>参加者はこちら →</span></button></div>
+      <div class="mm77-guide-short mm79-guide-short"><div class="mm77-headrow"><h2>はじめての方へ</h2><button class="btn ghost small" data-mm77="go" data-target="-4">詳しい使い方</button></div>
+      <p><strong>作品を作って遊ぶ人：</strong>かんたん制作 → AIで詳細を生成 → シナリオを読み込む → <b>必要なら改変</b> → セッション開始。</p>
+      <p><strong>参加するだけの人：</strong>「セッションに参加」で部屋番号を入れるだけ。制作やAIの操作は必要ありません。</p>
+      <span class="mm77-hint">ChatGPT・Gemini・Claudeなどの高性能AIに対応。AIの出力をシナリオファイルとして保存し、このサイトで開きます。</span></div>`;
+ }
+ function mm77Guide(){
+   return `<div class="topline"><span class="eyebrow">GUIDE / はじめての方へ</span><button class="btn ghost small" data-mm77="go" data-target="-3">トップへ戻る</button></div><h1 class="headline">無限マダミスの使い方</h1><p class="lead">作品を作る人は5つのステップ。参加する人は部屋番号を入れるだけ。まず全体を見て、詳しく知りたい項目だけ開いてください。</p>
+     <div class="panel mm79-overview-panel"><h2>作品を作って遊ぶまで</h2><p class="mm79-overview-intro">基本は「作る → AIで仕上げる → 読み込む → 遊ぶ」。読み込み後の編集は省略できます。</p>
+       <div class="mm77-help-overview mm79-help-overview">
+         <button data-mm77="go" data-target="-1"><span class="mm77-eyebrow">STEP 1</span><b>かんたん制作</b><small>人数・舞台・時間などを選んで、AIへの指示を作成</small></button>
+         <button data-mm77="go" data-target="-1"><span class="mm77-eyebrow">STEP 2</span><b>AIで詳細を生成</b><small>指示文をChatGPT・Geminiなどに渡し、シナリオを作成</small></button>
+         <button data-mm77="go" data-target="-2"><span class="mm77-eyebrow">STEP 3</span><b>シナリオを読み込む</b><small>AIから受け取ったファイルをこのサイトで開く</small></button>
+         <button class="mm79-optional-card" data-mm77="go" data-target="9"><span class="mm77-eyebrow">STEP 4 · 任意</span><b>自分好みに改変</b><small>キャラや証拠、結末などを必要なときだけ調整</small></button>
+         <button data-mm77="go" data-target="13"><span class="mm77-eyebrow">STEP 5</span><b>セッション開始</b><small>部屋を作って、参加者に部屋番号を伝える</small></button>
+       </div>
+       <div class="mm79-skip"><strong>STEP 4は飛ばしてOK。</strong> シナリオが完成していれば、読み込んだ直後にそのまま部屋を作成できます。</div>
+     </div>
+     <div class="mm79-participant"><div><span class="mm77-eyebrow">PLAYERS</span><h2>遊びに参加するだけなら</h2><p>AIを使う必要も、シナリオを読み込む必要もありません。主催者から聞いた部屋番号を入力してください。</p></div><button class="btn primary" data-mm77="go" data-target="15">セッションに参加 →</button></div>
+     <h2 style="margin:28px 0 13px">詳しい説明 <small style="font-size:12px;font-weight:normal;color:#acbed0">クリックで開閉</small></h2>
+     <details class="mm77-help-card" open><summary>① かんたん制作 — 何を決めるの？</summary><div class="inside"><p>プレイヤー人数、所要時間、舞台、ジャンル、事件の雰囲気など、作りたい作品の希望を選びます。難しい文章を書く必要はありません。</p><ul><li>条件を選び終えると、AIに渡す詳しい指示文が自動で作られます。</li><li>好みを細かく決めたい場合は、自由入力で希望を追加できます。</li><li>ここではまだシナリオ本体は完成していません。次にAIへ指示を渡します。</li></ul><button class="btn primary" data-mm77="go" data-target="-1">かんたん制作へ</button></div></details>
+     <details class="mm77-help-card"><summary>② AIで詳細を生成 — AIには何をしてもらうの？</summary><div class="inside"><p>かんたん制作で完成した「AIへの指示」をコピーし、ChatGPT・Gemini・ClaudeなどのAIに貼り付けます。AIが、事件の真相から人物の秘密、証拠、進行、エンディングまで含むシナリオを作ります。</p><ul><li>できれば高性能な推論モデルを選びます。</li><li>AIには、登場人物の行動や時系列の矛盾まで確認してから完成させるよう指示します。</li><li>AIが作ったシナリオファイルを保存します。ファイルとして受け取れない場合は、回答文をコピーして読み込む方法もあります。</li></ul><button class="btn" data-mm77="go" data-target="-1">AIへの指示を作る</button></div></details>
+     <details class="mm77-help-card"><summary>③ シナリオを読み込む — そのあとすぐ遊べる？</summary><div class="inside"><p>AIが作ったシナリオファイルを選ぶと、登場人物、個別シート、調査カード、マップ、進行、結末などがまとめて登録されます。基本の振り分けや設定は作品側で決めてあるため、問題がなければそのままセッションを開始できます。</p><ul><li>読み込み時に内容の自動チェックを行います。</li><li>不備が見つかった場合だけ、AIへ修正を頼むための文章を作成できます。</li><li>問題がなければ、編集せずに「この作品でセッションを作成」を押して進めます。</li></ul><button class="btn primary" data-mm77="go" data-target="-2">シナリオを読み込む</button></div></details>
+     <details class="mm77-help-card"><summary>④ 自分好みに改変 — 必ず編集する必要がある？ <span class="mm79-optional-inline">任意</span></summary><div class="inside"><p>必要ありません。ここはAIが作った作品の気になるところを自分好みに変えたい人向けの機能です。</p><ul><li>キャラクターの設定・立ち絵、個別シート、時系列、証拠カードなどを編集できます。</li><li>投票結果ごとの結末や、特殊な条件の分岐もシナリオ管理側で確認・調整できます。</li><li>不具合があればAI修正依頼も使えます。満足したらそのままセッション作成へ進めます。</li></ul><button class="btn" data-mm77="go" data-target="9">シナリオを管理・編集</button><button class="btn primary" data-mm77="go" data-target="13">編集せずセッション作成へ</button></div></details>
+     <details class="mm77-help-card"><summary>⑤ セッション開始 — 主催者は何をする？</summary><div class="inside"><p>シナリオを読み込んだ主催者が、部屋を作成して番号を参加者に伝えます。分岐やカードの初期設定をセッション開始時にやり直す必要はありません。</p><ul><li>参加者がキャラクターを選び、全員が準備できたら開始します。</li><li>調査カード・チャット・密談・個人メモを使って進行します。</li><li>投票は自動集計。物語上の条件で人の判断が必要な場合だけ、最後にホストが登録済みの結末候補から選びます。</li></ul><button class="btn primary" data-mm77="go" data-target="13">セッションを作成</button></div></details>
+     <details class="mm77-help-card"><summary>参加する人の遊び方</summary><div class="inside"><p>トップページの「セッションに参加」から、主催者に教えてもらった部屋番号を入力します。</p><ul><li>表示名とキャラクターを選び、自分のキャラシートと秘密を読みます。</li><li>調査カードを引いて議論し、必要なら個別に密談します。</li><li>自分だけが見られる個人メモも使えます。</li><li>最後に推理して投票し、結末を迎えます。</li></ul><button class="btn primary" data-mm77="go" data-target="15">セッションに参加</button></div></details>
+     <details class="mm77-help-card"><summary>保存・バックアップ・接続で困ったとき</summary><div class="inside"><p>制作途中の作品は基本的にブラウザへ自動保存されます。ただしデータ消去や端末変更に備えて、完成したシナリオファイルを別途保存することをおすすめします。</p><ul><li>別の端末でも作品を使いたい場合は、保存したシナリオファイルを移して読み込んでください。</li><li>オンラインで遊ぶにはインターネット接続が必要で、通信環境によってつながりにくいことがあります。</li><li>参加者の個人メモは使用中のブラウザ内だけに保存されます。共有PCでは注意してください。</li><li>ファイル形式の詳細を知らなくても使えます。対応ファイルは .json または .txt です。</li></ul></div></details>
+     <div class="mm77-route-footer"><button class="btn ghost" data-mm77="go" data-target="-3">トップへ戻る</button></div>`;
+ }
+ function mm77Join(){
+   let last='';try{last=JSON.parse(localStorage.getItem(CLIENT_KEY)||'null')?.code||room.lastCode||''}catch{last=room.lastCode||''}
+   return `<div class="topline"><span class="eyebrow">JOIN A SESSION</span><button class="btn ghost small" data-mm77="go" data-target="-3">トップへ戻る</button></div><div class="mm77-single"><h1 class="headline">セッションに参加</h1><p class="lead">主催者から教えてもらった部屋番号を入力してください。シナリオを作る・読み込む操作は必要ありません。</p><div class="panel"><h2>部屋番号を入力</h2><label for="v5-room-code" class="hint">英数字の部屋番号</label><input id="v5-room-code" maxlength="8" autocomplete="off" placeholder="例：AB1234" value="${E(last)}"><div class="mm77-route-footer"><button class="btn primary" data-v5="room-join">この部屋に参加する</button><button class="btn ghost" data-v5="room-rejoin">前の部屋へ再接続</button></div><p class="mm77-hint">参加時に表示名を入力し、ロビーで好きなキャラクターを選びます。</p></div><div class="mm77-guide-short"><h2>参加したあとの流れ</h2><p>役を選ぶ → 自分のキャラシートを読む → 調査・チャット・密談 → 投票 → エンディング</p><button class="btn ghost small" data-mm77="go" data-target="-4">遊び方を詳しく見る</button></div></div>`;
+ }
+ function mm77Host(){
+   let prev=null;try{prev=JSON.parse(localStorage.getItem(KIT_KEY)||'null')}catch{}
+   const ready=mm77HasScenario();const k=ready?v6kit():null;
+   const main=`<div class="topline"><span class="eyebrow">HOST A SESSION</span><button class="btn ghost small" data-mm77="go" data-target="-3">トップへ戻る</button></div><h1 class="headline">セッションを作成</h1><p class="lead">完成済みのシナリオを使って、設定を変更せずにそのまま部屋を作成します。</p>`;
+   if(!ready)return main+`<div class="mm77-single"><div class="panel"><h2>先にシナリオを読み込んでください</h2><p>このブラウザには、セッションに使う完成シナリオがまだありません。まずAIが生成したJSONを取り込んでください。</p><div class="mm77-route-footer"><button class="btn primary" data-mm77="go" data-target="-2">AIシナリオを読み込む</button><button class="btn" data-mm77="go" data-target="-1">かんたん制作から始める</button></div></div></div>`;
+   return main+`<div class="mm77-single"><div class="panel"><h2>使用するシナリオ</h2><p><b style="color:#e4d0aa">${E(data.meta.title)}</b></p><p>${Number(data.meta.players)||3}人 ／ 約${Number(data.meta.duration)||90}分 ／ ${k.mode==='gm'?'GMあり':'GMレス'} ／ エンディング分岐は作品内の設定を使用</p><div class="mm77-route-footer"><button class="btn primary" data-v5="room-host">部屋を作って開始</button><button class="btn" data-v5="room-local">このPCで動作を試す</button></div><p class="mm77-hint">部屋を作成すると部屋番号が表示されます。番号を参加者へ伝えてください。結末などの事前設定画面はありません。</p></div>
+   ${prev?.state?`<div class="panel"><h2>前回のセッション</h2><p>部屋 ${E(prev.code||'')} ／ ${E(prev.state.scene||'進行中')}</p><button class="btn" data-v6="resume-last">前回の状態から再開</button></div>`:''}
+   <div class="mm77-route-footer"><button class="btn ghost" data-mm77="go" data-target="9">シナリオを確認・編集</button><button class="btn ghost" data-mm77="go" data-target="-2">別の作品を読み込む</button></div></div>`;
+ }
+ function mm77ImportedSuccess(){
+   const ready=mm77HasScenario(),issues=ready?v75CurrentIssues():[];
+   return `<div class="topline"><span class="eyebrow">IMPORT COMPLETE</span><button class="btn ghost small" data-mm77="go" data-target="-3">トップへ戻る</button></div><h1 class="headline">シナリオを読み込みました</h1>${mm77Flow(3)}<div class="mm77-status">✓ JSONを作品データとして取り込みました。セッション作成はこのまま進められます。</div>
+    <div class="panel"><h2>${E(data.meta.title||'読み込み作品')}</h2><div class="stats" style="margin:14px 0"><div class="stat"><b>${data.characters.filter(c=>c.isPlayer).length}</b><small>プレイヤー</small></div><div class="stat"><b>${data.clues.length}</b><small>証拠</small></div><div class="stat"><b>${data.endings.length}</b><small>結末</small></div><div class="stat"><b>${data.events.length}</b><small>時系列</small></div></div><p>作品の各種設定はシナリオから自動で使用されます。「自分好みに改変」は任意なので、何も編集せずセッションを作成できます。</p><div class="mm77-route-footer"><button class="btn primary" data-mm77="go" data-target="13">この作品でセッションを作成 →</button><button class="btn" data-mm77="go" data-target="9">シナリオを管理・編集</button><button class="btn ghost" data-mm77="go" data-target="7">自動検証を見る</button></div></div>
+    ${issues.length?`<div class="mm77-status warn">自動検証で${issues.length}件の確認事項があります。修正が必要な場合は「自動検証・AI修正」からAIへの修正依頼文を作成できます。</div>`:'<div class="mm77-status">自動診断で目立つ形式上の不備は検出されませんでした。推理の論理や心理の自然さまで保証するものではありません。</div>'}
+    <div class="mm77-route-footer"><button class="btn ghost" data-mm77="go" data-target="-2">別のJSONを読み込む</button><button class="btn ghost" data-action="bridge-export">完成JSONをバックアップ</button></div>`;
+ }
+ const mm77PreviousBridgeApply=bridgeApply;
+ bridgeApply=function(){
+   if(!bridgeCheck||bridgeCheck.errors.length)return;
+   if(bridgeCheck.kind!=='project'){mm77PreviousBridgeApply();return;}
+   if(!confirm('現在の設計を、AIが作成した作品で上書きしますか？\n現在の作品は先にJSONバックアップできます。'))return;
+   const p=bridgeCheck.payload.project;
+   data={...base(),...p,meta:{...base().meta,...p.meta},truth:{...base().truth,...p.truth},characters:p.characters,events:p.events,relations:p.relations,clues:p.clues,phases:p.phases,endings:p.endings,documents:{...documentDefaults(),...(bridgeCheck.payload.documents||{})}};
+   picked={characters:null,events:null,relations:null,clues:null,phases:null,endings:null};
+   bridgeText='';bridgeCheck=null;kit();save();mm77Imported=true;mm77Go(16);
+ };
+ // v7.9 — five-step onboarding layout and optional editing.
+ const mm79Style=document.createElement('style');mm79Style.id='mm79-style';mm79Style.textContent=`
+ .mm79-home-flow{gap:7px;margin-top:18px}
+ .mm79-home-flow span{padding:9px 11px;font-size:12px}
+ .mm79-home-flow .mm79-optional,.mm79-guide-strip .mm79-optional{border-style:dashed;background:#2230439e}
+ .mm79-home-flow em,.mm79-guide-strip em,.mm79-optional-inline{display:inline-block;margin-left:6px;padding:2px 6px;border:1px solid #ab9a80;border-radius:6px;color:#ebd5ae;font-size:10px;font-style:normal;font-weight:700}
+ .mm79-hero-note{margin-top:11px;color:#bbc9d7;font-size:12px}
+ .mm79-guide-strip{flex-wrap:wrap;gap:5px;padding:11px 13px}
+ .mm79-guide-strip span{font-size:11.5px;white-space:nowrap}
+ .mm79-help-overview{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mm79-help-overview button{min-height:160px;padding:13px 10px}
+ .mm79-help-overview .mm79-optional-card{border-style:dashed;background:#253244}
+ .mm79-help-overview b{font-size:13px}
+ .mm79-help-overview small{font-size:11px}
+ .mm79-overview-intro{font-size:13px;color:#b9c8d9;margin:8px 0 13px;line-height:1.85}
+ .mm79-skip{padding:12px 15px;border-radius:10px;background:#213447;border:1px solid #52708b;color:#d5e4f3;font-size:12px;line-height:1.8}
+ .mm79-skip strong{color:#f1d4a9}
+ .mm79-participant{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:17px 0 24px;padding:19px 24px;background:#1b3440;border:1px solid #477081;border-radius:13px}
+ .mm79-participant h2{font-size:18px;margin:6px 0}.mm79-participant p{color:#b9d0de;font-size:13px;margin:0;line-height:1.65}
+ .mm79-participant .btn{flex-shrink:0}
+ .mm79-guide-short p{margin-bottom:8px}
+ @media(max-width:1150px){.mm79-help-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.mm79-help-overview button{min-height:130px}}
+ @media(max-width:610px){.mm79-help-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.mm79-help-overview button{min-height:138px}.mm79-participant{align-items:flex-start;flex-direction:column;padding:16px}.mm79-home-flow{gap:5px}.mm79-home-flow span{font-size:11px;padding:6px 8px}}
+ `;document.head.appendChild(mm79Style);
+
+ const mm77PreviousRender=render;
+ render=function(){
+   if(!room.mode&&stage===-3){mm77Frame(mm77Home());return;}
+   if(!room.mode&&stage===-4){mm77Frame(mm77Guide());return;}
+   if(!room.mode&&stage===15){mm77Frame(mm77Join());return;}
+   if(!room.mode&&stage===13){mm77Frame(mm77Host());return;}
+   if(!room.mode&&stage===16){mm77Frame(mm77ImportedSuccess());return;}
+   mm77PreviousRender();
+   if(!room.mode&&stage===-1){const main=document.querySelector('.main');if(main){const first=main.querySelector('.cc-steps')||main.querySelector('.panel');if(first)first.insertAdjacentHTML('beforebegin',mm77Flow(wStep>=6?2:1));}}
+   if(!room.mode&&stage===-2){const main=document.querySelector('.main');if(main){const first=main.querySelector('.panel');if(first)first.insertAdjacentHTML('beforebegin',mm77Flow(3));const ready=mm77HasScenario();if(ready)main.insertAdjacentHTML('beforeend',`<div class="panel"><h2>読み込み済みのシナリオ</h2><p>現在の作品：<strong>${E(data.meta.title)}</strong></p><div class="mm77-route-footer"><button class="btn primary" data-mm77="go" data-target="13">この作品でセッションを作成 →</button><button class="btn" data-mm77="go" data-target="9">シナリオの管理・編集</button></div></div>`);}}
+   if(!room.mode&&(stage===8||stage===9||stage===10||stage===11||stage===12||stage===14||stage===7)){
+      const main=document.querySelector('.main');if(main&&!main.querySelector('.mm77-editor-cta'))main.insertAdjacentHTML('beforeend',`<div class="panel mm77-editor-cta"><h2>作品の準備ができたら</h2><p>シナリオの設定は読み込み時に反映済みです。編集せずそのまま進んでも構いません。</p><div class="mm77-route-footer"><button class="btn primary" data-mm77="go" data-target="13">セッションを作成 →</button><button class="btn ghost" data-mm77="go" data-target="-3">トップへ戻る</button></div></div>`);
+   }
+ };
+ appRoot.addEventListener('click',e=>{
+   const b=e.target.closest('[data-mm77]');if(!b)return;
+   if(b.dataset.mm77==='go'){
+     e.preventDefault();mm77Go(Number(b.dataset.target));
+   }
+ },true);
+ appRoot.addEventListener('keydown',e=>{
+   if(e.target.classList?.contains('brand')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mm77Go(-3);}
+   if(stage===15&&e.key==='Enter'&&e.target?.id==='v5-room-code'){e.preventDefault();document.querySelector('[data-v5="room-join"]')?.click();}
+ },true);
+ // 無限マダミス v7.9 — visitors see "シナリオファイル" instead of implementation jargon.
+ // All original JSON serializers, validators and AI prompts remain unchanged.
+ const mm78Css=document.createElement('style');
+ mm78Css.textContent=`
+ .mm78-guide{margin:16px 0 20px;padding:15px 18px;background:linear-gradient(105deg,#252e3c,#1c2531);border:1px solid #59657a;border-left:3px solid #d9b77e;border-radius:13px;}
+ .mm78-guide strong{color:#f2d39d;font-size:15px;display:block;margin-bottom:6px}
+ .mm78-guide p{margin:3px 0 8px;color:#e4eaf3;line-height:1.9}
+ .mm78-guide .mm78-minor{font-size:12px;color:#b6c3d2}
+ .mm78-steps{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+ .mm78-steps span{padding:5px 10px;border-radius:8px;background:#344052;font-size:12px;color:#f0eff0}
+ .mm78-steps i{color:#d9b77e;font-style:normal}
+ .mm78-terms{margin-top:10px;color:#9faebb;font-size:12px}
+ .mm78-terms summary{cursor:pointer;color:#aec7d8}
+ `;
+ document.head.appendChild(mm78Css);
+ const mm78TextRules=[
+   ['AIシナリオの読み込み・管理編集','シナリオの読み込み・管理編集'],
+   ['別のJSONを読み込む','別のシナリオを読み込む'],
+   ['完成JSONをバックアップ','シナリオを保存する'],
+   ['完成JSON','シナリオファイル'],
+   ['JSONファイル','シナリオファイル'],
+   ['JSON・TXTファイルから読み込む','ファイルを選んで読み込む'],
+   ['ChatGPTの回答から設計ページへ自動入力','AIが作ったシナリオを読み込む'],
+   ['ChatGPTのJSONを貼り付ける','AIの回答を貼り付ける'],
+   ['ChatGPTの回答を貼り付ける','AIの回答を貼り付ける'],
+   ['JSONのコードブロック','AIが出力したシナリオの内容'],
+   ['JSONを認識しました','シナリオの内容を確認しました'],
+   ['JSONを作品データとして取り込みました','シナリオを読み込みました'],
+   ['JSONを読み込むと何ができる？','シナリオを読み込むと何ができる？'],
+   ['JSONの読み込み・管理へ','シナリオの読み込み・管理へ'],
+   ['設計データをJSON保存','設計データを保存'],
+   ['旧形式の設計JSONを開く','以前の設計データを開く'],
+   ['現在の作品を互換JSONで保存','現在のシナリオを保存'],
+   ['プロジェクトJSONを書き出す','シナリオの設計データを保存'],
+   ['正本JSON','完成シナリオデータ'],
+   ['AIでJSON生成','AIでシナリオを作成'],
+   ['JSON読み込み','シナリオを読み込む'],
+   ['JSONを読み込む','シナリオを読み込む'],
+   ['JSONを生成','シナリオを作成'],
+   ['JSONを取り込む','シナリオを読み込む'],
+   ['JSONを保存','シナリオを保存'],
+   ['JSONを作成','シナリオを作成'],
+   ['JSONに書き出して','シナリオファイルとして保存して'],
+   ['JSONの内部形式名は互換性維持のため変更していません。',''],
+   ['JSON','シナリオファイル'],
+   ['シナリオファイルファイル','シナリオファイル'],
+   ['シナリオファイルコードブロック','AIの回答文'],
+   ['シナリオファイルを貼り付け','AIの回答文を貼り付け'],
+   ['完全シナリオファイルで保存','シナリオファイルとして保存'],
+   ['旧方式：設計シナリオファイルのみ','旧方式：設計データのみ'],
+   ['貼り付けたシナリオファイルを検査する','貼り付けた内容を確認'],
+   ['AIの回答を読み込む','シナリオを読み込む'],
+   ['API接続・課金連携は不要です。','AIとの自動接続や追加課金は必要ありません。'],
+   ['WebRTC通信','インターネット上の通信'],
+   ['WebRTCの制限','通信方式の制限']
+ ];
+ function mm78Translate(root){
+   if(!root)return;
+   const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   const nodes=[];let n;
+   while(n=walk.nextNode()){
+     if(!n.nodeValue||!n.nodeValue.trim())continue;
+     const parent=n.parentElement;
+     if(parent?.closest('textarea,input,option,pre,code,script,style,[contenteditable="true"],.usercontent'))continue;
+     nodes.push(n);
+   }
+   for(const t of nodes){let v=t.nodeValue;
+     for(const [from,to] of mm78TextRules)v=v.split(from).join(to);
+     if(v!==t.nodeValue)t.nodeValue=v;
+   }
+   for(const el of root.querySelectorAll('input[placeholder],textarea[placeholder]')){
+     const original=el.getAttribute('placeholder');
+     if(!original||!/(?:ChatGPTのJSON|JSONを貼り付け)/.test(original))continue;
+     el.setAttribute('placeholder','AIから受け取った文章をここに貼り付けてください');
+   }
+ }
+ const mm78PreviousRender=render;
+ render=function(){
+   mm78PreviousRender();
+   if(room.mode)return;
+   mm78Translate(document.querySelector('.main'));
+   mm78Translate(document.querySelector('.sidebar'));
+   if(stage===-2){
+     const main=document.querySelector('.main');
+     const note=main?.querySelector('.mm-import-note');
+     if(note)note.remove(); // Detailed, nontechnical instructions appear once below.
+     const importHead=[...(main?.querySelectorAll('h2')||[])].find(x=>x.textContent.trim()==='一括完成ファイルを読み込む');
+     if(importHead){
+       importHead.textContent='AIが作ったシナリオを読み込む';
+       const desc=importHead.parentElement?.querySelector('p');
+       if(desc)desc.textContent='AIから受け取ったシナリオファイルを選ぶと、登場人物や証拠などの情報をまとめて登録できます。ファイルがないときは、AIの回答文を貼り付ける方法も使えます。';
+     }
+     const fileBtn=main?.querySelector('[data-action="bridge-file"]');
+     if(fileBtn){fileBtn.textContent='シナリオファイルを選ぶ';fileBtn.classList.add('primary');}
+     const firstPanel=main?.querySelector('.panel');
+     if(firstPanel&&!main.querySelector('.mm78-guide'))firstPanel.insertAdjacentHTML('beforebegin',`<div class="mm78-guide"><strong>AIが作った作品を、ここから読み込めます</strong><p>AIから受け取ったファイルを保存して、下の「シナリオファイルを選ぶ」を押してください。<br>AIがファイルではなく文章で返したときは、その文章を貼り付けて「内容を確認」を押します。</p><div class="mm78-steps"><span>AIで作成</span><i>→</i><span>ファイルを保存</span><i>→</i><span>ここで開く</span><i>→</i><span>セッション作成</span></div><details class="mm78-terms"><summary>対応しているファイル形式について</summary>拡張子が .json または .txt のファイルを読み込めます。ファイルの中身を手で編集する必要はありません。</details></div>`);
+   }
+   if(stage===-1&&wStep===6){
+     const main=document.querySelector('.main');
+     const firstPanel=main?.querySelector('.panel');
+     if(firstPanel&&!main.querySelector('.mm78-guide'))firstPanel.insertAdjacentHTML('beforebegin',`<div class="mm78-guide"><strong>あとはAIにシナリオを作ってもらうだけ</strong><p>下の「AIへの指示をコピー」を押して、ChatGPT・GeminiなどのAIに貼り付けてください。<br>AIから完成したシナリオファイルを受け取ったら、保存して「シナリオを読み込む」へ進みます。</p><div class="mm78-steps"><span>指示をコピー</span><i>→</i><span>AIに貼り付ける</span><i>→</i><span>ファイルを保存</span><i>→</i><span>読み込む</span></div></div>`);
+     for(const par of main?.querySelectorAll('p')||[]){
+       if(par.textContent.includes('casecraft_complete.json')&&par.textContent.includes('推奨：ChatGPT')){
+         par.textContent='推奨：ChatGPT・Gemini・Claudeなどの高性能AIで、完成したシナリオを1つのファイルとして保存してください。ファイルを作れないAIの場合は、出力された文章を次の画面に貼り付けることもできます。';
+       }
+     }
+     const copy=main?.querySelector('[data-action="w-copy"]');if(copy)copy.textContent='AIへの指示をコピー';
+     const go=main?.querySelector('[data-action="go-import"]');if(go)go.textContent='シナリオを読み込む →';
+   }
+   if(stage===13||stage===7||stage===8||stage===9||stage===10||stage===11||stage===12||stage===14){
+     const main=document.querySelector('.main');
+     if(main&&!main.querySelector('.mm79-guide-strip')){
+       const first=main.querySelector('.topline')||main.querySelector('.panel');
+       if(first)first.insertAdjacentHTML('afterend',mm77Flow(stage===13?5:4));
+     }
+   }
+ };
+
+ // On each fresh visit, show the entry point. Returning to a live room remains controlled by the existing reconnect function.
+ if(!room.mode)stage=-3;
+ document.title='無限マダミス | AIで作る・みんなで遊ぶ';
+})();
+
+
+// 無限マダミス v8.0 — shared random investigation piles, readable narrative, persistent shared briefing.
+// All overrides live inside the main app closure, so they work in imported scenarios and live rooms.
+const mm80Css=document.createElement('style');
+mm80Css.id='mm80-css';
+mm80Css.textContent=`
+.mm80-brief-btn{border-color:#b89b6b!important;color:#f5d8a7!important;font-weight:750}
+.mm80-briefing{position:fixed;inset:0;z-index:2100;background:rgba(5,12,22,.77);display:flex;align-items:center;justify-content:center;padding:16px}
+.mm80-briefing[hidden]{display:none!important}
+.mm80-brief-dialog{background:#172435;border:1px solid #5a7190;color:#edf3f9;width:min(920px,100%);max-height:88vh;overflow:auto;border-radius:15px;padding:20px 24px;box-shadow:0 24px 90px #0008}
+.mm80-brief-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-20px;background:#172435;padding:15px 0;z-index:1;border-bottom:1px solid #3a4b60}
+.mm80-brief-head h2{margin:0;font-size:21px}
+.mm80-brief-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:14px}
+.mm80-brief-section{background:#1b2d41;border:1px solid #3a5065;border-radius:11px;padding:16px;min-width:0}
+.mm80-brief-section h3{margin:0 0 12px;color:#efcf98;font-size:16px}
+.mm80-brief-section .v6-prose{overflow-wrap:anywhere;line-height:1.85}
+.mm80-brief-section.mm80-wide{grid-column:1/-1}
+.mm80-deck-type{display:inline-block;border:1px solid #657b94;border-radius:99px;padding:3px 10px;margin:5px 0;color:#cedcee;font-size:12px}
+.mm80-board-help{font-size:13px;line-height:1.75;color:#c3d5e8}
+.mm80-brief-status{font-size:12px;color:#bcd1de}
+.mm80-v80-title{font-weight:800;color:#f4d5a4}
+.mm80-deck-selector{border:1px solid #445b74;border-radius:10px;padding:12px 14px;background:#1b2a3d}
+.mm80-deck-selector h3{margin:5px 0 8px;font-size:17px}
+.mm80-shared-intro{background:#1c3046;border:1px solid #46617d;padding:11px 16px;border-radius:9px;margin:6px 0 15px;color:#d4e4ed}
+.mm80-public-note{border-left:3px solid #c6a16d;padding:7px 15px;margin:12px 0;color:#cbd9e7}
+@media(max-width:720px){.mm80-brief-body{grid-template-columns:1fr}.mm80-brief-dialog{padding:12px}.mm80-brief-head{top:-12px}.mm80-brief-section.mm80-wide{grid-column:auto}.mm80-briefing{padding:5px}}
+`;
+document.head.appendChild(mm80Css);
+
+function mm80IntroFromExisting(){
+  // Legacy introductions deliberately labeled for unconditional distribution may appear in the reference sheet.
+  return (data.clues||[]).filter(c=>/導入|開始前|最初/.test(c.phase||'')&&/無条件|全員|公開|最初/.test(c.condition||'')).map(c=>`${c.title||''}\n${c.description||''}`).join('\n\n');
+}
+function mm80CommonInfo(){
+  const supplied=String(v6kit().commonInfo||data.documents?.commonInfo||'').trim();
+  return supplied||mm80IntroFromExisting()||'公開されている人物紹介・山荘の案内は、あらすじと導入に記載されています。';
+}
+function mm80DeckType(d){
+  const ty=String(d.subjectType||'').toLowerCase();
+  if(ty==='victim'||ty==='npc')return '被害者・関係者';
+  if(ty==='location'||ty==='place')return '場所';
+  if(ty==='character'||ty==='pc')return '参加者';
+  if(data.characters.some(c=>c.id===d.owner))return '参加者・関係者';
+  return '調査先';
+}
+
+// Cards drawn from a pile are never forced into public evidence at round start.
+const mm80PriorUnlock=v6Unlock;
+v6Unlock=function(){
+  if(v6kit().cardSystem==='decks')return;
+  return mm80PriorUnlock();
+};
+const mm80PriorSnapshot=snapshot;
+snapshot=function(token){
+  const v=mm80PriorSnapshot(token);
+  if(!v||!v.public)return v;
+  v.public.commonInfo=mm80CommonInfo();
+  if(v.public.cardSystem==='decks'){
+    // Legacy evidence descriptions are no longer injected into everyone's card grid mid-game.
+    v.public.cards=[];
+  }
+  const state=room.state;
+  v.public.decks=v6kit().decks.map(d=>{
+    const remaining=(d.cards||[]).filter(c=>!state?.drawn?.[c.id]);
+    const ix=Number(state?.roundIndex||0);
+    const available=remaining.filter(c=>Number(c.unlockRound||0)<=ix);
+    return {id:d.id,title:String(d.title||'情報'),owner:d.owner||'',subjectType:d.subjectType||'',typeLabel:mm80DeckType(d),drawMode:'random',total:(d.cards||[]).length,remaining:remaining.length,available:available.length,drawn:(d.cards||[]).length-remaining.length};
+  });
+  return v;
+};
+
+// Every player can choose any visible subject. Host decides the randomized hidden card, never the client.
+v6Draw=function(token,deckId){
+  const s=room.state,role=s?.assignments?.[token];
+  if(!s||s.scene!=='rounds'||!role||v6kit().cardSystem!=='decks'||s.ready?.[token])return;
+  const round=v6Rounds()[s.roundIndex];
+  if(!round)return;
+  const used=(s.roundDraws[round.id]||{})[role]||0;
+  if(used>=Number(round.drawLimit)||Number(round.drawLimit)<1)return;
+  const deck=v6kit().decks.find(x=>x.id===deckId);
+  if(!deck||(Array.isArray(round.deckIds)&&round.deckIds.length&&!round.deckIds.includes(deck.id)))return;
+  const available=(deck.cards||[]).filter(x=>!s.drawn[x.id]&&Number(x.unlockRound||0)<=s.roundIndex);
+  if(!available.length)return;
+  let randomIndex=Math.floor(Math.random()*available.length);
+  if(window.crypto&&typeof window.crypto.getRandomValues==='function'){
+    const b=new Uint32Array(1);window.crypto.getRandomValues(b);randomIndex=b[0]%available.length;
+  }
+  const found=available[randomIndex];
+  s.drawn[found.id]=role;
+  if(!s.roundDraws[round.id])s.roundDraws[round.id]={};
+  s.roundDraws[round.id][role]=used+1;
+  roomEvent('draw',(data.characters.find(x=>x.id===role)?.name||role)+'が「'+(deck.title||'調査先')+'」から情報を1枚引きました。');
+  sendSnapshot();
+};
+
+// A public-investigation card is not a personal confession. Do not give another character's secrets to the drawer.
+v6Share=function(token,cardId,to){
+  const s=room.state,role=s?.assignments?.[token],c=v6DeckCard(cardId);
+  if(!role||!c||s.drawn?.[cardId]!==role||!['rounds','voting'].includes(s.scene))return;
+  if(!(to==='all'||(PCIDS().includes(to)&&to!==role)))return;
+  if(s.shares.some(x=>x.cardId===cardId&&x.to===to))return;
+  const time=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+  s.shares.push({cardId,from:role,to,time});
+  // Only an explicit, author-confirmed secretOwner allows automatic disclosure counting.
+  if(c.secretOwner===role&&['partial','core','full'].includes(c.secretLevel)){
+    s.disclosures.push({from:role,to,level:c.secretLevel,time,sourceId:cardId});
+  }
+  roomEvent('share',(data.characters.find(x=>x.id===role)?.name||role)+'が情報カードを'+(to==='all'?'全員':'指定した相手')+'へ見せました。');
+  sendSnapshot();
+};
+
+v6Board=function(v,role){
+  const s=v.session,p=v.public,k=v.private||{},round=p.rounds[s.roundIndex];
+  const used=Number(k.drawnThisRound||0),max=Number(round?.drawLimit||0);
+  const deckHTML=p.cardSystem==='decks'?`<h2>調査する人物・場所を選ぶ</h2><div class="mm80-shared-intro">誰でも、どの山からでも引けます。選んだ場所にある伏せ札から、内容を見ずにランダムで1枚取得します。情報を他の人に見せるかどうかは自由です。</div>
+  <div class="v6-cardshelf">${(p.decks||[]).map(d=>{
+    const can=!!role&&!s.readyMe&&used<max&&d.available>0;
+    return `<article class="v6-deck mm80-deck-selector"><div class="v6-cardback">${Number(d.remaining)||'0'}</div><span class="mm80-deck-type">${E(d.typeLabel||'調査先')}</span><h3>${E(d.title||'情報カード')}</h3><small>残り${d.remaining}枚${d.available!==d.remaining?'（今引ける'+d.available+'枚）':''} ／ 全員が調査可能</small><button class="btn primary" data-v6="deck-draw" data-id="${E(d.id)}" ${can?'':'disabled'}>${d.remaining? 'この山からランダムに1枚引く':'引き終わりました'}</button></article>`;
+  }).join('')||'<p>調査できるカード山が登録されていません。</p>'}</div>
+  <h2>あなたが引いたカード・共有された情報</h2><div class="v6-card-grid">${(k.hand||[]).map(c=>v6Card(c,role,true,p.characters)).join('')||'<p class="v6-muted">手札はまだありません。調査したい人物や場所を選んでください。</p>'}</div>`:
+  `<div class="v6-panel"><h2>カードを引かない作品</h2><p>会話と公開情報を使って進めます。</p></div>`;
+  return `<div class="v6-roundstats"><span>第${s.roundIndex+1}ラウンド / 全${p.rounds.length}回</span><span>今回引いた枚数 ${used}/${max}枚</span><span>残り時間 <b class="v6-clock" data-v5-clock>${clockText(s.timer.running?Math.max(0,Math.ceil((s.timer.endsAt-Date.now())/1000)):s.timer.remaining)}</b></span></div>${deckHTML}<div class="mm80-public-note">最初から全員が知っている内容は、画面上部の「共通情報を見返す」からいつでも確認できます。</div>`;
+};
+
+const mm80PriorCardsScreen=cardsScreen;
+cardsScreen=function(){
+  const k=v6kit(),decks=k.decks;
+  const list=`<div class="panel"><h2>調査カードを整理</h2><p>カード山は「参加者」「被害者・関係者」「場所」ごとに作ります。誰でもどの山を引くこともできます。各山に3枚程度が目安です。最初から全員が知る情報はカードにせず、あらすじ・導入・共通情報へ記入してください。</p><div class="v6-inline"><label>カード方式<select data-v6-field="cardSystem"><option value="decks" ${k.cardSystem==='decks'?'selected':''}>共通の調査カード山</option><option value="none" ${k.cardSystem==='none'?'selected':''}>カードなし</option></select></label><button class="btn primary" data-mm80="deck-add">＋ 調査先を追加</button></div><div class="v6-cardshelf">${decks.map(d=>`<article class="v6-deck"><div class="v6-cardback">?</div><span class="mm80-deck-type">${E(mm80DeckType(d))}</span><h3>${E(d.title||'情報カード')}</h3><small>${d.cards?.length||0}枚 ／ 誰でも引ける</small><div class="v6-buttons"><button class="btn small" data-v6="deck-edit" data-id="${E(d.id)}">編集</button><button class="btn ghost small" data-v6="deck-remove" data-id="${E(d.id)}">削除</button></div></article>`).join('')||'<p>カード山がありません。上のボタンから追加できます。</p>'}</div></div>`;
+  const edit=decks.filter(x=>x.id===v6DeckEdit).map(d=>`<div class="panel"><h2>${E(d.title||'情報カード')} の編集</h2><div class="v6-editor-row"><label>調査先の名前<input data-v6-deck="title" data-id="${E(d.id)}" value="${E(d.title||'')}"></label><label>種類<select data-mm80-deck="subjectType" data-id="${E(d.id)}"><option value="character" ${d.subjectType==='character'||!d.subjectType&&data.characters.some(x=>x.id===d.owner&&x.isPlayer)?'selected':''}>参加者</option><option value="victim" ${d.subjectType==='victim'?'selected':''}>被害者・関係者</option><option value="location" ${d.subjectType==='location'||!d.subjectType&&!data.characters.some(x=>x.id===d.owner)?'selected':''}>場所</option></select></label></div><p class="v6-muted">取得順は毎回ランダムです。カード本文は引いた本人だけが読み、その後で公開・密談を選べます。</p><div class="v6-cardshelf">${(d.cards||[]).map((c,i)=>`<article class="v6-editor-card"><h3>${i+1}枚目：${E(c.title||'無題')}</h3><div class="v6-inline"><button class="btn small" data-v6="deck-card-edit" data-id="${E(c.id)}">編集</button><button class="btn ghost small" data-v6="deck-card-delete" data-id="${E(c.id)}">削除</button></div></article>`).join('')}</div><button class="btn primary" data-v6="deck-card-add" data-id="${E(d.id)}">＋ この調査先へカードを追加</button></div>`).join('');
+  const editor=v6CardEdit?(()=>{const c=v6DeckCard(v6CardEdit);return c?`<div class="panel"><h2>伏せ札の内容を編集</h2><label>カードの見出し<input data-v6-deckcard="title" data-id="${E(c.id)}" value="${E(c.title||'')}"></label><label>見つかる情報<textarea rows="7" data-v6-deckcard="body" data-id="${E(c.id)}">${E(c.body||'')}</textarea></label><div class="v6-inline"><label>発見できるラウンド（0は最初から）<input type="number" min="0" data-v6-deckcard="unlockRound" data-id="${E(c.id)}" value="${Number(c.unlockRound)||0}"></label><label>秘密の扱い<select data-v6-deckcard="secretLevel" data-id="${E(c.id)}"><option value="none" ${(c.secretLevel||'none')==='none'?'selected':''}>通常の調査情報</option><option value="partial" ${c.secretLevel==='partial'?'selected':''}>本人の秘密の一部</option><option value="core" ${c.secretLevel==='core'?'selected':''}>本人の核心秘密</option><option value="full" ${c.secretLevel==='full'?'selected':''}>本人の秘密全体</option></select></label></div><p class="v6-muted">カードを共有しただけで勝手に本人の秘密を失点扱いにしません。特別なカードで共有時の失点判定をしたい場合は、上級者向けデータに secretOwner を明示します。それ以外はゲーム中に本人が「秘密開示」を申告します。</p><button class="btn" data-v6="deck-card-close">編集を閉じる</button></div>`:''})():'';
+  const rounds=`<div class="panel"><h2>調査ラウンドと取得枚数</h2><p>制限枚数は「1人につき、このラウンド全体で何枚引けるか」です。どの山を選んでも合計で数えます。</p>${v6Rounds().map((r,i)=>`<div class="v6-editor-row"><label>ラウンド${i+1}<input data-v6-round="title" data-index="${i}" value="${E(r.title)}"></label><div class="v6-inline"><label>時間（分）<input type="number" min="1" data-v6-round="minutes" data-index="${i}" value="${Number(r.minutes)||10}"></label><label>1人の取得枚数<input type="number" min="0" data-v6-round="drawLimit" data-index="${i}" value="${Number(r.drawLimit)||0}"></label><button class="btn ghost small" data-v6="round-remove" data-index="${i}">削除</button></div></div>`).join('')}<button class="btn" data-v6="round-add">＋ ラウンドを追加</button></div>`;
+  return list+edit+editor+rounds+'<details class="panel"><summary>古い形式の公開証拠やイベントを確認する</summary><p>以前のバージョンで作ったカードです。共通の調査カード山を使う作品では、これらは途中で自動公開されません。開始時に共有したい情報は「共通情報」に移してください。</p></details>';
+};
+
+// Provide the public briefing from the scenario-management page, not the card piles.
+const mm80PriorSynopsis=synopsisScreen;
+synopsisScreen=function(){
+  const html=mm80PriorSynopsis();
+  const panel=`<div class="panel"><h2>共通情報（ゲーム中いつでも見られる）</h2><p>初めから全員が知っている人物紹介・舞台・出来事・館内案内などを記入します。途中で引く伏せ札はここへ入れません。</p><textarea data-mm80="common-info" rows="9" placeholder="例：今夜の参加者は3人。行方不明者は1人。建物の見取り図と、一年前に起きた出来事をここに書きます。">${E(v6kit().commonInfo||'')}</textarea><p class="v6-muted">古いシナリオでは開始時から公開されていた資料を一部補助表示します。AIに新しく作らせる場合は「共通情報」を別に生成してください。</p></div>`;
+  return html+panel;
+};
+
+// Persistent shared facts for story, casting, reading, all investigation rounds, votes and endings.
+const mm80PriorRenderPlay=renderPlay;
+renderPlay=function(){
+  mm80PriorRenderPlay();
+  if(!room.mode)return;
+  const v=room.mode==='guest'?room.view:room.state?snapshot(room.token):null;
+  if(!v?.public)return;
+  const header=document.querySelector('.v6-shell .v6-header .v6-row')||document.querySelector('.v6-shell .v6-header');
+  if(header&&!header.querySelector('[data-mm80="brief-open"]')){
+    const btn=document.createElement('button');btn.className='btn ghost small mm80-brief-btn';btn.dataset.mm80='brief-open';btn.textContent='📖 あらすじ・共通情報';
+    header.insertBefore(btn,header.firstChild);
+  }
+  const shell=document.querySelector('.v6-shell');
+  if(shell&&!shell.querySelector('.mm80-briefing')){
+    const layer=document.createElement('div');layer.className='mm80-briefing';layer.hidden=true;
+    const guide=String(v.public.guide||'');
+    const cast=(v.public.characters||[]).map(x=>`<p><b>${E(x.name)}</b>：${E(x.publicBio||'')}</p>`).join('');
+    layer.innerHTML=`<div class="mm80-brief-dialog" role="dialog" aria-label="あらすじ・共通情報" aria-modal="true"><div class="mm80-brief-head"><h2>いつでも見返せる共通情報</h2><button class="btn ghost" data-mm80="brief-close">閉じる ×</button></div><div class="mm80-brief-body"><section class="mm80-brief-section"><h3>あらすじ</h3><div class="v6-prose">${v6Paragraphs(v.public.synopsis||'')}</div></section><section class="mm80-brief-section"><h3>導入</h3><div class="v6-prose">${v6Paragraphs(v.public.intro||'')}</div></section><section class="mm80-brief-section mm80-wide"><h3>共通情報</h3><div class="v6-prose">${v6Paragraphs(v.public.commonInfo||'')}</div></section><section class="mm80-brief-section"><h3>公開プロフィール</h3><div class="v6-prose">${cast}</div></section><section class="mm80-brief-section"><h3>共通ルール</h3><div class="v6-prose">${v6Paragraphs(guide)}</div></section></div></div>`;
+    shell.appendChild(layer);
+  }
+};
+appRoot.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mm80]');if(!b)return;
+  if(b.dataset.mm80==='brief-open'){const layer=document.querySelector('.mm80-briefing');if(layer){layer.hidden=false;layer.querySelector('[data-mm80="brief-close"]')?.focus();}return;}
+  if(b.dataset.mm80==='brief-close'){const layer=document.querySelector('.mm80-briefing');if(layer)layer.hidden=true;return;}
+  if(b.dataset.mm80==='deck-add'){
+    const k=v6kit();const id='DECK-SUBJECT-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
+    k.decks.push({id,title:'新しい調査先',owner:'all',subjectType:'location',drawMode:'random',cards:[]});k.cardSystem='decks';v6DeckEdit=id;save();render();return;
+  }
+},true);
+appRoot.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.mm80==='common-info'){v6kit().commonInfo=t.value;save();}
+  if(t.dataset.mm80Deck){const deck=v6kit().decks.find(d=>d.id===t.dataset.id);if(deck){deck[t.dataset.mm80Deck]=t.value;save();}}
+},true);
+appRoot.addEventListener('change',e=>{if(e.target.dataset.mm80Deck)render();},true);
+appRoot.addEventListener('click',e=>{if(e.target.classList?.contains('mm80-briefing'))e.target.hidden=true;},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const layer=document.querySelector('.mm80-briefing');if(layer&&!layer.hidden){layer.hidden=true;e.stopPropagation();}}},true);
+
+// Pre-generation rules are a FIRST-CLASS CONTRACT. Earlier prompts may contain old owner/deck examples;
+// this last block overrides them and is intentionally explicit about conflicts.
+const mm80PriorPrompt=makeCompletePrompt;
+makeCompletePrompt=function(){
+  const base=mm80PriorPrompt();
+  const priority=`\n\n【無限マダミス v8.0 最終・最優先指示：テストプレイ結果を反映】
+この指示が古い指示と食い違う場合は、必ずここを優先する。過去版の「PC専用のカード山」「公開証拠を途中で無条件配布」「全員が秘密を明かしたら悲劇的結末」などは採用しない。
+
+【1. 秘密を隠す理由に実際の重みを持たせる】
+・秘密と今回の事件の関連度は自由。全く無関係な別件犯罪、裏切り、隠した過去でもよい。必須なのは「本人が黙り続ける理由」の説得力。事件への関係性を無理につくる必要はない。
+・情報を伏せる理由を「仲間に知られたら恥ずかしい」だけで済ませない。相手を信用できない具体的な過去、別の人物を巻き込む、取り消せない証拠が残る、話すと第三者に伝わり得る、誤解されて自分が犯人扱いされる、守る約束を破る等、当人の立場から筋が通る理由にする。ただし秘密は全員が犯罪とは限らない。
+・「この3人に話して口止めしてもらえばいいだけでは？」とプレイヤーに突っ込まれたら弱い設計。情報が共有されるリスクや個人の心理を自然に成立させる。ただし口止めで十分なら、そもそも重大なコストとして扱わない。
+・秘密の価値は事件解決のためだけの装置ではない。各自が実際に交渉し、情報を少しずつ話す選択ができる。隠しても事件の議論は進む。
+
+【2. カード1枚で犯人を断定させない】
+・無実PCの秘密の開示と引き換えに、犯人の顔・フルネームが写った映像、本人確定ログ、本人が犯行を告白する録音等が手に入る構造は不可。公開ボタン一つで勝負が終わらないようにする。
+・音声、映像、出入りの記録、時刻、証言はそれぞれ不完全。ほかの人物にも説明可能な余地を残す。2〜4種類の別の場所・人物のカードや個々の記憶を組み合わせ、時間、行動、動機、説明の矛盾から推理させる。矛盾は論理的に絞り込めるが、単一資料だけでは決め手にしない。
+・真相への道筋を少なくとも2種類用意するのは望ましいが、無実2人が秘密を全面公開することを必須にしない。部分的な証言・他カードとの照合・誤解の解消でも進められるようにする。
+・現実的に第三者が照合できない証拠を「完全な証拠」と呼ばない。犯人の反論にも筋の通る理由を与える。ただし後出しの新事実で正しい推理を覆さない。
+
+【3. 全員共通の初期情報とカードを明確に分離】
+・project.playKit.commonInfo：開始時から全員が知っている舞台、登場人物、被害者、既知の経緯、館内・町の概要、必要な簡単な用語説明を、ネタバレなしの自然な日本語で記載する。documents.intro（導入）と重複しすぎず、進行中いつでも読み返せる。
+・最初から分かっている情報は、あらすじ・導入・commonInfo・本人HOへ入れる。開始時に公開済みのカードは原則ゼロ。project.clues に開始時の事実を記録する場合も、カードを引くゲーム用の情報として二重に公開しない。
+・カードはラウンド中に引いて初めて判明する新情報。場の全員に自動で公開せず、最初に見た本人が他の人に共有するか決める。
+
+【4. 誰でも人物・被害者・場所を調査できるランダム山】
+・playKit.cardSystem='decks'（カードなし希望の作品は除く）。playKit.decks は、参加PC全員の名前を題材にした山、被害者・主要NPCの山、舞台の調査場所の山を作る。場所は3〜5か所程度、各山におおむね3枚（最低3枚を推奨）。例：3PC＋被害者1人＋場所4か所＝8山・24枚。
+・各山の形式は {id:'DECK-...',title:'談話室',owner:'all',subjectType:'location'/'character'/'victim',drawMode:'random',cards:[{id,title,body,secretLevel:'none',unlockRound:0},...] }。ownerは旧式の引き手制限ではない。誰でもどの山からも、ラウンドの枚数制限内でランダムに取得できる。人物の山ならその人物に関する物証・行動・会話の断片、場所の山ならそこで見つかる資料や痕跡にする。カードタイトルに犯人や正体のネタバレを混ぜない。
+・カードが同じ情報を繰り返さないようにし、カードの初期配布・一斉公開を予定しない。カード本文は見つかった事実のみで、真相を断定するGM記述は含めない。引いた後は本人が任意に共有する。
+・個人の秘密の全容や、本人が自分から話すべき決定的な内容を、誰でも引けるカードへ丸ごと書かない。カードには周囲が気づいた不審な事実や断片のみを入れ、何を認めるかは本人の会話と選択に残す。
+・重要な進行はランダムカードの偏りで行き詰まらないように調整する。引けなかった人も議論に参加でき、推理材料の種類が毎ラウンド増える配分にする。
+
+【5. 読みやすく、遊びやすい文章】
+・小説風の難解な比喩、専門用語、造語、機械や法律の細かすぎる説明を避ける。日常会話で通じる日本語を使い、人物・行動・時間を先に書く。1文を短くし、1段落は2〜4文程度にまとめる。
+・例：「匿名認証番号の署名を照合」より「鍵の記録に残った番号を調べる」。必要な言葉は初出の直後に一言で説明する。名前、固有名詞、鍵、時間は表記統一。
+・各人のHOと手がかりは、初見の参加者が一度読めば意味を理解できる表現にする。わざと曖昧にするのは人物の認識や証拠の意味だけで、文章自体を難解にしない。
+
+【最終自己検査（実施してから一括納品）】
+①参加者・被害者・主要場所ごとに3枚程度の引き札があり、誰の山も誰でも引ける形式か。
+②最初から全員が知る情報がカードでなく、共通情報とHOにあるか。
+③2人の無実PCを含め、秘密を出しただけで犯人が即確定する構造になっていないか。
+④全秘密それぞれに、事件との関連度とは独立した具体的な暴露コストと、いま話せない自然な理由があるか。相手に口止めを頼めば済む設定になっていないか。
+⑤普通の日本語として読みやすく、口に出して理解できるか。
+⑥犯人最多票・他の人物最多票・同票/保留の結末があり、PL得点と人物の運命を混同していないか。
+⑦真実、個別HO、人物別時系列、引き札、解説に矛盾がなく、プレイヤーが知らないことが本人用文章へ漏れていないか。
+不具合がある場合は必ず完成データを修正してから、従来どおりシナリオファイル1つとして出力する。`; 
+  return base+priority;
+};
+makeBridgePrompt=makeCompletePrompt;
+
+// New validator guidance matches the new data model, without silently rewriting imported stories.
+const mm80PriorIssues=v75Issues;
+v75Issues=function(o,info){
+  const base=mm80PriorIssues(o,info);
+  const k=o?.project?.playKit||{},decks=Array.isArray(k.decks)?k.decks:[];
+  const warnings=base.filter(x=>!(x.path?.startsWith('project.playKit.decks[')&&x.path?.endsWith('].owner'))&&!(x.path==='project.playKit.decks'&&/各PC/.test(x.message||'')));
+  if(k.cardSystem==='decks'){
+    if(!String(k.commonInfo||o?.documents?.commonInfo||'').trim())warnings.push({level:'warn',path:'project.playKit.commonInfo',message:'全員がいつでも読み返す「共通情報」がありません。',request:'開始時から全員が知っていることを、証拠カードにせず共通情報にまとめる。'});
+    const pcs=(o.project?.characters||[]).filter(c=>c.isPlayer);
+    const characters=(o.project?.characters||[]).filter(c=>!c.isPlayer);
+    for(const person of [...pcs,...characters].filter(c=>c?.id)){
+      if(!decks.some(d=>d?.subjectId===person.id||d?.owner===person.id||String(d?.title||'').includes(String(person.name||'').split('（')[0])))warnings.push({level:'warn',path:'project.playKit.decks',message:`${person.name||person.id}の調査カード山が見つかりません。`,request:'人物に関する手掛かり3枚程度の共通調査カード山を追加する。'});
+    }
+    const locationCount=decks.filter(d=>d?.subjectType==='location'||d?.subjectType==='place').length;
+    if(locationCount<3)warnings.push({level:'warn',path:'project.playKit.decks',message:'場所の調査カード山が3つ未満です。',request:'舞台の主要な場所を3〜5か所選び、各地点を誰でも調査できるようにする。'});
+    decks.forEach((d,i)=>{
+      if(!Array.isArray(d?.cards)||d.cards.length<3)warnings.push({level:'warn',path:`project.playKit.decks[${i}].cards`,message:'この山のカードが3枚未満です。',request:'重複せず推理に役立つ断片的な情報を3枚程度用意する。'});
+    });
+  }
+  return warnings.filter((x,i,arr)=>arr.findIndex(y=>x.path===y.path&&x.message===y.message)===i);
+};
+
+// No visible text in the wizard should promise PC-exclusive piles.
+const mm80PriorWizard=wScreen;
+wScreen=function(){let html=mm80PriorWizard();if(wStep===6){html=html.replaceAll('各PCの伏せ札','人物・場所の共通調査カード').replaceAll('PCごとの伏せ札','誰でも引ける調査カード');}return html;};
+
+// The live round text continues to describe the new shared investigation piles.
+const mm81PrevRound=v6Round;
+v6Round=function(view,role){
+ let html=mm81PrevRound(view,role);
+ if(view?.public?.cardSystem==='decks'){
+  html=html.replaceAll('各自のカードの山から','人物・場所の共通カード山から').replaceAll('自分のカードの山から','好きな調査先の山から');
+ }
+ return html;
+};
+// Voluntary story-wide review: not tied to old data migration.
+reviseSecretBalancePrompt=function(){
+ const complete={format:COMPLETE_FORMAT,project:JSON.parse(JSON.stringify(data)),documents:data.documents||{}};
+ delete complete.project.documents;
+ const newest=makeCompletePrompt();
+ const latest=newest.slice(newest.lastIndexOf('【無限マダミス v8.1 最優先指示'));
+ return `あなたはマーダーミステリーの脚本編集者です。以下の作品の秘密の重さ、人物心理、推理の公平性と文章の分かりやすさを検証し、必要な部分を直した完成シナリオファイルを一括で作成してください。既存の良い部分は維持し、修正箇所に関係するHO・時系列・カード・結末は必ず整合させてください。
+
+${latest}
+
+【現在のシナリオ全データ】
+${JSON.stringify(complete,null,2)}`;
+};
+const mm81BaseCards=cardsScreen;
+cardsScreen=function(){
+ const old=mm81BaseCards();
+ return `<div class="panel"><h2>シナリオ全体の見直し（任意）</h2><p>秘密を隠す理由・推理の難しさ・カードの情報量が気になる場合だけ、AIへの見直し依頼文をコピーできます。</p><button class="btn ghost" data-mm81="copy-redesign">AIでシナリオを見直す指示をコピー</button></div>`+old;
+};
+appRoot.addEventListener('click',event=>{
+ const b=event.target.closest('[data-mm81="copy-redesign"]');if(!b)return;
+ bridgeCopy(reviseSecretBalancePrompt());
+},true);
+
+
+// Mugen Madamis v8.1 — secrecy stakes are independent of relevance to this case.
+const mm81SecretStandard = `
+【無限マダミス v8.1 最優先指示：秘密の重大さと事件への関連は別物】
+これより前の指示に「秘密は必ず事件に直結させる」「無実の2人が必ず重大な秘密を公開する」「全員が全部話さないと解けない」などとあっても、この節を優先してその条件を破棄する。過去のシナリオや既存のサンプルの性質に合わせる必要はない。
+
+【秘密の設計】
+・各PCの秘密について、(A)今回の事件との関連度、(B)それを知られる本人・第三者の損失、(C)本人が今この場でどこまで話すか、を別々に設計する。AがゼロでもBが十分重ければ重要な秘密として成立する。
+・例：今回の失踪事件とは関係がないが、別の事件で詐欺に加担していた、横領を続けている、違法な取引をした、誰かの人生を壊す裏切りを行った、保護中の第三者の居場所を知っているなど。暴露すると捜査や賠償、信頼する人への被害、地位や生活基盤の喪失が現実的に予想されるなら、沈黙は自然。ただし全員を犯罪者にしない。悪意・善意・誤解・守秘の動機を組み合わせる。
+・「恥ずかしい」「仲間と気まずくなる」だけなら通常は軽い秘密。事件で人が疑われている状況なら話した方が自然になる。軽い秘密を入れてもよいが、強い証拠を隠すための重大な心理的障害として使わない。
+・仲間数人へ話して「口止めしてね」で済みそうな秘密を重いものと扱わない。漏洩の現実的な経路、録音・資料の残存、法的な説明責任、相手との利害の対立、本人が他人を信用できない既知の事情を具体化する。ただし無理な漏洩リスクを捏造しない。沈黙の理由が弱ければ、その人物は告白してよい。
+・秘密そのものが事件と無関係な場合、証言の内容・疑われる別行動・言えない理由のどれかと接点を持たせてもよいが、接点は義務ではない。「事件と無関係の重大な秘密」は独立した人間ドラマとして採用できる。
+・各PCのHOに「何が知られると困るのか」「なぜこの相手にも知られたくないのか」「どんな状況なら一部だけ話すか」を本人視点の短い言葉で示す。目標や得点は秘密の重さの代わりにならない。
+
+【推理・公開の設計】
+・秘密を明かした途端に犯人の顔や名前が直接わかるような映像や台帳を与えない。真相は、カード・供述・移動・時間・矛盾など複数の別情報を照らし合わせて絞る。
+・ただし全てのPCの秘密を事件の証拠に変換しようとしない。事件と無関係な秘密を守ったまま犯人を推理できてもよいし、軽い秘密なら自然に明かされてもよい。特定の無実PCが告白しなければ進行できない構造を強制しない。
+・誰に何を話すかの選択が心理的に自然であることと、推理に必要な客観情報が公平に取得できることを両立させる。参加者・被害者・場所の共通山から誰でもランダムにカードを引き、取得後の公開は本人が選ぶ。開始時から知っている情報は共通情報・導入・HOに書く。
+・秘密が露見した後の別件の捜査や人間関係の変化は必要に応じて物語で描く。事件の結末は基本的に投票結果、プレイヤーの個人成績は別枠で判定する。
+
+【自分で反例を試す：出力前の検証】
+1. この秘密は今回の事件と無関係でも、他人に言いたくないほど具体的な損失があるか。
+2. この場にいる仲間だけに打ち明け、口止めを頼んだら困る理由が本当にあるか。ないなら自然に話す人物として扱えるか。
+3. 無実を証明する情報を持っている時、危険と利益を比べてもなお黙りたいか。そうでなければ話す展開が可能か。
+4. 無実PCの秘密を全員が守っても、客観的なカードから事件を推理する道筋が複数残るか。
+5. 特定の秘密を明かすだけで犯人が一発確定しないか。話した場合は推理のどの部分が進むのか。
+6. 3人の秘密の重さと理由に違いがあり、全員を極端な悪人・善人・脅迫被害者として一様にしていないか。
+7. 専門用語や凝った表現を減らし、一般の参加者が1回読んで理解できる日本語か。
+問題があれば、完成ファイルの出力前に人物と証拠の因果関係を直すこと。最終成果物はプレイ可能なシナリオファイル1つ。`;
+
+// Keep the earlier structural and schema instructions, but de-emphasize old mandatory confession-route tests.
+const mm81PreviousPrompt=makeCompletePrompt;
+function mm81NormalizePrompt(t){
+ return t
+  .replaceAll('【無実PCの秘密開示ルートA】','【推理ルートA（秘密の公開は任意）】')
+  .replaceAll('【秘密開示ルートA】','【推理ルートA】')
+  .replaceAll('【秘密開示ルートB】','【推理ルートB】')
+  .replaceAll('【全暴露時の代償】','【秘密公開時の個別帰結】')
+  .replaceAll('全秘密それぞれに、事件との具体的なつながり','各秘密に具体的な暴露コスト')
+  .replaceAll('無実の2人が別々の情報を握る','異なる調査ルートが存在する')
+  .replaceAll('全員が黙れば特定困難／無実PCの告白で推理が進む／全員が話せば事件は解けるが総合敗北。','事件の推理と個人の秘密は別軸。秘密を明かしても犯人が即確定せず、誰でも引ける調査カードから論理的に解ける。')
+  .replaceAll('秘密開示ルートA','推理ルートA')
+  .replaceAll('秘密開示ルートB','推理ルートB');
+}
+makeCompletePrompt=function(){return mm81NormalizePrompt(mm81PreviousPrompt())+'\n\n'+mm81SecretStandard;};
+makeBridgePrompt=makeCompletePrompt;
+const mm81PrevPromptFor=promptFor;
+promptFor=function(mode,person){
+ const content=mm81PrevPromptFor(mode,person);
+ return ['audit','write','handout','cluecards'].includes(mode)?mm81NormalizePrompt(content)+'\n\n'+mm81SecretStandard:content;
+};
+// Written review should flag missing stakes, not lack of a direct connection to the case.
+const mm81PrevSecretTests=secretBalanceTests;
+secretBalanceTests=function(p){
+ return mm81PrevSecretTests(p).filter(t=>!['無実PCの秘密開示ルートA','別の開示ルートB','全暴露時はPLの個人目標が未達','全暴露時は総合敗北'].includes(t.label));
+};
+const mm81PrevSecretPanel=secretBalancePanel;
+secretBalancePanel=function(p,compact=false){
+ let html=mm81PrevSecretPanel(p,compact);
+ html=html.replaceAll('理想：全員が黙れば特定困難／無実PCの告白で推理が進む／全員が話せば事件は解けるが総合敗北。',
+ '確認ポイント：秘密が事件と無関係でも構いません。「なぜ他人に話せないのか」が現実的か、開示の利点と損失を比べ、強い証拠を明かしただけで犯人が確定しないかを点検してください。');
+ if(!compact){html=html.replace('</div>', '</div>');}
+ return html;
+};
+const mm81PrevWizard=wScreen;
+wScreen=function(){
+ let html=mm81PrevWizard();
+ if(wStep===6){
+  html=html.replaceAll('3人用なら、原則として無実の2人が別々の情報を握る構造を指定します。', '3人それぞれに違う理由で隠したい事情を作ります。今回の事件と無関係な重大秘密も使えます。');
+  html=html.replaceAll('全員が黙る</b><small>犯人候補を絞るのは難しい', '全員が黙る</b><small>秘密は守れるが調査は進む')
+           .replaceAll('誰かが明かす</b><small>推理が進むが、その人は不利', '誰かが明かす</b><small>内容次第で疑いや人間関係が変わる')
+           .replaceAll('全員が明かす</b><small>真相に近づくが総合敗北', '全員が明かす</b><small>個人目標や別件の責任が問われることも');
+  const note='<div class="panel"><h2>秘密は事件と無関係でもOK</h2><p class="hint">重要なのは「本人が話したくない理由」の重さです。別件の犯罪、第三者を守る事情、失う生活や信頼など。軽い恥だけで決定的な証拠を隠し続ける展開は避けます。</p></div>';
+  html=html.replace('<textarea id="bridge-prompt"',note+'<textarea id="bridge-prompt"');
+ }
+ return html;
+};
+
+document.title='無限マダミス v8.1 | シナリオ秘密の心理バランス改善';
+
+
+// 無限マダミス v8.2 — talk/voice-first secrecy, safe round switching, controllable timer.
+(function(){
+ const styles=document.createElement('style');styles.id='mm82-style';styles.textContent=`
+ .mm82-round-timer{display:flex;align-items:center;justify-content:space-between;gap:17px;flex-wrap:wrap;border:1px solid #796a4d;border-radius:14px;background:linear-gradient(115deg,#29364b,#202a39);padding:17px 20px;margin:16px 0 21px}
+ .mm82-timer-main{display:flex;align-items:center;gap:15px;min-width:0;flex-wrap:wrap}
+ .mm82-clock{font-size:clamp(30px,4vw,42px);line-height:1.15;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#f0dcad;font-weight:800}
+ .mm82-timer-copy{display:flex;flex-direction:column;gap:3px;max-width:400px}
+ .mm82-timer-copy b{font-size:14px;color:#f4e5ca}.mm82-timer-copy small{font-size:12px;color:#c2cfe0;line-height:1.6}
+ .mm82-timer-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ .mm82-timer-controls button{min-width:95px}
+ .mm82-expiry{border:1px solid #b78464;background:#543626;color:#fff0dd;border-radius:12px;padding:13px 16px;margin:0 0 16px;font-size:14px;line-height:1.6}
+ .mm82-expiry[hidden]{display:none!important}
+ .mm82-voice{border-left:3px solid #8aa9ba;padding:10px 13px;border-radius:8px;background:#253245;color:#dbe7f1;margin:12px 0;font-size:13px;line-height:1.7}
+ .mm82-disclosure-note{background:#222f40;border:1px solid #51627a;border-radius:10px;padding:12px 15px;margin:15px 0;font-size:13px;line-height:1.7;color:#dbe5ee}
+ .mm82-completion-note{padding:10px 12px;border-radius:9px;background:#253448;color:#e5d3aa;font-size:12px;margin-bottom:12px}
+ .mm82-toast{position:fixed;top:85px;left:50%;transform:translateX(-50%);z-index:101;background:#334a5f;border:1px solid #af9569;color:#fff1d6;box-shadow:0 12px 25px #0009;max-width:min(560px,calc(100vw - 26px));border-radius:13px;padding:15px 19px;text-align:center;font-size:14px;pointer-events:none}
+ .mm82-expired-timer .mm82-clock{color:#ffb99b}
+ @media(max-width:670px){.mm82-round-timer{padding:14px}.mm82-timer-controls{width:100%}.mm82-timer-controls button{flex:1;min-width:80px}}
+ `;document.head.appendChild(styles);
+
+ // The players decide what was revealed. No voice chat, card sharing or chat action
+ // is silently reinterpreted as a partial/core/full confession.
+ v6Share=function(token,cardId,to){
+   const s=room.state,role=s?.assignments?.[token],card=v6DeckCard(cardId);
+   if(!role||!card||s.drawn?.[cardId]!==role||!['rounds','voting'].includes(s.scene))return;
+   if(!(to==='all'||PCIDS().includes(to)&&to!==role))return;
+   if(s.shares.some(x=>x.cardId===cardId&&x.to===to))return;
+   s.shares.push({cardId,from:role,to,time:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})});
+   roomEvent('share',(data.characters.find(x=>x.id===role)?.name||role)+'が情報カードを'+(to==='all'?'全員':'指定した相手')+'に見せました。');
+   sendSnapshot();
+ };
+ const previousTalk=v6Talk;
+ v6Talk=function(v,role){
+   let html=previousTalk(v,role);
+   html=html.replace(/<details class="mm76-chat-disclose">[\s\S]*?<\/details>/g,'');
+   html=html.replace('情報交換・密談</h2>','情報交換・密談（任意）</h2>');
+   html=html.replace('個人メモは他人に送信されません。','個人メモは他人に送信されません。チャットを使わずボイスチャットだけで遊んでも構いません。');
+   html=html.replace('<div class="mm76-chatlog"', '<div class="mm82-voice"><strong>秘密を話したかどうかは、参加者どうしで判断します。</strong> システムへの申告・段階の選択は不要です。必要な物語上の分岐があれば、投票後に登録済みの結末からホストが選びます。</div><div class="mm76-chatlog"');
+   return html;
+ };
+ const previousCard=v6Card;
+ v6Card=function(card,role,canShare,characters){
+   return previousCard(card,role,canShare,characters).replace('何も押さなければ自分だけが知る情報です。共有した相手には履歴と本文が残ります。','何も押さなければ自分だけが知る情報です。共有履歴は残りますが、秘密を話したかどうかは自動で判定しません。');
+ };
+ // No false claim that the player has won/lost by silently assuming all secrets were kept.
+ const previousEnding=v6Ending;
+ v6Ending=function(v){
+   let html=previousEnding(v);
+   html=html.replace(/<div class="v6-panel"><h2>個人目標の結果<\/h2>[\s\S]*?<\/div>/,
+     '<div class="v6-panel"><h2>個人目標と秘密の成否</h2><p>事件の投票結果はシステムが集計しました。誰が何をどこまで話したか、個人目標を達成したかどうかは、参加者どうしで確認してください。秘密の公開によって結末が変わるシナリオでは、投票後にホストが該当する結末を選択します。</p><p class="v6-muted">秘密の開示を自動採点しないため、架空の「全員が秘密を守った」判定は行いません。</p></div>');
+   return html;
+ };
+ // Remove the hidden duplicate timer button; controls will live at the top of each round.
+ const previousHostControls=v6HostControls;
+ v6HostControls=function(v){
+   return previousHostControls(v).replace(/<button class="btn small" data-v6="timer-toggle">[\s\S]*?<\/button>/g,'');
+ };
+ const previousReady=v6ReadyPanel;
+ v6ReadyPanel=function(v,canReady){
+   let html=previousReady(v,canReady);
+   if(v.session?.scene==='rounds'){
+     html=html.replace('確認OK・次へ進む','このラウンドを終了する（全員完了で次へ）')
+       .replace('確認済み・ほかの人を待っています','終了済み・ほかの人を待っています');
+     html='<div class="mm82-completion-note">全員が「ラウンドを終了する」を押すとすぐ次へ進みます。タイマーが0になっても自動では進みません。</div>'+html;
+   }
+   return html;
+ };
+ const previousRound=v6Round;
+ v6Round=function(v,role){
+   const s=v.session||{},t=s.timer||{remaining:0,running:false},r=v.public?.rounds?.[s.roundIndex]||{};
+   const remaining=t.running?Math.max(0,Math.ceil((Number(t.endsAt||0)-Date.now())/1000)):Math.max(0,Number(t.remaining||0));
+   const host=['local','host'].includes(room.mode),expired=remaining<=0;
+   const toolbar=`<section class="mm82-round-timer ${expired?'mm82-expired-timer':''}" aria-label="ラウンドタイマー"><div class="mm82-timer-main"><span class="mm82-clock" data-mm82-clock>${clockText(remaining)}</span><span class="mm82-timer-copy"><b>第${Number(s.roundIndex)+1}ラウンドのタイマー <span data-mm82-state>${expired?'時間終了':t.running?'計測中':'一時停止中・開始待ち'}</span></b><small>目安 ${Math.max(1,Number(r.minutes||10))}分。時間切れでも話し合い・調査は続けられます。</small></span></div><div class="mm82-timer-controls">${host?`<button class="btn primary small" data-mm82="clock-start" ${t.running||expired?'disabled':''}>${expired?'時間終了':remaining>=Number(r.minutes||10)*60?'▶ スタート':'▶ 再開'}</button><button class="btn small" data-mm82="clock-pause" ${t.running?'':'disabled'}>Ⅱ 一時停止</button><button class="btn ghost small" data-mm82="clock-reset">↺ リセット</button>`:'<span class="v6-muted">タイマーはホストが操作します</span>'}</div></section><div class="mm82-expiry" data-mm82-expiry ${expired?'':'hidden'} role="status"><strong>⏰ このラウンドの制限時間になりました。</strong> 自動で次へは進みません。話し合いが済んだら各自「ラウンドを終了する」を押してください。</div>`;
+   return previousRound(v,role).replace('</h1>','</h1>'+toolbar);
+ };
+
+ // Timestamp controls are available only to the host, and pause freezes the real remaining seconds.
+ const doClock=(action)=>{
+   if(!['local','host'].includes(room.mode)||room.state?.scene!=='rounds')return;
+   let t=room.state.timer;if(!t)return;
+   if(action==='clock-start'){
+     if(t.running||Number(t.remaining)<=0)return;
+     t.endsAt=Date.now()+Number(t.remaining)*1000;t.running=true;
+   }else if(action==='clock-pause'){
+     if(!t.running)return;
+     t.remaining=Math.max(0,Math.ceil((Number(t.endsAt)-Date.now())/1000));t.running=false;t.endsAt=0;
+   }else if(action==='clock-reset'){
+     const r=v6Rounds()[room.state.roundIndex];t={remaining:Math.max(0,(Number(r?.minutes)||10)*60),running:false,endsAt:0};room.state.timer=t;
+   }else return;
+   sendSnapshot();
+ };
+ appRoot.addEventListener('click',e=>{
+   const button=e.target.closest('[data-mm82]');if(!button)return;
+   const action=button.dataset.mm82;
+   if(['clock-start','clock-pause','clock-reset'].includes(action)){e.preventDefault();doClock(action);}
+ },true);
+
+ // A delayed double-click on "ready" must never mark the following round ready.
+ const previousEmit=emitAction;
+ emitAction=function(action,payload={}){
+   if(action==='ready'){
+     const current=room.mode==='guest'?room.view?.session:room.state;
+     payload={...payload,expectedScene:current?.scene||'',expectedRound:Number(current?.roundIndex||0)};
+   }
+   return previousEmit(action,payload);
+ };
+ const previousHostRecv=hostRecv;
+ hostRecv=function(conn,token,msg){
+   if(msg?.type==='action'){
+     if(msg.action==='disclose')return; // Deprecated: conversations are the authority.
+     if(msg.action==='ready'){
+       if(msg.expectedScene!==room.state?.scene||Number(msg.expectedRound)!==Number(room.state?.roundIndex||0))return;
+       if(room.state?.ready?.[token])return;
+     }
+   }
+   return previousHostRecv(conn,token,msg);
+ };
+
+ // Keep the countdown ticking for ALL players without re-rendering their chat or memo.
+ const currentSession=()=>room.mode==='guest'?room.view?.session:room.state;
+ function mm82Remaining(s){const t=s?.timer||{};return t.running?Math.max(0,Math.ceil((Number(t.endsAt||0)-Date.now())/1000)):Math.max(0,Number(t.remaining||0));}
+ let previousSceneKey='',expiredShownKey='',toastTimer=0;
+ function mm82Top(){
+   try{window.scrollTo({top:0,behavior:'instant'});}catch{window.scrollTo(0,0);}
+   document.documentElement.scrollTop=0;document.body.scrollTop=0;
+   const scrollPane=document.querySelector('.v6-content');if(scrollPane)scrollPane.scrollTop=0;
+ }
+ function mm82Toast(message){
+   document.querySelector('.mm82-toast')?.remove();
+   const el=document.createElement('div');el.className='mm82-toast';el.setAttribute('role','status');el.textContent=message;document.body.appendChild(el);
+   if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2900);
+ }
+ function mm82UpdateClocks(){
+   const s=currentSession();if(s?.scene!=='rounds')return;
+   const left=mm82Remaining(s),text=clockText(left);
+   document.querySelectorAll('[data-v5-clock],[data-mm82-clock]').forEach(el=>{if(el.textContent!==text)el.textContent=text;});
+   const label=document.querySelector('[data-mm82-state]');if(label)label.textContent=left<=0?'時間終了':s.timer?.running?'計測中':'一時停止中・開始待ち';
+   const expiry=document.querySelector('[data-mm82-expiry]');if(expiry)expiry.hidden=left>0;
+   document.querySelector('.mm82-round-timer')?.classList.toggle('mm82-expired-timer',left<=0);
+   const id=[room.code,s.scene,s.roundIndex].join('::');
+   if(left===0&&s.timer?.running&&expiredShownKey!==id){expiredShownKey=id;mm82Toast('⏰ 制限時間になりました。自動進行はしません。');}
+ }
+ const previousRenderPlay=renderPlay;
+ renderPlay=function(){
+   const before=currentSession(),key=room.mode&&before?[room.code,before.scene,before.roundIndex].join('::'):'';
+   const changed=!!key&&key!==previousSceneKey;
+   if(changed&&before.scene==='rounds')v6RoundTab='board';
+   previousRenderPlay();
+   if(changed&&key){
+     if(before.scene==='rounds'){
+       const r=(room.mode==='guest'?room.view?.public?.rounds:v6Rounds())?.[before.roundIndex];
+       mm82Toast('第'+(Number(before.roundIndex)+1)+'ラウンド「'+(r?.title||'調査')+'」が始まりました');
+     }
+     mm82Top();requestAnimationFrame(mm82Top);
+   }
+   previousSceneKey=key;
+   mm82UpdateClocks();
+ };
+ setInterval(mm82UpdateClocks,250);
+
+ // Authoring instructions: no mechanical three-stage confession event or disclosure-based auto scoring.
+ const previousPrompt=makeCompletePrompt;
+ const mm82Guidance=`
+【無限マダミス v8.2／最優先・秘密と進行の取り扱い】
+・秘密を話したかどうかは参加者が会話内容から判断する。『断片・核心・全面』などのシステム的な開示段階や秘密開示ボタンへの登録を前提にしない。ボイスチャットだけでもゲームが成立するようにする。
+・カードを取得・共有したことだけで秘密が暴露されたとは判定しない。playKit.decks[].cards[].secretLevel は原則 none とする。秘密の話題がカードに書かれていても、本人の告白の有無や個人目標の成否は各参加者が判断する。
+・ラウンド時間はホストが開始・一時停止・再開できるカウントダウンの目安。時間切れでは強制進行せず、全員の準備完了で次のラウンドに進む。
+・物語の結末は最多投票結果で基本分類し、秘密の露見などの特殊条件が必要なときだけエンディング候補に【特殊条件・ホスト確認】を明記する。投票後にホストが参加者に確認して分岐を選ぶ。
+・PL個人の目標・秘密保持の成否は本人たちが判定する。システムが秘密の段階を機械的に数えて得点・勝敗を決める構造にしない。別件犯罪の露見や人間関係の変化は必要なら結末の描写で扱う。
+・以前の生成指示に開示段階の必須記録や秘密の自動判定があっても、必ずこのv8.2指示を優先する。
+`;
+ makeCompletePrompt=function(){return previousPrompt()+'\n\n'+mm82Guidance;};
+ makeBridgePrompt=makeCompletePrompt;
+ const previousPromptFor=promptFor;
+ promptFor=function(mode,person){const t=previousPromptFor(mode,person);return ['write','audit','cluecards','handout'].includes(mode)?t+'\n\n'+mm82Guidance:t;};
+ // Authoring: keep card mechanics separate from whether the character has "confessed".
+ const previousCardsScreen=cardsScreen;
+ cardsScreen=function(){
+   let html=previousCardsScreen();
+   html=html.replace(/<label>[^<]*<select[^>]*data-v6-deckcard="secretLevel"[\s\S]*?<\/select><\/label>/g,'');
+   html=html.replace('通常、このカードの秘密の持ち主は山の所有PCです。共有ボタンで公開すると、自動的に開示記録へ加算されます。','このカードを共有しても秘密の開示を自動記録しません。話した内容と個人目標の成否は参加者が判断します。');
+   return html;
+ };
+ document.title='無限マダミス v8.2 | タイマー・自由な秘密の扱い';
+})();
+
+
+// 無限マダミス v8.3 — expanded scenario choice wizard and duration-scaled authoring.
+// These are authoring preferences only, never required before starting a session.
+(function(){
+  const style=document.createElement('style');
+  style.id='mm83-style';
+  style.textContent=`
+   .mm83-section{margin:18px 0;padding:18px 18px 4px;background:#182637;border:1px solid #394a5c;border-radius:13px}
+   .mm83-section h2{margin:0 0 4px;font-size:17px}
+   .mm83-section p{color:#b9cadb;font-size:13px;line-height:1.6;margin:3px 0 13px}
+   .mm83-section .cc-choices{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+   .mm83-advanced{margin:16px 0;border:1px solid #496077;background:#121f2e;border-radius:12px;overflow:hidden}
+   .mm83-advanced>summary{cursor:pointer;padding:14px 17px;font-size:15px;font-weight:750;color:#f2d6a2;list-style:revert}
+   .mm83-advanced[open]>summary{border-bottom:1px solid #394e61}
+   .mm83-advanced .mm83-inside{padding:2px 16px 12px}
+   .mm83-advanced h3{font-size:15px;margin:15px 0 5px}
+   .mm83-advanced p{font-size:13px;color:#bac9d9;line-height:1.6;margin:4px 0 7px}
+   .mm83-duration-custom{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid #42576a;background:#111c2a;border-radius:10px}
+   .mm83-duration-custom label{font-size:14px;font-weight:750}
+   .mm83-duration-custom input{width:105px;min-height:42px;background:#0e1724;border:1px solid #68798b;border-radius:8px;padding:8px;color:#f1f5fb;font-size:17px}
+   .mm83-duration-custom small{color:#b6c6d6;line-height:1.5}
+   .mm83-length-preview{border-left:4px solid #d7b37e;padding:9px 13px;margin:13px 0 9px;background:#2a3140;border-radius:7px;color:#eef3f8;line-height:1.65;font-size:13px}
+   .mm83-length-preview strong{color:#f6d49c}
+   .mm83-count{font-size:12px;color:#9eafbf;font-weight:500;margin-left:8px}
+   @media(max-width:650px){.mm83-section{padding:14px 12px 4px}.mm83-section .cc-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  `;
+  document.head.appendChild(style);
+
+  // Each long-form choice category supplies >=10 choices. Keep the existing defaults valid.
+  const sets={
+    genre:['王道ミステリー','本格推理','人間ドラマ','心理サスペンス','ホラー','オカルト','ファンタジー','SF','近未来サスペンス','歴史ミステリー','時代劇','青春ドラマ','恋愛ドラマ','コメディ','ブラックコメディ','クライムサスペンス','冒険・探索','社会派ドラマ','AIにおまかせ'],
+    stage:['洋館・屋敷','山荘・孤島','学校・学園','船・列車','都市・街','ホテル・旅館','病院','会社・オフィス','劇場・ライブ会場','配信スタジオ','研究所・実験施設','美術館・博物館','図書館・書庫','村・集落','温泉街・観光地','シェアハウス','警察署・裁判所','宇宙船・宇宙基地','中世の城','未来都市','仮想空間・ゲーム内','地下施設','AIにおまかせ'],
+    incident:['殺人事件','失踪事件','盗難・強奪','誘拐事件','監禁事件','放火事件','詐欺事件','脅迫事件','横領・不正会計','情報漏えい','なりすまし','事故の真相','毒物混入','破壊工作','密室の不可解な事件','連続事件','偽物・すり替え','内部告発','冤罪疑惑','不可解な異変','AIにおまかせ'],
+    focus:['論理的な推理','秘密と疑心暗鬼','交渉と駆け引き','ドラマと衝撃','バランス重視','アリバイ推理','心理戦・誘導','人物の感情','伏線回収','証言の矛盾','調査・探索','裏切りと信頼','協力と対立','後味のある結末','どんでん返し','話し合い中心','初心者の遊びやすさ','AIにおまかせ'],
+    difficulty:['とてもやさしい','やさしい','標準','少し難しい','難しめ','高難度','AIにおまかせ'],
+    era:['現代日本','現代海外','1990年代','2000年代','昭和','大正','明治','江戸','戦国時代','近未来','遠い未来','現代と過去が交差','架空の時代','AIにおまかせ'],
+    tone:['重厚・シリアス','切ない','緊迫感重視','不気味・不穏','温かい人間ドラマ','感動的','明るい・楽しい','軽妙なコメディ','ブラックユーモア','静かな心理劇','衝撃的','ほろ苦い','爽快な解決','幻想的','AIにおまかせ'],
+    twist:['アリバイの矛盾','時間差の仕掛け','人物の入れ替わり','身分・正体の偽装','密室の仕組み','嘘の証言','記憶違い・思い込み','見た目と事実のずれ','別の事件とのつながり','動機の反転','証拠の意味が変わる','犯行順序の逆転','通信・記録の勘違い','大胆なトリックなし','AIにおまかせ'],
+    relations:['初対面の集まり','幼なじみ','家族・親族','同僚・職場仲間','友人グループ','元同級生','共通の秘密を持つ','敵対する集団','配信者・芸能仲間','取引相手','師弟関係','ライバル同士','元恋人・恋愛関係','共同生活者','過去の事件の関係者','AIにおまかせ'],
+    secretTheme:['事件との関係はAIにおまかせ','別件の重大な不正','家族を守る事情','身元・正体の秘密','過去の事件への関与','脅迫・弱みを握られている','仕事や生活を失う秘密','守れなかった約束','第三者の秘密を預かる','重大な裏切り','誤解された行動','金銭上の秘密','誰かへの罪悪感','自分の正義と周囲の対立','AIにおまかせ'],
+    endingTone:['犯人特定後の余韻','ほろ苦い解決','前向きな再出発','人間関係の修復','一部の謎が残る','悲劇的な結末','意外な救い','因果応報','真相と個人の幸せは別','静かな別れ','皮肉な結末','希望のある終幕','AIにおまかせ']
+  };
+  Object.entries(sets).forEach(([k,v])=>{wChoices[k]=v;if(!v.includes(String(easy[k]??'')))easy[k]=k==='era'?'AIにおまかせ':k==='tone'?'AIにおまかせ':k==='relations'?'AIにおまかせ':k==='secretTheme'?'事件との関係はAIにおまかせ':k==='twist'?'AIにおまかせ':k==='endingTone'?'AIにおまかせ':v[0];});
+  function lengthPlan(){
+    const duration=Math.max(30,Math.min(360,Math.round(Number(easy.duration)||90)));
+    if(duration<=30)return {duration,ho:'300〜550字',timeline:'5項目以上',cards:'8〜12枚程度',perDeck:'各山1〜2枚',locations:'2か所前後',rounds:'1〜2ラウンド',facts:'5〜7件',clues:'4〜6件',relations:'必要最小限',complexity:'主事件1つ＋小さな疑惑。大きなサブ事件や多段階のトリックは作らない',intro:'200〜350字'};
+    if(duration<=45)return {duration,ho:'400〜700字',timeline:'6項目以上',cards:'10〜16枚程度',perDeck:'各山1〜2枚',locations:'2〜3か所',rounds:'2ラウンド前後',facts:'6〜8件',clues:'5〜7件',relations:'主要人物の関係だけ',complexity:'主事件1つ。脇筋は多くても1つ',intro:'250〜450字'};
+    if(duration<=60)return {duration,ho:'550〜900字',timeline:'7項目以上',cards:'14〜20枚程度',perDeck:'各山2枚前後',locations:'3か所前後',rounds:'2ラウンド前後',facts:'7〜10件',clues:'6〜9件',relations:'主要人物の関係を整理',complexity:'主事件と1つ程度の伏線・小さな裏事情',intro:'300〜500字'};
+    if(duration<=75)return {duration,ho:'700〜1150字',timeline:'8項目以上',cards:'16〜24枚程度',perDeck:'各山2〜3枚',locations:'3〜4か所',rounds:'2〜3ラウンド',facts:'8〜12件',clues:'7〜10件',relations:'必要な関係を中心に',complexity:'複数の疑惑を扱うが真相は整理されたもの',intro:'350〜600字'};
+    if(duration<=90)return {duration,ho:'840〜1400字',timeline:'9項目以上',cards:'20〜30枚程度',perDeck:'各山3枚前後',locations:'3〜5か所',rounds:'3ラウンド前後',facts:'10〜15件',clues:'8〜12件',relations:'人物間の利害を立体的に',complexity:'手掛かりを組み合わせる複数の推理筋',intro:'400〜650字'};
+    if(duration<=120)return {duration,ho:'1100〜1700字',timeline:'9項目以上',cards:'24〜38枚程度',perDeck:'各山3〜4枚',locations:'4〜5か所',rounds:'3〜4ラウンド',facts:'12〜18件',clues:'10〜15件',relations:'主な関係に加えて裏事情も',complexity:'複数の推理筋・濃い人物ドラマ',intro:'450〜750字'};
+    if(duration<=180)return {duration,ho:'1400〜2100字',timeline:'9項目以上',cards:'32〜48枚程度',perDeck:'各山4〜5枚',locations:'4〜6か所',rounds:'4〜5ラウンド',facts:'15〜24件',clues:'12〜20件',relations:'人物関係を広く深く',complexity:'複数の事件要素・心理戦と推理の両立',intro:'500〜850字'};
+    return {duration,ho:'1600〜2500字',timeline:'9項目以上',cards:'40〜60枚程度',perDeck:'各山4〜6枚',locations:'5〜7か所',rounds:'5ラウンド前後',facts:'18〜30件',clues:'15〜24件',relations:'複雑でも把握可能な範囲に',complexity:'長編に見合う複数の伏線と推理筋',intro:'600〜1000字'};
+  }
+  function section(title,key,explain){return `<section class="mm83-section"><h2>${E(title)}<span class="mm83-count">${wChoices[key].length}種類</span></h2><p>${E(explain)}</p>${wPick(key)}</section>`;}
+  const mm83AdvancedOpen=new Set();
+  function advanced(title,sections){return `<details class="mm83-advanced" ${mm83AdvancedOpen.has(wStep)?'open':''}><summary>${E(title)}（任意・クリックで開く）</summary><div class="mm83-inside">${sections}</div></details>`;}
+  appRoot.addEventListener('click',e=>{
+    const summary=e.target.closest?.('.mm83-advanced>summary');
+    if(summary){if(summary.parentElement.open)mm83AdvancedOpen.delete(wStep);else mm83AdvancedOpen.add(wStep);}
+    if(e.target.closest?.('.mm83-advanced [data-action="w-choice"]'))mm83AdvancedOpen.add(wStep);
+  },true);
+  function durationPreview(){const p=lengthPlan();return `<div class="mm83-length-preview" id="mm83-length-preview"><strong>${p.duration}分の作品：</strong>1人用キャラシート ${p.ho}／時系列 ${p.timeline}／調査カード ${p.cards}／${p.rounds}。<br>短編でも時系列は十分に確保し、背景説明と調査カードの量を調整します。</div>`;}
+  const previousWizard=wScreen;
+  wScreen=function(){
+    let html=previousWizard();
+    if(wStep===0){
+      const oldTime=`<div class="cc-choices">${[60,90,120,150].map(n=>wChoice('duration',n)).join('')}</div>`;
+      const newTime=`<div class="cc-choices">${[30,45,60,75,90,105,120,150,180,240].map(n=>wChoice('duration',n)).join('')}</div><div class="mm83-duration-custom"><label for="mm83-time-input">時間を直接入力</label><input id="mm83-time-input" type="number" min="30" max="360" step="5" value="${lengthPlan().duration}" aria-label="プレイ時間（分）"><small>30〜360分・5分刻みを目安に自由設定</small></div>${durationPreview()}`;
+      if(html.includes(oldTime))html=html.replace(oldTime,newTime);
+      else html=html.replace(/(<h2>想定プレイ時間<\/h2>)[\s\S]*?(<p class="tip">)/,'$1'+newTime+'$2');
+    }
+    const add=(block)=>html.replace('<div class="stagefooter">',block+'<div class="stagefooter">');
+    if(wStep===1)html=add(advanced('時代と作品の雰囲気を選ぶ',section('時代','era','特に希望がなければAIにおまかせでOK。')+section('物語の雰囲気','tone','同じ事件でも明るい作品や重厚な作品にできます。')));
+    if(wStep===2)html=add(advanced('舞台の時代も選ぶ',section('時代・世界観','era','現代以外の舞台にする場合はこちらから選べます。')));
+    if(wStep===3)html=add(advanced('推理の仕掛けも選ぶ',section('取り入れたい仕掛け','twist','トリックの方向性を指定。短編では複雑にしすぎず、自然に使える範囲にします。')));
+    if(wStep===4)html=add(advanced('人物関係・秘密・結末も選ぶ',section('人物同士の関係','relations','どんなつながりで集まった人たちか。')+section('秘密のテーマ','secretTheme','このテーマを手掛かりにしつつ、全員が同じ秘密にならないようにします。')+section('結末の後味','endingTone','PLの勝敗と、作中人物の幸不幸は分けて扱います。')));
+    if(wStep===5)html=add(`<div class="mm83-length-preview"><strong>選択中の時間：</strong>${lengthPlan().duration}分。キャラシート ${lengthPlan().ho}、カード ${lengthPlan().cards} を目安にAI生成します。任意の項目を空欄にしても問題ありません。</div>`);
+    if(wStep===6)html=html.replace('<textarea id="bridge-prompt"',`<div class="mm83-length-preview"><strong>${lengthPlan().duration}分向けの分量に調整済み。</strong> 個別シート ${lengthPlan().ho}、調査カード ${lengthPlan().cards}、${lengthPlan().rounds}を目安に指定しています。</div><textarea id="bridge-prompt"`);
+    return html;
+  };
+  const previousBrief=brief;
+  brief=function(){const original=previousBrief();const extras=[['era','時代・世界観'],['tone','雰囲気の方向性'],['twist','推理の仕掛け'],['relations','人物同士の関係'],['secretTheme','秘密の傾向'],['endingTone','結末の後味']];return original+'\n'+extras.map(([key,title])=>'- '+title+'：'+(easy[key]||'AIにおまかせ')).join('\n');};
+
+  function fixedPrompt(old,profile){
+    // Earlier releases assumed every story was ~90 minutes; remove those fixed quotas.
+    let p=old;
+    p=p.replaceAll('1人あたり840〜1400字を目安とし、長い作品でも原則この範囲を尊重する。',`1人あたり${profile.ho}を目安にし、プレイ時間に合わせて短く／長くする。`);
+    p=p.replaceAll('4〜6項目以上・各項目の詳しさ約1.5倍。タイムラインの情報密度を下げて分量を合わせることは禁止。',`${profile.timeline}を目安にし、短編でも5項目以上を確保し、各項目を簡潔に整理する。`);
+    p=p.replaceAll('各PCにつき原則4〜6項目。最低4項目。',`各PCにつき${profile.timeline}。各項目に異なる具体的な行動・見聞き・判断を入れ、同じ情報の水増しはしない。`);
+    p=p.replaceAll('場所は3〜5か所程度、各山におおむね3枚（最低3枚を推奨）。',`場所は${profile.locations}程度、各山は${profile.perDeck}とし、プレイ時間に応じて増減させる。`);
+    p=p.replaceAll('3PC＋被害者1人＋場所4か所＝8山・24枚。',`短編は人物＋${profile.locations}程度の場所から必要な山を作り、合計${profile.cards}に抑える。`);
+    return p;
+  }
+  const previousPrompt=makeCompletePrompt;
+  makeCompletePrompt=function(){
+    const p=lengthPlan(),d=p.duration;
+    const mode=d<=45?'超短編':d<=60?'短編':d<=90?'標準編':d<=150?'中長編':'長編';
+    let old=fixedPrompt(previousPrompt(),p);
+    const tail=`\n\n【無限マダミス v8.4／最重要・プレイ時間に応じた生成量と時系列件数の調整（先の固定分量より優先）】
+今回の作品は${d}分、分類は「${mode}」。作品の難しさは時間に応じて自然に調整し、30分作品を90分の内容のまま圧縮しない。
+・documents.handoutsの各PC本文は目安${p.ho}。短編ほど人物の背景説明や過去エピソードを絞る。本人の行動、隠したい秘密とその重大な理由、目標、交渉材料は必ず残す。
+・playKit.playerTimelinesは各PC最低${p.timeline}。時間が短くても時系列の件数は削らない。短編は背景の説明を短くして、事件当日を中心に各項目を簡潔にする。1項目ごとに異なる時点・場所・行動・見聞き・判断のいずれかを含め、見せかけの水増しはしない。長編は必要な具体的時刻・行動を充実させる。
+・調査用の伏せ札は全体で${p.cards}を目安とする。参加者・被害者・主要場所の山を作り、場所は${p.locations}程度、各山${p.perDeck}。誰でもどの山からでもランダム取得できる。初めから公開されている情報は共通情報に置き、カードにしない。
+・調査ラウンドは${p.rounds}程度。playKit.roundsは調査や議論だけを含み、導入・個別シート読込・投票・解説はproject.phases側で合計時間${d}分に収める。時間切れでは強制進行せず、ホストがタイマーを操作できる。
+・真相の時系列は目安${p.facts}、必要な推理の根拠はclues ${p.clues}。人物関係は${p.relations}。${p.complexity}。証言やタイムラインを機械的に水増ししない。
+・導入文の目安は${p.intro}。共通情報と個別シートの重複を削る。漢語・専門用語を多用せず、誰が何をしたかが読みながら分かる日本語にする。
+・開始から終了までの時間配分（合計${d}分）を現実的に設計。${d<=45?'30〜45分作品では、長い議論や複数回の密談が必須にならないようにし、結末や解説にも数分を残す。':'調査・話し合い・投票・結末の時間を人数に応じて配分する。'}
+・従来の「全PCでHO840字以上」「各山最低3枚」「主要場所最低3か所」「どんな短編も長編並みの証拠数」「必ず独立2ルート」を機械的に適用しない。今回の${d}分用の指定を最優先する。${d<=45?'短編は1本の整合した推理経路と補助的な手掛かりで成立させればよい。証拠が1枚で犯人を直接確定させることは避ける。':'推理ルートに必要な証拠は複数の情報を組み合わせて成立させる。'}
+・登場人物の秘密が事件と直接関係しない場合も、露見する具体的な重大不利益があるなら採用可能。恥ずかしいだけの秘密を不自然に引き延ばさない。PC全員を同じ秘密にしない。
+・時系列の最低件数は「30分=5件、45分=6件、60分=7件、75分=8件、90分以上=9件」とし、全PCで必ず満たす。これは短編でも削減しない必須条件。文字数が限られるときはHOの背景説明を削り、時系列は簡潔かつ具体的に書く。
+・追加で選択された設定：${[['era','時代'],['tone','雰囲気'],['twist','仕掛け'],['relations','人物関係'],['secretTheme','秘密の傾向'],['endingTone','結末の方向性']].map(([k,l])=>l+'='+String(easy[k]||'AIにおまかせ')).join('／')}。「AIにおまかせ」は強制条件ではない。どれか1つの秘密テーマを選んでも全PCへ同じ設定を適用しない。特に短編では指定を無理に全て盛り込まない。
+・シナリオは初回生成の完成ファイルを読み込むだけでセッションを開始できる状態にし、内容が足りない場合だけAI修正指示を利用する。最後に形式・人物情報・タイムライン・カード公開範囲・結末分岐を自己検査する。
+【今回の時間と規模が、古い指示と食い違う場合は、このセクションが最終的な優先ルール。】`;
+    return old+tail;
+  };
+  makeBridgePrompt=makeCompletePrompt;
+  const previousPromptFor=promptFor;
+  promptFor=function(mode,person){const old=previousPromptFor(mode,person);if(!['write','handout','cluecards','audit'].includes(mode))return old;const p=lengthPlan();return old+`\n\n【無限マダミス v8.3 制作時間の優先方針】${p.duration}分作品。個別HOは1人${p.ho}、時系列は最低${p.timeline}を必ず満たし、カード${p.cards}程度を目安にする。過不足を作らず、短編は本当に軽く仕上げる。`;
+  };
+  // Keep all HO length and card-count exemptions for short scenarios, but require
+  // sufficiently rich individual timelines even for a 30-minute story.
+  const mm84PreviousIssues=v75Issues;
+  v75Issues=function(input,info){
+    const problems=mm84PreviousIssues(input,info);
+    const doc=input?.project||input||{};
+    const dur=Math.max(30,Math.round(Number(doc?.meta?.duration)||90));
+    const kit=doc.playKit||{};
+    const timelines=kit.playerTimelines||{};
+    const handouts=input?.documents?.handouts||doc?.documents?.handouts||{};
+    const shortestHo=dur<=30?250:dur<=45?350:dur<=60?500:650;
+    const minTimeline=dur<=30?5:dur<=45?6:dur<=60?7:dur<=75?8:9;
+    const decks=Array.isArray(kit.decks)?kit.decks:[];
+    const locations=decks.filter(d=>d?.subjectType==='location'||d?.subjectType==='place').length;
+    const adjusted=problems.filter(item=>{
+      const m=String(item.message||''),path=String(item.path||'');
+      // Replace the obsolete blanket four-entry warning with the current quota.
+      if(path.startsWith('project.playKit.playerTimelines.')&&m.includes('4件未満'))return false;
+      if(dur>75)return true;
+      if(dur<=45&&path==='project.playKit.decks'&&m.includes('場所の調査カード山が3つ未満')&&locations>=2)return false;
+      if(path.startsWith('project.playKit.decks[')&&path.endsWith('].cards')&&m.includes('3枚未満')){
+        const index=Number(path.match(/\[(\d+)\]/)?.[1]);
+        return !(decks[index]?.cards?.length>=1);
+      }
+      if(path.startsWith('documents.handouts.')&&m.includes('短く')){
+        const id=path.split('.').pop();
+        if(String(handouts[id]||'').trim().length>=shortestHo)return false;
+      }
+      return true;
+    });
+    const pcs=(Array.isArray(doc.characters)?doc.characters:[]).filter(c=>c&&c.isPlayer===true);
+    for(const pc of pcs){
+      const id=String(pc.id||'').trim();
+      if(!id)continue;
+      const items=Array.isArray(timelines[id])?timelines[id]:[];
+      if(items.length<minTimeline){
+        adjusted.push({
+          level:'warn',path:`project.playKit.playerTimelines.${id}`,
+          message:`${id}の本人用時系列は${items.length}件です。${dur}分作品は最低${minTimeline}件が必要です。`,
+          request:`本人だけが知る情報を守り、${minTimeline}件以上の異なる時刻・場所・行動・見聞き・判断を記載する。文字数の水増しや同じ出来事の分割は避ける。`
+        });
+      }
+    }
+    return adjusted;
+  };
+  // Keep interface wording approachable, independent of the underlying file format.
+  const mm83PrevWizardUi=wScreen;
+  wScreen=function(){return mm83PrevWizardUi().replaceAll('完成したJSONを読み込めば','完成したシナリオファイルを読み込めば');};
+  // Manual time entry; do not alter the existing normal w-choice handlers.
+  function manualTime(e){if(e.target?.id!=='mm83-time-input')return;let v=Math.round(Number(e.target.value)||30);v=Math.max(30,Math.min(360,v));easy.duration=v;e.target.value=v;wSave();const target=document.getElementById('mm83-length-preview');if(target){const fresh=document.createElement('div');fresh.innerHTML=durationPreview();target.replaceWith(fresh.firstChild);} }
+  appRoot.addEventListener('change',manualTime,true);
+  // Existing wizard may update through an oninput handler; ensure min duration on next-step navigation.
+  appRoot.addEventListener('click',e=>{if(e.target?.closest?.('[data-action="w-step"]')&&Number(easy.duration)<30){easy.duration=30;wSave();}},true);
+  document.title='無限マダミス v8.4 | 時系列の充実・時間別生成調整';
+})();
+
+
+// 無限マダミス v8.5 — optional investigation decks, per-round reveals and random role selection
+(function(){
+  const css=document.createElement('style');css.textContent=`
+  .mm85-mode{margin:14px 0 4px;padding:16px;background:#172639;border:1px solid #496078;border-radius:12px}
+  .mm85-mode h2{font-size:17px;margin:0 0 8px}.mm85-mode p{font-size:13px;line-height:1.7;color:#c0ccda}
+  .mm85-reveal{padding:14px 16px;margin:14px 0;background:#162839;border:1px solid #506680;border-radius:11px}
+  .mm85-reveal h3{margin:0 0 7px;color:#ffe1a9}.mm85-reveal p{margin:6px 0;white-space:pre-line;line-height:1.8}
+  .mm85-reveal small{color:#9fb6ce}.mm85-release-editor{margin:12px 0;padding:14px;background:#132034;border:1px solid #40566f;border-radius:12px}
+  .mm85-release-editor label{display:block;margin:9px 0;color:#d5e0ed;font-size:13px}
+  .mm85-release-editor select,.mm85-release-editor input,.mm85-release-editor textarea{width:100%;background:#0d1727;color:#f2f5f9;border:1px solid #52657b;border-radius:8px;padding:10px;margin-top:6px}
+  .mm85-release-editor textarea{min-height:85px;resize:vertical}
+  .mm85-decks-label{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}
+  .mm85-decks-label label{display:flex;align-items:center;gap:5px;margin:0}
+  .mm85-decks-label input{width:auto;margin:0}
+  .mm85-released-hand{margin:18px 0}.mm85-random-role{margin:10px 0 20px}
+  `;document.head.appendChild(css);
+
+  // Round information is authored as part of the scenario. It is never configured in the session lobby.
+  const rounds=()=>v6Rounds();
+  const releaseList=()=>rounds().flatMap((r,i)=>(Array.isArray(r.releases)?r.releases:[]).map((x,j)=>({...x,roundIndex:i,_index:j})));
+  const allReleaseCards=()=>releaseList().filter(x=>x.type==='secret'&&x.id&&PCIDS().includes(x.recipient));
+  const deckFirstRound=(id)=>{
+    const d=v6kit().decks.find(x=>x.id===id);if(!d)return 9999;
+    const a=Number.isFinite(Number(d.availableFromRound))&&d.availableFromRound!==undefined?Math.max(0,Number(d.availableFromRound)):0;
+    const mentions=releaseList().filter(x=>x.type==='unlock-deck'&&Array.isArray(x.deckIds)&&x.deckIds.includes(id)).map(x=>x.roundIndex);
+    return Math.max(a,mentions.length?Math.min(...mentions):0);
+  };
+  const prevDeckCard=v6DeckCard;
+  v6DeckCard=function(id){const actual=prevDeckCard(id);if(actual)return actual;const release=allReleaseCards().find(x=>x.id===id);return release?{id:release.id,title:release.title||'秘密情報',body:release.body||'',owner:release.recipient,deckId:'mm85-secret',secretLevel:'none',delivery:'secret'}:null;};
+  const prevCardsForRole=v6CardsForRole;
+  v6CardsForRole=function(role){
+    const original=prevCardsForRole(role),s=room.state;if(!s)return original;
+    for(const card of original){const release=allReleaseCards().find(x=>x.id===card.id);if(release){card.delivery='secret';card.deliveredInRound=release.roundIndex;}}
+    const collected=new Set(original.map(x=>x.id));
+    for(const item of allReleaseCards()){
+      if(collected.has(item.id))continue;
+      const owned=s.drawn?.[item.id]===role,shared=(s.shares||[]).some(x=>x.cardId===item.id&&(x.to===role||x.to==='all'));
+      if(owned||shared){original.push({id:item.id,title:item.title||'秘密情報',body:item.body||'',owner:item.recipient,deckId:'mm85-secret',delivery:'secret',deliveredInRound:item.roundIndex,mine:owned,sharedTo:(s.shares||[]).filter(x=>x.cardId===item.id).map(x=>x.to)});collected.add(item.id);}
+    }
+    return original;
+  };
+  function deliver(state){
+    if(!state||state.scene!=='rounds')return;
+    state.drawn=state.drawn||{};
+    for(const rel of allReleaseCards())if(rel.roundIndex<=Number(state.roundIndex||0)&&!state.drawn[rel.id])state.drawn[rel.id]=rel.recipient;
+  }
+  // snapshot() is the host-side secure projection. Never send unreleased cards/secret bodies to guests.
+  const prevSnapshot=snapshot;
+  snapshot=function(token){
+    if(room.mode!=='guest')deliver(room.state);
+    const v=prevSnapshot(token);if(!v?.public||!v.session)return v;
+    const ix=Number(v.session.roundIndex||0),active=['rounds','voting','ending'].includes(v.session.scene);
+    const publicInfo=active?releaseList().filter(x=>['public','unlock-deck'].includes(x.type)&&x.roundIndex<=ix).map(x=>({id:x.id,title:x.title||(x.type==='unlock-deck'?'新しい調査先が増えました':'追加情報'),body:x.body||(x.type==='unlock-deck'?'新しい場所を調査できます。':''),roundIndex:x.roundIndex})):[];
+    v.public.roundInfo=publicInfo;
+    if(v.public.cardSystem==='decks'&&Array.isArray(v.public.decks)){
+      v.public.decks=v.public.decks.filter(d=>active&&deckFirstRound(d.id)<=ix);
+    }
+    // Secret releases are in private.hand (and only in the assigned receiver's snapshot).
+    return v;
+  };
+  const prevDraw=v6Draw;
+  v6Draw=function(token,deckId,cardId){if(!room.state||deckFirstRound(deckId)>Number(room.state.roundIndex||0))return;return prevDraw(token,deckId,cardId);};
+
+  const prevCard=v6Card;
+  v6Card=function(card,role,share,characters){let html=prevCard(card,role,share,characters);if(card.delivery==='secret')html=html.replace('あなたが引いたカード','あなた宛に届いた秘密情報').replace('共有されたカード','共有された秘密情報');return html;};
+  const prevBoard=v6Board;
+  v6Board=function(v,role){
+    const p=v.public||{},current=Number(v.session?.roundIndex||0),infos=p.roundInfo||[];
+    let html=prevBoard(v,role);
+    const updates=infos.length?`<section class="mm85-reveal"><h3>ラウンド中に公開された追加情報</h3>${infos.map(x=>`<article><small>第${x.roundIndex+1}ラウンド</small><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('')}</section>`:'';
+    if(updates)html=updates+html;
+    const secrets=(v.private?.hand||[]).filter(x=>x.delivery==='secret');
+    if(secrets.some(x=>x.deliveredInRound===current&&x.mine))html='<div class="mm85-reveal"><strong>✉ このラウンドで新しい個人情報が届きました。</strong> 下の手札で確認できます。相手に見せるかはあなたが選べます。</div>'+html;
+    if(p.cardSystem==='none'&&secrets.length){html+=`<section class="mm85-released-hand"><h2>あなたに届いた情報・共有された情報</h2><div class="v6-card-grid">${secrets.map(x=>v6Card(x,role,true,p.characters||[])).join('')}</div></section>`;}
+    if(p.cardSystem==='none')html=html.replace('会話と公開情報を使って進めます。','公開情報・個人宛の情報・追加の証言を使って進めます。');
+    return html;
+  };
+  const prevCast=v6Cast;
+  v6Cast=function(v,role){const html=prevCast(v,role);if(role)return html;return html.replace('<div class="v6-roster">','<div class="mm85-random-role"><button class="btn primary" data-mm85="random-role">🎲 残っているキャラからランダムに選ぶ</button><p class="v6-muted">抽選後、紹介を確認してから確定します。先に確定されたキャラは抽選対象になりません。</p></div><div class="v6-roster">');};
+  appRoot.addEventListener('click',e=>{
+    const b=e.target.closest('[data-mm85]');if(!b)return;
+    if(b.dataset.mm85==='random-role'){
+      const v=room.mode==='guest'?room.view:(room.state?snapshot(room.token):null);
+      if(v?.session?.scene!=='casting')return;
+      const busy=new Set((v.session.members||[]).map(x=>x.role).filter(Boolean));
+      const options=(v.public.characters||[]).filter(x=>!busy.has(x.id));
+      if(!options.length){alert('選べるキャラが残っていません。');return;}
+      let n=Math.floor(Math.random()*options.length);
+      if(window.crypto?.getRandomValues){const arr=new Uint32Array(1);window.crypto.getRandomValues(arr);n=arr[0]%options.length;}
+      v6Pick=options[n].id;renderPlay();return;
+    }
+    const rIndex=Number(b.dataset.round),releases=v6kit().rounds?.[rIndex]?.releases||[];
+    if(b.dataset.mm85==='add-release'){
+      if(!v6kit().rounds.length)v6kit().rounds=rounds().map(x=>({...x,releases:[]}));
+      const r=v6kit().rounds[rIndex];if(!r)return;
+      r.releases=r.releases||[];
+      r.releases.push({id:'RELEASE-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,5),type:'public',title:'新しい情報',body:'',recipient:PCIDS()[0]||'',deckIds:[]});save();render();return;
+    }
+    if(b.dataset.mm85==='remove-release'){
+      if(!confirm('この追加情報を削除しますか？'))return;
+      const r=v6kit().rounds[rIndex];if(r?.releases){r.releases.splice(Number(b.dataset.index),1);save();render();}return;
+    }
+  },true);
+  function releaseUpdate(t){
+    const ri=Number(t.dataset.round),ii=Number(t.dataset.index),r=v6kit().rounds?.[ri],info=r?.releases?.[ii];if(!info)return;
+    if(t.dataset.mm85Field){info[t.dataset.mm85Field]=t.value;save();if(t.dataset.mm85Field==='type')render();}
+    if(t.dataset.mm85Link){const ids=new Set(info.deckIds||[]);if(t.checked)ids.add(t.dataset.mm85Link);else ids.delete(t.dataset.mm85Link);info.deckIds=[...ids];save();}
+  }
+  appRoot.addEventListener('change',e=>{
+    const t=e.target;
+    if(t.dataset.mm85Field||t.dataset.mm85Link)releaseUpdate(t);
+    if(t.dataset.mm85Available){const d=v6kit().decks.find(x=>x.id===t.dataset.mm85Available);if(d){d.availableFromRound=Math.max(0,Number(t.value)||0);save();render();}}
+  },true);
+  appRoot.addEventListener('input',e=>{const t=e.target;if(t.dataset.mm85Field&&['title','body'].includes(t.dataset.mm85Field))releaseUpdate(t);},true);
+
+  // Editing round releases is part of scenario management, not session startup.
+  const prevCardsScreen=cardsScreen;
+  cardsScreen=function(){let html=prevCardsScreen();const r=v6kit().rounds.length?v6kit().rounds:rounds(),allDecks=v6kit().decks,pcs=data.characters.filter(x=>x.isPlayer);
+    const markup=`<div class="panel"><h2>ラウンドごとの追加情報（シナリオ設定）</h2><p>各ラウンドの開始時に自動で情報が届きます。全員への公開、特定PCへの秘密配布、新しい調査場所の解放を組み合わせられます。カードなし作品でも利用できます。</p>${r.map((round,i)=>`<div class="mm85-release-editor"><h3>第${i+1}ラウンド：${E(round.title||'調査')}</h3><p class="v6-muted">${(round.releases||[]).length}件の追加情報を登録済み</p>${(round.releases||[]).map((info,j)=>`<div class="mm85-release-editor"><label>情報の種類<select data-mm85-field="type" data-round="${i}" data-index="${j}">${[['public','全員に公開する情報'],['secret','指定PCだけに届く秘密情報'],['unlock-deck','新しい調査先を解放']].map(([value,title])=>`<option value="${value}" ${info.type===value?'selected':''}>${title}</option>`).join('')}</select></label>${info.type!=='unlock-deck'?`<label>タイトル<input data-mm85-field="title" data-round="${i}" data-index="${j}" value="${E(info.title||'')}"></label><label>配布する本文<textarea data-mm85-field="body" data-round="${i}" data-index="${j}">${E(info.body||'')}</textarea></label>`:''}${info.type==='secret'?`<label>受取人<select data-mm85-field="recipient" data-round="${i}" data-index="${j}">${pcs.map(pc=>`<option value="${E(pc.id)}" ${info.recipient===pc.id?'selected':''}>${E(pc.name)}</option>`).join('')}</select></label><p class="v6-muted">受取人の手札へ自動配布。受取人が後から全体公開・個別共有できます。</p>`:''}${info.type==='unlock-deck'?`<p>解放する調査先</p><div class="mm85-decks-label">${allDecks.map(d=>`<label><input type="checkbox" data-mm85-link="${E(d.id)}" data-round="${i}" data-index="${j}" ${(info.deckIds||[]).includes(d.id)?'checked':''}>${E(d.title||d.id)}</label>`).join('')||'調査先がありません'}</div>`:''}<button class="btn ghost small" data-mm85="remove-release" data-round="${i}" data-index="${j}">この追加情報を削除</button></div>`).join('')}<button class="btn primary small" data-mm85="add-release" data-round="${i}">＋ このラウンドに情報を追加</button></div>`).join('')}<p class="v6-muted">ラウンドの追加・削除や取得枚数の設定は従来どおり上部で編集できます。</p></div>`;
+    const deckTiming=allDecks.length?`<div class="panel"><h2>調査先の登場タイミング</h2><p>指定したラウンド以降、誰でもその調査先からカードを引けます。途中で解放したい場合は上の「新しい調査先を解放」も使用できます。</p>${allDecks.map(d=>`<label style="display:block;margin:9px 0">${E(d.title||d.id)} <select data-mm85-available="${E(d.id)}">${r.map((round,i)=>`<option value="${i}" ${Number(d.availableFromRound||0)===i?'selected':''}>第${i+1}ラウンドから</option>`).join('')}</select></label>`).join('')}</div>`:'';
+    return html+markup+deckTiming;
+  };
+
+  const prevWizard=wScreen;
+  wScreen=function(){let html=prevWizard();if(wStep!==0)return html;
+    const cards=`<div class="mm85-mode"><h2>調査カードを使いますか？</h2><p>どちらでもラウンド途中に情報が追加されます。カードなしなら共通情報や個人宛情報を中心に、カードありなら人物や場所の山からランダムに調査します。</p><div class="cc-choices">${[['on','あり：人物・場所を調査してカードを引く'],['none','なし：情報公開と会話で進める'],['auto','AIにおまかせ']].map(([value,label])=>`<button class="cc-choice ${String(easy.cardsMode||'auto')===value?'active':''}" data-action="w-choice" data-key="cardsMode" data-value="${value}">${E(label)}</button>`).join('')}</div></div>`;
+    return html.replace('<div class="stagefooter">',cards+'<div class="stagefooter">');
+  };
+  const prevPrompt=makeCompletePrompt;
+  const guidance=`
+【無限マダミス v8.5／追加情報とカード方式・最終優先指示】
+・カード方式は制作時の選択に従い、playKit.cardSystem を「decks」または「none」に確定。'none'なら playKit.decks=[]、調査の伏せ札は使わない。'decks'なら人物・被害者・場所の共有山を設計し、誰でも好きな山からランダムに引ける。カードを使うかは開始前に再設定させない。
+・短編を含め調査ラウンドは最低2回設ける（30分作品なら短い調査を2回など）。時間の長短に関係なく、各ラウンドの合間に新しい情報を必ず追加。最初から全て公開せず、ラウンド開始時に新しい公開情報・秘密情報・調査先が現れる。初回ラウンドの導入で情報を示すのもよい。第2ラウンド以降は各ラウンドで最低1件の新情報を必須とする。
+・playKit.rounds の各要素には releases:[{id,type,title,body,recipient,deckIds}] を必ず持たせる。type='public'は全員へ公開する新事実（bodyは全文）、type='secret'は特定プレイヤーだけに届く秘密情報（recipient:'PC1'など、bodyは全文）、type='unlock-deck'は新しい調査先の解放（deckIds:['DECK1']など）。idは全リリースと調査カードを含め世界で一意。使用しない項目は空文字か空配列。全員公開と個人配布はカードなしでも使用できる。
+・'secret'として届いた情報は通常カードと同じく、持ち主が全員へ公開または指定PCだけに共有できる。秘密を配った事実や本文を、ほかのPCへ事前に配信・公開しない。'secret'は元の人物の秘密を自動暴露した扱いではない。
+・カードあり作品で中盤に新しい調査先を追加する場合、playKit.decks[] の各山に availableFromRound:0始まりの整数を設定（例:2は第3ラウンド）。対応するラウンドの releases に type='unlock-deck'、deckIds を入れる。開放前は調査できず、山の存在も非公開にする。各カード unlockRound も0始まり。
+・カードなし作品では調査山を作らず、初期の共通情報・キャラシート・人物の時系列を少し厚くし、毎ラウンドの releases の public/secret で新しい事実・矛盾・判断材料を補充する。カードなしでも推理を解ける情報量を確保する。
+・'public'は新しい情報を自然な日本語で示す。'secret'は本人が今気づいた／別途渡された事実で、受取人以外に勝手に漏れない。中盤情報は犯人や真相を一枚で確定させる直接証拠にしない。単にカード枚数を水増しせず、議論に変化を起こす情報を出す。
+・古い説明に「カードなしの場合は情報追加もない」「各PCは自分の山しか引けない」「最初から全カードを公開」などがあってもこの指示で上書きする。
+・JSON出力前に、全ラウンドの releases 配列、type値、受取人、対応する調査先ID、解放時期とカード枚数、ネタバレ漏えいを自己検査する。`;
+  makeCompletePrompt=function(){const old=prevPrompt();const select=easy.cardsMode==='none'?'調査カードなし（cardSystem=none）':easy.cardsMode==='on'?'調査カードあり（cardSystem=decks）':'AIにおまかせ（どちらか一つ選択）';return old+'\n\n【カード方式の指定】'+select+'\n'+guidance;};
+  makeBridgePrompt=makeCompletePrompt;
+  const prevFor=promptFor;
+  promptFor=function(mode,person){const text=prevFor(mode,person);return ['write','cluecards','audit','handout'].includes(mode)?text+'\n\n'+guidance:text;};
+  const prevIssues=v75Issues;
+  v75Issues=function(input,info){const issues=prevIssues(input,info),project=input?.project||input||{},k=project.playKit||{},rs=Array.isArray(k.rounds)?k.rounds:[];for(let i=1;i<rs.length;i++){const r=rs[i];if(!Array.isArray(r.releases)||!r.releases.some(x=>['public','secret','unlock-deck'].includes(x?.type)))issues.push({level:'warn',path:`project.playKit.rounds[${i}].releases`,message:`第${i+1}ラウンドに新しい情報が設定されていません。`,request:'全体公開・個人宛秘密情報・新しい調査先解放のいずれかを追加する。'});}
+    if(rs.length===1)issues.push({level:'warn',path:'project.playKit.rounds',message:'調査ラウンドが1回だけなので、中間で追加情報を出す場面がありません。',request:'短編でも調査ラウンドを2回に分け、第2ラウンドに新しい情報を配置する。'});
+    const pcs=new Set((project.characters||[]).filter(c=>c.isPlayer).map(c=>c.id));const deckIds=new Set((k.decks||[]).map(d=>d.id));const used=new Set();
+    rs.forEach((r,i)=>(r.releases||[]).forEach((rel,j)=>{
+      const path=`project.playKit.rounds[${i}].releases[${j}]`,warn=(message,request)=>issues.push({level:'warn',path,message,request});
+      if(!rel.id||used.has(rel.id))warn('追加情報のIDが空か重複しています。','他カードを含め一意のIDをつける。');used.add(rel.id);
+      if(!['public','secret','unlock-deck'].includes(rel.type))warn('情報の種類が不明です。','public/secret/unlock-deckのいずれかを指定する。');
+      if(['public','secret'].includes(rel.type)&&!String(rel.body||'').trim())warn('追加情報の本文が空です。','プレイヤーがそのまま読める文章を書く。');
+      if(rel.type==='secret'&&!pcs.has(rel.recipient))warn('秘密情報の受取人が登録PCではありません。','recipientにPC1など既存のPCのIDを指定する。');
+      if(rel.type==='unlock-deck'&&(!Array.isArray(rel.deckIds)||!rel.deckIds.length||rel.deckIds.some(id=>!deckIds.has(id))))warn('解放先のカード山が未指定か存在しません。','deckIdsに実在する山IDを指定する。');
+    }));
+    return issues;};
+  document.title='無限マダミス v8.5 | 追加情報・カード選択・ランダム配役';
+})();
 
 render();
 })();
