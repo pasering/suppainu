@@ -5,8 +5,13 @@
 
 .flavorbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#fffaf2;border-bottom:1px solid var(--line)}.flavorbar>strong{font-size:12px;white-space:nowrap}.flavors{display:flex;gap:6px;flex-wrap:wrap;flex:1}.flavors button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;white-space:nowrap;background:#fffdf8;border:1px solid #e0d3c6;transition:background .15s,border-color .15s}.flavors button[aria-pressed=true]{background:var(--flavor-bg);border-color:var(--flavor-edge);box-shadow:inset 0 0 0 1px var(--flavor-edge);font-weight:700}.flavors button:disabled{cursor:default;opacity:.48}.flavors button:disabled[aria-pressed=true]{opacity:1}.swatch{width:15px;height:15px;flex:none;border:1px solid var(--flavor-edge);border-radius:50%;background:linear-gradient(145deg,var(--flavor-light),var(--flavor-edge))}.flavorhint{font-size:10px;color:var(--muted);margin-left:auto}@media(max-width:510px){.flavorbar{padding:8px;gap:6px}.flavors button{font-size:11px;padding:6px 8px}.flavorhint{width:100%}}
 .touch-tip{display:none}@media(pointer:coarse){.desktop-tip{display:none}.touch-tip{display:inline}}
+
+/* Keep game gestures separate from the webview's page scrolling. */
+canvas{ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent; }
+html,body{overscroll-behavior-y:none}
+html.game-touch-active,html.game-touch-active body{overscroll-behavior:none;}
 </style></head><body><main>
-<header><div><div class="eyebrow">SOFT SERVE WORKSHOP</div><h1>ソフトクリーム職人 <small style="font-size:12px;color:#85756e">Ver.7</small></h1><p>高く、美しく、崩さずに。あなたの腕で一本を仕上げよう。</p></div><div class="summary"><div class="tile"><small>累計売上利益</small><strong id="balance">¥0</strong></div><div class="tile"><small>最高得点</small><strong id="best">0.00</strong></div><div class="tile"><small>完成 / 挑戦</small><strong id="count">0 / 0</strong></div></div></header>
+<header><div><div class="eyebrow">SOFT SERVE WORKSHOP</div><h1>ソフトクリーム職人 <small style="font-size:12px;color:#85756e">Ver.8</small></h1><p>高く、美しく、崩さずに。あなたの腕で一本を仕上げよう。</p></div><div class="summary"><div class="tile"><small>累計売上利益</small><strong id="balance">¥0</strong></div><div class="tile"><small>最高得点</small><strong id="best">0.00</strong></div><div class="tile"><small>完成 / 挑戦</small><strong id="count">0 / 0</strong></div></div></header>
 <div class="layout"><div><div class="stage"><div class="flavorbar"><strong>フレーバー</strong><div class="flavors" id="flavors" role="group" aria-label="クリームの味"></div><span class="flavorhint" id="flavorhint">味を選んで巻き始めよう</span></div><canvas id="game" width="840" height="620" aria-label="ソフトクリームを巻くゲーム画面"></canvas><div class="stagebar"><span><span class="desktop-tip">左クリック長押しで抽出・離して完成　｜　コーンはマウスで移動</span><span class="touch-tip">コーンの下の方を長押しして抽出・そのまま動かし、指を離して完成</span></span><div class="controls"><button id="guide" aria-pressed="true">ガイド ON</button><button id="sound" aria-pressed="false">音 OFF</button><button class="primary" id="next">新しいコーン</button></div></div></div><div class="history" id="history"></div></div>
 <aside class="side"><section class="panel"><h2>現在のソフトクリーム</h2><div class="livegrid"><div class="stat"><small>高さ</small><strong id="height">0.0 <i>cm</i></strong></div><div class="stat"><small>抽出量</small><strong id="grams">0 <i>g</i></strong></div><div class="stat"><small>折り返し数</small><strong id="turns">0.00</strong></div><div class="stat"><small>弁償見込額</small><strong id="cost">¥0</strong></div></div><div class="riskline"><span>こぼれた量</span><b id="spilled">0.0 g</b></div><div class="riskline"><span>崩落危険度</span><b id="risktext">0%</b></div><div class="track"><div id="riskbar"></div></div><p class="hint" id="hint">点線にコーンを合わせ、底からゆっくり巻きましょう。</p></section>
 <section class="panel"><h2>品質チェック <span style="font-weight:400;color:#85756e;font-size:10px">各100点</span></h2><div id="metrics"></div></section>
@@ -188,5 +193,51 @@ let gripX=0,gripY=0;
 function rawPosition(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,scale:W/r.width};}
 function startGrip(e){gripX=gripY=0;if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;let p=rawPosition(e),dx=p.x-cone.x,dy=p.y-cone.y;let tolerance=14*p.scale;let halfWidth=Math.max(5,50*(1-clamp(dy,0,106)/106));if(dy>=-tolerance&&dy<=108+tolerance&&Math.abs(dx)<=halfWidth+tolerance){gripX=dx;gripY=dy;}}
 function position(e){let p=rawPosition(e);mouse.x=clamp(p.x-gripX,65,W-65);mouse.y=clamp(p.y-gripY,BASE-24,435);if(mode==='ready'){cone.x=mouse.x;cone.y=mouse.y}}
-canvas.addEventListener('pointermove',e=>{if(pointer!==null&&e.pointerId!==pointer)return;if(pointer===null){if(e.pointerType==='touch'||e.pointerType==='pen')return;gripX=gripY=0;}position(e)});canvas.addEventListener('pointerdown',e=>{if(e.button!==0||pointer!==null||pendingFinish)return;e.preventDefault();if(mode==='done'||mode==='failed')reset();startGrip(e);position(e);begin();if(mode==='pour'){pointer=e.pointerId;canvas.setPointerCapture(e.pointerId)}});canvas.addEventListener('pointerup',e=>{if(e.pointerId!==pointer)return;position(e);pointer=null;gripX=gripY=0;finish()});canvas.addEventListener('pointercancel',()=>{if(mode==='pour')finish();pointer=null});canvas.addEventListener('lostpointercapture',()=>{if(mode==='pour')finish();pointer=null});window.addEventListener('blur',()=>{if(mode==='pour')finish();pointer=null});$('guide').onclick=()=>{guide=!guide;$('guide').textContent='ガイド '+(guide?'ON':'OFF');$('guide').setAttribute('aria-pressed',guide)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',sound);play(500,.1)};$('next').onclick=()=>{if(mode==='pour')collapse('抽出を中断しました');else reset()};window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pour'){collapse('抽出を中断しました');pointer=null}});initFlavors();updateRecord();reset();requestAnimationFrame(loop);
+// Older iOS and in-app webviews may ignore touch-action on canvas.
+// Handle native TouchEvents explicitly, before the browser starts scrolling.
+const nativeTouch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
+let activeTouch=null;
+const nonPassive={passive:false};
+const captureNonPassive={capture:true,passive:false};
+function stopGesture(e){if(e.cancelable)e.preventDefault();}
+function asTouch(t){return {clientX:t.clientX,clientY:t.clientY,pointerType:'touch'};}
+function findTouch(list,id){for(let i=0;i<list.length;i++)if(list[i].identifier===id)return list[i];return null;}
+function releaseTouch(){activeTouch=null;document.documentElement.classList.remove('game-touch-active');gripX=gripY=0;}
+canvas.addEventListener('touchstart',e=>{
+  stopGesture(e);
+  if(activeTouch!==null||pointer!==null||pendingFinish||!e.changedTouches.length)return;
+  if(mode==='done'||mode==='failed')reset();
+  const t=e.changedTouches[0],p=asTouch(t);
+  activeTouch=t.identifier;document.documentElement.classList.add('game-touch-active');
+  startGrip(p);position(p);begin();
+},nonPassive);
+document.addEventListener('touchmove',e=>{
+  if(activeTouch===null)return;
+  stopGesture(e);
+  const t=findTouch(e.touches,activeTouch);
+  if(t&&(mode==='ready'||mode==='pour'))position(asTouch(t));
+},captureNonPassive);
+function endTouch(e,cancelled){
+  if(activeTouch===null)return;
+  const t=findTouch(e.changedTouches,activeTouch);
+  if(!t)return;
+  stopGesture(e);
+  if(!cancelled&&mode==='pour')position(asTouch(t));
+  releaseTouch();finish();
+}
+document.addEventListener('touchend',e=>endTouch(e,false),captureNonPassive);
+document.addEventListener('touchcancel',e=>endTouch(e,true),captureNonPassive);
+for(const type of ['gesturestart','gesturechange','gestureend','contextmenu']){
+  canvas.addEventListener(type,stopGesture,nonPassive);
+  document.addEventListener(type,e=>{if(activeTouch!==null)stopGesture(e)},captureNonPassive);
+}
+function skipPointer(e){return activeTouch!==null||(nativeTouch&&e.pointerType==='touch');}
+canvas.addEventListener('pointermove',e=>{if(skipPointer(e))return;if(pointer!==null&&e.pointerId!==pointer)return;if(pointer===null){if(e.pointerType==='touch'||e.pointerType==='pen')return;gripX=gripY=0;}position(e)});
+canvas.addEventListener('pointerdown',e=>{if(skipPointer(e)||e.button!==0||pointer!==null||pendingFinish)return;stopGesture(e);if(mode==='done'||mode==='failed')reset();startGrip(e);position(e);begin();if(mode==='pour'){pointer=e.pointerId;try{canvas.setPointerCapture(e.pointerId)}catch(_){}}});
+canvas.addEventListener('pointerup',e=>{if(skipPointer(e)||e.pointerId!==pointer)return;position(e);pointer=null;gripX=gripY=0;finish()});
+function endPointer(e){if(e.pointerId!==pointer)return;pointer=null;gripX=gripY=0;finish();}
+canvas.addEventListener('pointercancel',endPointer);canvas.addEventListener('lostpointercapture',endPointer);
+function endInput(){if(mode==='pour')finish();pointer=null;releaseTouch();}
+window.addEventListener('blur',endInput);window.addEventListener('pagehide',endInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)endInput()});
+$('guide').onclick=()=>{guide=!guide;$('guide').textContent='ガイド '+(guide?'ON':'OFF');$('guide').setAttribute('aria-pressed',guide)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',sound);play(500,.1)};$('next').onclick=()=>{if(mode==='pour')collapse('抽出を中断しました');else reset()};window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pour'){collapse('抽出を中断しました');pointer=null;releaseTouch()}});initFlavors();updateRecord();reset();requestAnimationFrame(loop);
 </script></body></html>
