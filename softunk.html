@@ -35,8 +35,10 @@ footer{margin-top:10px}
 .result-shot{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px);align-self:center;object-fit:contain;aspect-ratio:4/5;-webkit-touch-callout:default;user-select:auto}
 .share-main{font-size:15px;min-height:44px;width:100%}.actions{gap:6px}.actions button{min-height:38px;padding:6px;font-size:12px}.sheetnote{margin:0;font-size:10px;line-height:1.35;min-height:28px}
 @media(max-height:480px){.result-overlay{align-items:flex-start}.result-shot{max-height:none;width:100%}}
+
+#copyResult[hidden]{display:none!important}#copyResult{min-height:38px;font-weight:700;font-size:12px} .result-sheet:has(#copyResult:not([hidden])) .result-shot{max-height:calc(100vh - 245px);max-height:calc(100dvh - 245px)}
 </style></head><body><main>
-<header><div><div class="eyebrow">SOFT SERVE WORKSHOP</div><h1>ソフトクリーム職人 <small style="font-size:12px;color:#85756e">Ver.10</small></h1><p>スマホで1本勝負。巻いて、仕上げて、結果をシェアしよう。</p></div><div class="summary"><div class="tile"><small>累計売上利益</small><strong id="balance">¥0</strong></div><div class="tile"><small>最高得点</small><strong id="best">0.00</strong></div><div class="tile"><small>完成 / 挑戦</small><strong id="count">0 / 0</strong></div></div></header>
+<header><div><div class="eyebrow">SOFT SERVE WORKSHOP</div><h1>ソフトクリーム職人 <small style="font-size:12px;color:#85756e">Ver.11</small></h1><p>スマホで1本勝負。巻いて、仕上げて、結果をシェアしよう。</p></div><div class="summary"><div class="tile"><small>累計売上利益</small><strong id="balance">¥0</strong></div><div class="tile"><small>最高得点</small><strong id="best">0.00</strong></div><div class="tile"><small>完成 / 挑戦</small><strong id="count">0 / 0</strong></div></div></header>
 <div class="layout"><div><div class="stage"><div class="flavorbar"><strong>フレーバー</strong><div class="flavors" id="flavors" role="group" aria-label="クリームの味"></div><span class="flavorhint" id="flavorhint">味を選んで巻き始めよう</span></div><canvas id="game" width="840" height="620" aria-label="ソフトクリームを巻くゲーム画面"></canvas><div class="stagebar"><span><span class="desktop-tip">左クリック長押しで抽出・離して完成　｜　コーンはマウスで移動</span><span class="touch-tip">コーンの下の方を長押しして抽出・そのまま動かし、指を離して完成</span></span><div class="controls"><button id="guide" aria-pressed="true">ガイド ON</button><button id="sound" aria-pressed="false">音 OFF</button><button class="primary" id="next">やりなおし</button></div></div></div><div class="history" id="history"></div></div>
 <aside class="side"><section class="panel"><h2>現在のソフトクリーム</h2><div class="livegrid"><div class="stat"><small>高さ</small><strong id="height">0.0 <i>cm</i></strong></div><div class="stat"><small>抽出量</small><strong id="grams">0 <i>g</i></strong></div><div class="stat"><small>折り返し数</small><strong id="turns">0.00</strong></div><div class="stat"><small>弁償見込額</small><strong id="cost">¥0</strong></div></div><div class="riskline"><span>こぼれた量</span><b id="spilled">0.0 g</b></div><div class="riskline"><span>崩落危険度</span><b id="risktext">0%</b></div><div class="track"><div id="riskbar"></div></div><p class="hint" id="hint">点線にコーンを合わせ、底からゆっくり巻きましょう。</p></section>
 <section class="panel"><h2>品質チェック <span style="font-weight:400;color:#85756e;font-size:10px">各100点</span></h2><div id="metrics"></div></section>
@@ -46,9 +48,9 @@ footer{margin-top:10px}
 <div class="result-head"><h2 id="sheetTitle">今回の結果</h2></div>
 <img id="shareShot" class="result-shot" alt="今回作ったソフトクリームと成績の画像">
 <button id="shareNative" class="primary share-main">画像付きでSNSにシェア</button>
-<div class="actions"><button id="saveCard">画像を保存</button><button id="copyResult">投稿文をコピー</button></div>
-<div class="actions"><button id="shareX">X投稿画面を開く</button><button id="replay">もう1回あそぶ</button></div>
-<p class="sheetnote" id="shareStatus" aria-live="polite">共有先でXを選択。画像が渡らない場合は画像を保存し、X投稿画面で添付してください。</p>
+<div class="actions"><button id="saveCard">画像を保存</button><button id="replay">もう一度挑戦</button></div>
+<button id="copyResult" hidden>投稿文をコピー</button>
+<p class="sheetnote" id="shareStatus" aria-live="polite">共有先でXなどを選択してください。画像が渡らない場合は「画像を保存」をご利用ください。</p>
 </div></div></main>
 <script>
 'use strict';
@@ -248,25 +250,25 @@ function buildResultCard(meta){
 }
 function showResultOverlay(meta){
  lastResultMeta=meta;lastResultURL=buildResultCard(meta);lastResultBlob=makeCardBlob();
- $('shareShot').src=lastResultURL;$('shareStatus').textContent='共有先でXを選択。画像が渡らない場合は画像を保存し、X投稿画面で添付してください。';
+ $('shareShot').src=lastResultURL;$('copyResult').hidden=true;status('共有先でXなどを選択してください。画像が渡らない場合は「画像を保存」をご利用ください。');if(!supportsFileShare())manualShare('このブラウザは画像付き共有に対応していません。画像を保存し、投稿文をコピーしてSNSで添付してください。');
  $('resultOverlay').hidden=false;document.body.style.overflow='hidden';
 }
 function hideResultOverlay(){$('resultOverlay').hidden=true;document.body.style.overflow='';}
 function status(msg){$('shareStatus').textContent=msg;}
+function shareFile(){return new File([lastResultBlob],'softcream-result.png',{type:'image/png'});}
+function supportsFileShare(){try{return !!lastResultBlob&&typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({files:[shareFile()]}));}catch(e){return false;}}
+function manualShare(msg){$('copyResult').hidden=false;status(msg);}
 async function shareNative(){
  if(!lastResultMeta||!lastResultBlob)return;
- const text=resultText(lastResultMeta);
  try{
-  const files=[new File([lastResultBlob],'softcream-result.png',{type:'image/png'})];
-  if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({files}))){
-   await navigator.share({text,files});
-   status('投稿先で画像と投稿文が入っているか確認してください。');return;
+  if(supportsFileShare()){
+   await navigator.share({text:resultText(lastResultMeta),files:[shareFile()]});
+   manualShare('投稿先で画像と投稿文をご確認ください。文章が引き継がれない場合は投稿文をコピーできます。');return;
   }
  }catch(e){if(e.name==='AbortError')return;}
- status('このブラウザでは画像付き共有が使えません。画像を保存し、X投稿画面で添付してください。');
+ manualShare('画像付き共有が使えません。画像を保存し、投稿文をコピーしてSNSで添付してください。');
 }
-function shareX(){if(!lastResultMeta)return;const url='https://x.com/intent/tweet?text='+encodeURIComponent(resultText(lastResultMeta));status('保存した結果画像をXの投稿画面で添付してください。');window.open(url,'_blank','noopener');}
-function saveCard(){if(!lastResultURL)return;const a=document.createElement('a');a.href=lastResultURL;a.download='softcream-result.png';document.body.append(a);a.click();a.remove();status('画像を保存できない場合は、結果画像を長押しして保存してください。');}
+function saveCard(){if(!lastResultURL)return;const a=document.createElement('a');a.href=lastResultURL;a.download='softcream-result.png';document.body.append(a);a.click();a.remove();manualShare('保存した画像をSNSで添付してください。保存できない場合は結果画像を長押ししてください。');}
 async function copyResultText(){if(!lastResultMeta)return;const text=resultText(lastResultMeta);try{await navigator.clipboard.writeText(text);status('投稿文をコピーしました。');}catch(e){window.prompt('投稿文をコピーしてください',text);}}
 
 function reset(){queuedResult=null;lastResultMeta=null;lastResultBlob=null;lastResultURL='';hideResultOverlay();nodes=[];feed=pendingFinish=totalTime=surfaceTop=peakHeight=peakCount=badTime=cutCount=simClock=settledCount=folds=lostNodes=0;cached=[];prevRisk=prevMilestone=0;flowDrops=[];loose=[];fx=null;mode='ready';pointer=null;layers=[];samples=[];time=grams=risk=damage=spill=score=0;quality=[0,0,0,0,0,0];lastPoint=null;particles=[];cone={x:NX,y:BASE};mouse={...cone};reason='';finalHeight=0;$('result').innerHTML='<div class="resultbig" style="color:#a99b90">—</div><div class="resultsub">完成すると採点と利益が表示されます。</div>';updateFlavors();updateUI()}
@@ -356,5 +358,5 @@ function endPointer(e){if(e.pointerId!==pointer)return;pointer=null;gripX=gripY=
 canvas.addEventListener('pointercancel',endPointer);canvas.addEventListener('lostpointercapture',endPointer);
 function endInput(){if(mode==='pour')finish();pointer=null;releaseTouch();}
 window.addEventListener('blur',endInput);window.addEventListener('pagehide',endInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)endInput()});
-$('guide').onclick=()=>{guide=!guide;$('guide').textContent='ガイド '+(guide?'ON':'OFF');$('guide').setAttribute('aria-pressed',guide)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',sound);play(500,.1)};$('next').onclick=()=>{if(mode==='ready')reset()};$('shareX').onclick=shareX;$('shareNative').onclick=shareNative;$('saveCard').onclick=saveCard;$('copyResult').onclick=copyResultText;$('replay').onclick=()=>reset();window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pour'){collapse('抽出を中断しました');pointer=null;releaseTouch()}});initFlavors();updateRecord();reset();requestAnimationFrame(loop);
+$('guide').onclick=()=>{guide=!guide;$('guide').textContent='ガイド '+(guide?'ON':'OFF');$('guide').setAttribute('aria-pressed',guide)};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',sound);play(500,.1)};$('next').onclick=()=>{if(mode==='ready')reset()};$('shareNative').onclick=shareNative;$('saveCard').onclick=saveCard;$('copyResult').onclick=copyResultText;$('replay').onclick=()=>reset();window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pour'){collapse('抽出を中断しました');pointer=null;releaseTouch()}});initFlavors();updateRecord();reset();requestAnimationFrame(loop);
 </script></body></html>
