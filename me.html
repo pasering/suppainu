@@ -1,24 +1,24 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>スマホ近見チェック</title><style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#172634;background:#eef3f5;line-height:1.55}*{box-sizing:border-box}body{margin:0}main{max-width:480px;margin:auto;padding:16px 16px max(18px,env(safe-area-inset-bottom));min-height:100dvh}h1{font-size:25px;margin:10px 0 2px}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:#536573;font-size:12px}section{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #263f4910}button,select{font:inherit;touch-action:manipulation}button{cursor:pointer;border:0;border-radius:12px;background:#e8eff2;color:#183345;padding:13px;font-weight:650}button.primary{background:#176c75;color:#fff;width:100%;margin-top:12px}button:disabled{opacity:.4;cursor:default}select{width:100%;padding:10px;border:1px solid #bdcbd0;border-radius:10px;background:white;margin:4px 0 10px}label{font-size:13px;font-weight:650}.hidden,[hidden]{display:none!important}.row{display:flex;align-items:center;gap:10px}.row>*{flex:1}.pill{font-size:13px;background:#e9f1f3;border-radius:999px;padding:7px 12px;text-align:center}.good{background:#e1f3ec;color:#176349}.warn{background:#fff0dd;color:#854910}#preview{width:90px;height:68px;object-fit:cover;transform:scaleX(-1);border-radius:10px;background:#dce5e8;flex:0 0 90px}#arena{display:grid;place-items:center;background:#fff;height:clamp(225px,39dvh,370px);overflow:hidden;border-radius:12px}#ring{display:block;flex:none;overflow:visible}#directions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:310px;margin:12px auto 0}#directions button{font-size:44px;line-height:1;min-height:70px;padding:8px;font-weight:800;color:#142b39;background:#e3ebef}#directions button:active:not(:disabled){background:#b9d5df}#directions{max-width:350px;gap:8px}#startLocked{margin-top:8px}#measureActions{margin-top:8px}#measureActions button{font-size:13px}#test[ data-phase="ready"] #preview,#test[data-phase="testing"] #preview{display:none}#directions .up{grid-column:2}.left{grid-column:1;grid-row:2}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}#unknown{font-size:14px!important;grid-column:2;grid-row:2}#resultNumber{font-size:52px;font-weight:750;line-height:1.1;margin:12px 0;color:#176c75}details{font-size:13px}summary{cursor:pointer;font-weight:650}input[type=range]{width:100%}#coin{height:100px;display:grid;place-items:center}#coinCircle{border:2px solid #526a77;border-radius:100%;background:#edf2f4}#history div{padding:8px 0;border-bottom:1px solid #e9edef;font-size:13px}#message{min-height:44px;font-size:14px}#progress{font-size:12px;color:#546976}#setup .row button{font-size:13px}.notice{font-size:12px;color:#536573}#test section{padding:12px}#test h2{margin:0;font-size:16px}
+:root{font-family:system-ui,-apple-system,sans-serif;color:#172634;background:#eef3f5;line-height:1.55}*{box-sizing:border-box}body{margin:0}main{max-width:480px;margin:auto;padding:16px 16px max(18px,env(safe-area-inset-bottom));min-height:100dvh}h1{font-size:25px;margin:10px 0 2px}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:#536573;font-size:12px}section{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #263f4910}button,select{font:inherit;touch-action:manipulation}button{cursor:pointer;border:0;border-radius:12px;background:#e8eff2;color:#183345;padding:13px;font-weight:650}button.primary{background:#176c75;color:#fff;width:100%;margin-top:12px}button:disabled{opacity:.4;cursor:default}select{width:100%;padding:10px;border:1px solid #bdcbd0;border-radius:10px;background:white;margin:4px 0 10px}label{font-size:13px;font-weight:650}.hidden,[hidden]{display:none!important}.row{display:flex;align-items:center;gap:10px}.row>*{flex:1}.pill{font-size:13px;background:#e9f1f3;border-radius:999px;padding:7px 12px;text-align:center}.good{background:#e1f3ec;color:#176349}.warn{background:#fff0dd;color:#854910}#preview{width:90px;height:68px;object-fit:cover;transform:scaleX(-1);border-radius:10px;background:#dce5e8;flex:0 0 90px}#arena{display:grid;place-items:center;background:#fff;height:clamp(225px,39dvh,370px);overflow:hidden;border-radius:12px}#ring{display:block;flex:none;overflow:visible}#directions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:310px;margin:12px auto 0}#directions button{font-size:44px;line-height:1;min-height:70px;padding:8px;font-weight:800;color:#142b39;background:#e3ebef}#directions button:active:not(:disabled){background:#b9d5df}#directions{max-width:350px;gap:8px}#startLocked{margin-top:8px}#measureActions{margin-top:8px}#measureActions button{font-size:13px}#test[data-phase="ready"] #preview,#test[data-phase="testing"] #preview{display:none}#directions .up{grid-column:2}.left{grid-column:1;grid-row:2}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}#unknown{font-size:14px!important;grid-column:2;grid-row:2}#resultNumber{font-size:52px;font-weight:750;line-height:1.1;margin:12px 0;color:#176c75}details{font-size:13px}summary{cursor:pointer;font-weight:650}input[type=range]{width:100%}#coin{height:100px;display:grid;place-items:center}#coinCircle{border:2px solid #526a77;border-radius:100%;background:#edf2f4}#history div{padding:8px 0;border-bottom:1px solid #e9edef;font-size:13px}#message{min-height:44px;font-size:14px}#progress{font-size:12px;color:#546976}#setup .row button{font-size:13px}.notice{font-size:12px;color:#536573}#test section{padding:12px}#test h2{margin:0;font-size:16px}
 </style></head><body><main>
 <header><h1>スマホ近見チェック</h1><p class="muted">カメラで距離を測る、簡易視力チェック</p></header>
 <section id="setup"><h2>検査を始める</h2><label for="eye">検査する目</label><select id="eye"><option value="both">両目</option><option value="right">右目（左目を覆う）</option><option value="left">左目（右目を覆う）</option></select><label for="correction">眼鏡・コンタクト</label><select id="correction"><option>裸眼</option><option>眼鏡・コンタクト着用</option></select><p class="notice">明るい場所でスマホを縦に持ち、目から約30〜50cmにしてください。距離測定中は両目を開け、片目検査では距離が決まった後に反対の目を押さえず軽く覆ってください。カメラ映像は端末内で処理し、録画・送信しません。</p><button class="primary" id="start">カメラを起動して検査</button><p id="setupMessage" role="status" class="muted"></p><details><summary>精度を上げる（任意・初回だけ）</summary><p>1円玉（直径20mm）を画面上の円に合わせると、画面の物理サイズを補正できます。カメラの距離も、定規などで40cmを測った状態で補正可能です。</p><div id="coin"><div id="coinCircle"></div></div><input type="range" id="scale" min="3" max="9" step="0.02" aria-label="円の大きさ"><div class="row"><button id="saveScale">円の大きさを保存</button><button id="resetScale">自動推定に戻す</button></div><p id="scaleLabel" class="muted"></p></details></section>
-<div id="test" hidden><section><div class="row"><video id="preview" autoplay playsinline muted></video><div><div id="distance" class="pill">顔を検出中</div><div id="message" role="status">顔を正面に向けてください。</div></div></div><p id="progress">距離が安定すると確定します</p><button class="primary" id="startLocked" hidden>この距離で検査を開始</button><div id="measureActions" class="row" hidden><button id="useEstimate">推定距離で確定</button><button id="useManual">40cmで開始（手動）</button></div><button id="remeasure" hidden style="width:100%;margin-top:8px">距離を測り直す</button><details id="cameraDetails"><summary>距離の補正（任意）</summary><p>定規等で目から画面まで40cmを測った状態で、下のボタンを押してください。補正すると検査を最初からやり直します。</p><div class="row"><button id="calibrateCamera" disabled>今の距離を40cmに設定</button><button id="resetCamera">推定に戻す</button></div></details></section><section id="questionSection" hidden><h2 id="testTitle">Cの切れ目はどちら？</h2><div id="arena"><svg id="ring" viewBox="0 0 100 100" aria-label="ランドルト環" hidden><defs><mask id="cut"><rect width="100" height="100" fill="white"/><rect x="50" y="40" width="50" height="20" fill="black"/></mask></defs><g id="rotation"><circle cx="50" cy="50" r="40" stroke="black" stroke-width="20" fill="none" mask="url(#cut)"/></g></svg></div><div id="directions"><button class="up" data-dir="up" disabled aria-label="上">↑</button><button class="left" data-dir="left" disabled aria-label="左">←</button><button id="unknown" data-dir="unknown" disabled>不明</button><button class="right" data-dir="right" disabled aria-label="右">→</button><button class="down" data-dir="down" disabled aria-label="下">↓</button></div></section><button id="quit">検査を終了</button></div>
+<div id="test" hidden><section><div class="row"><video id="preview" autoplay playsinline muted></video><div><div id="distance" class="pill">顔を検出中</div><div id="message" role="status">顔を正面に向けてください。</div></div></div><p id="progress">5回測定し、平均距離を確定します</p><button class="primary" id="startLocked" hidden>この距離で検査を開始</button><div id="measureActions" class="row" hidden><button id="useEstimate">推定距離で確定</button><button id="useManual">40cmで開始（手動）</button></div><button id="remeasure" hidden style="width:100%;margin-top:8px">距離を測り直す</button><details id="cameraDetails"><summary>距離の補正（任意）</summary><p>定規等で目から画面まで40cmを測った状態で、下のボタンを押してください。補正すると検査を最初からやり直します。</p><div class="row"><button id="calibrateCamera" disabled>今の距離を40cmに設定</button><button id="resetCamera">推定に戻す</button></div></details></section><section id="questionSection" hidden><h2 id="testTitle">Cの切れ目はどちら？</h2><div id="arena"><svg id="ring" viewBox="0 0 100 100" aria-label="ランドルト環" hidden><g id="rotation"><circle cx="50" cy="50" r="40" stroke="#000" stroke-width="20" fill="none"/><rect x="50" y="40" width="51" height="20" fill="#fff"/></g></svg></div><div id="directions"><button class="up" data-dir="up" disabled aria-label="上">↑</button><button class="left" data-dir="left" disabled aria-label="左">←</button><button id="unknown" data-dir="unknown" disabled>不明</button><button class="right" data-dir="right" disabled aria-label="右">→</button><button class="down" data-dir="down" disabled aria-label="下">↓</button></div></section><button id="quit">検査を終了</button></div>
 <section id="result" hidden><h2>近見チェック結果</h2><p id="resultEye"></p><div id="resultNumber"></div><p id="resultDetail"></p><p id="resultCalibration" class="muted"></p><p class="notice">これは近距離での簡易的な参考値です。眼科などの遠見視力検査とは異なり、診断や眼鏡の度数決定には使用できません。</p><button class="primary" id="again">別の目・条件で検査する</button></section>
-<section id="historySection" hidden><h2>端末内の履歴</h2><div id="history"></div><button id="clearHistory">履歴を消す</button></section><p class="notice">試作版 v0.2：端末ごとのカメラ画角・画面サイズ、目の間隔や顔幅の個人差、眼鏡の反射、表示解像度によって誤差が生じます。認識モデルの読み込みにはインターネット接続が必要です。履歴の比較は同じ距離・条件で行ってください。</p></main>
+<section id="historySection" hidden><h2>端末内の履歴</h2><div id="history"></div><button id="clearHistory">履歴を消す</button></section><p class="notice">試作版 v0.3：端末ごとのカメラ画角・画面サイズ、目の間隔や顔幅の個人差、眼鏡の反射、表示解像度によって誤差が生じます。認識モデルの読み込みにはインターネット接続が必要です。履歴の比較は同じ距離・条件で行ってください。</p></main>
 <script type="module">
 const $=id=>document.getElementById(id), levels=[.01,.02,.03,.04,.05,.06,.08,.1,.12,.15,.2,.25,.3,.4,.5,.6,.7,.8,1,1.2,1.5,2];
 const labels={both:'両目',right:'右目',left:'左目'}, angles={right:0,down:90,left:180,up:270}, dirs=Object.keys(angles), buttons=[...document.querySelectorAll('[data-dir]')];
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let scaleSaved=load('vc_scale',null),cameraFactor=load('vc_camera_v2',1),cameraCalibrated=load('vc_camera_cal_v2',false),history=load('vc_history',[]);
-let detector,stream,timer,epoch=0,active=false,raw=null,dist=null,samples=[],locked=null,question=null,test=null,lastVideoTime=-1,lastFrame=0,measureStarted=0,phase="idle",distanceMethod="auto",sampleMethod=null;
+let detector,stream,timer,epoch=0,active=false,raw=null,dist=null,samples=[],rounds=[],lastSample=0,lastValid=0,retries=0,locked=null,question=null,test=null,lastVideoTime=-1,lastFrame=0,measureStarted=0,phase="idle",distanceMethod="auto",sampleMethod=null;
 const defaultScale=()=>Math.min(screen.width,screen.height)/68;const pxPerMm=()=>scaleSaved||defaultScale();
 function coinUpdate(){let s=+$('scale').value;$('coinCircle').style.width=$('coinCircle').style.height=`${20*s}px`;$('scaleLabel').textContent=scaleSaved?'画面補正：保存済み':'画面補正：自動推定（幅68mmと仮定）'}
 $('scale').value=pxPerMm();coinUpdate();$('scale').oninput=coinUpdate;$('saveScale').onclick=()=>{scaleSaved=+$('scale').value;save('vc_scale',scaleSaved);coinUpdate()};$('resetScale').onclick=()=>{scaleSaved=null;save('vc_scale',null);$('scale').value=defaultScale();coinUpdate()};
-function setReady(yes){buttons.forEach(b=>b.disabled=!yes);$('ring').hidden=!yes}
+function setReady(yes){buttons.forEach(b=>b.disabled=!yes);$('ring').toggleAttribute('hidden',!yes)}
 function stopCamera(){clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;$('preview').srcObject=null}
 function stop(){active=false;epoch++;stopCamera();phase='idle';locked=null;setReady(false)}
-function resetTest(){samples=[];raw=dist=locked=null;question=null;test={lo:-1,hi:levels.length,idx:null,n:0,correct:0,total:0,done:[],eye:$('eye').value,correction:$('correction').value,minD:Infinity,maxD:0};sampleMethod=null;distanceMethod='auto';phase='measuring';measureStarted=performance.now();$('test').dataset.phase=phase;$('questionSection').hidden=true;$('startLocked').hidden=true;$('remeasure').hidden=true;$('measureActions').hidden=true;$('cameraDetails').hidden=false;$('calibrateCamera').disabled=true;setReady(false);status('距離を測定中','warn','両目を開けて正面を向いてください。');$('progress').textContent='最初に一度だけ距離を測定します'}
+function resetTest(){samples=[];rounds=[];lastSample=lastValid=0;retries=0;raw=dist=locked=null;question=null;test={lo:-1,hi:levels.length,idx:null,n:0,correct:0,total:0,done:[],eye:$('eye').value,correction:$('correction').value,minD:Infinity,maxD:0};sampleMethod=null;distanceMethod='auto';phase='measuring';measureStarted=performance.now();$('test').dataset.phase=phase;$('questionSection').hidden=true;$('startLocked').hidden=true;$('remeasure').hidden=true;$('measureActions').hidden=true;$('cameraDetails').hidden=false;$('calibrateCamera').disabled=true;setReady(false);status('距離を測定中','warn','両目を開けて正面を向いてください。');$('progress').textContent='距離測定 0 / 5（各回約0.6秒）'}
 async function getDetector(){if(detector)return detector;const {FaceLandmarker,FilesetResolver}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs');const v=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm');detector=await FaceLandmarker.createFromOptions(v,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},runningMode:'VIDEO',numFaces:1,minFaceDetectionConfidence:.55,minFacePresenceConfidence:.55,minTrackingConfidence:.55});return detector}
 $('start').onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia){$('setupMessage').textContent='カメラが使えません。HTTPSのページをSafariまたはChromeで開いてください。';return}const token=++epoch;$('start').disabled=true;$('setupMessage').textContent='カメラを準備しています…';try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'user'},width:{ideal:1280},height:{ideal:720}}});$('test').hidden=false;$('test').dataset.phase='measuring';$('questionSection').hidden=true;$('startLocked').hidden=true;$('remeasure').hidden=true;$('measureActions').hidden=true;$('preview').srcObject=stream;await $('preview').play();$('setupMessage').textContent='顔認識モデルを読み込んでいます…';status('モデルを読み込み中','warn','初回のみ顔認識の準備をします。');$('questionSection').hidden=true;$('measureActions').hidden=true;$('startLocked').hidden=true;$('remeasure').hidden=true;try{await Promise.race([getDetector(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('モデル読込タイムアウト')),15000))])}catch(e){if(token!==epoch)return;resetTest();active=true;$('setup').hidden=true;$('result').hidden=true;status('自動測定できません','warn','顔認識モデルを利用できません。再試行するか、実際に40cm離して手動で開始してください。');$('measureActions').hidden=false;$('useEstimate').disabled=true;$('remeasure').hidden=false;return}if(token!==epoch)return;resetTest();lastVideoTime=-1;lastFrame=0;active=true;$('setup').hidden=true;$('result').hidden=true;$('test').hidden=false;$('cameraDetails').open=false;loop()}catch(e){stop();$('test').hidden=true;$('setupMessage').textContent='起動できませんでした。カメラ許可・ネット接続を確認し、Safari/Chromeで再試行してください。（'+(e.name||'認識エラー')+'）'}finally{$('start').disabled=false}};
 function length(a,b,w,h){return Math.hypot((a.x-b.x)*w,(a.y-b.y)*h)}
@@ -39,13 +39,15 @@ function estimate(l,w,h){
  return null;
 }
 function status(text,kind,msg){$('distance').textContent=text;$('distance').className='pill '+kind;$('message').textContent=msg}
-function median(a){const v=[...a].sort((x,y)=>x-y);return v[Math.floor(v.length/2)]}
+function mean(a){return a.reduce((s,x)=>s+x,0)/a.length}
+function spread(a){return (Math.max(...a)-Math.min(...a))/mean(a)}
+function restartMeasurements(msg){samples=[];rounds=[];lastSample=0;retries++;$('calibrateCamera').disabled=true;$('progress').textContent='距離測定 0 / 5（再計測 '+retries+'回）';status(dist?'約 '+Math.round(dist)+' cm':'距離を測定中','warn',msg)}
 function lockDistance(value,method='auto'){
  if(!active||phase!=='measuring'||!Number.isFinite(value)||value<10||value>150)return;
  locked=dist=value;distanceMethod=method;phase='ready';$('test').dataset.phase=phase;stopCamera();
  const eye=test.eye==='both'?'':(test.eye==='right'?' 左目を軽く覆ってください。':' 右目を軽く覆ってください。');
  status('約 '+Math.round(locked)+' cm で固定','good','ここからスマホと顔の位置を動かさないでください。'+eye);
- $('progress').textContent=method==='manual'?'手動設定・距離は実際に40cmにしてください。':'測定完了・検査中の再測定は行いません。';
+ $('progress').textContent=method==='manual'?'手動設定・距離は実際に40cmにしてください。':`5回の平均：${locked.toFixed(1)}cm ／ 最大差：${(Math.max(...rounds)-Math.min(...rounds)).toFixed(1)}cm（固定）`;
  $('measureActions').hidden=true;$('cameraDetails').hidden=true;$('startLocked').hidden=false;$('remeasure').hidden=false;
 }
 function loop(){
@@ -54,27 +56,50 @@ function loop(){
  try{
   if(video.readyState>=2&&video.currentTime!==lastVideoTime){
    lastVideoTime=video.currentTime;lastFrame=now;
-   const r=detector.detectForVideo(video,now),estimateResult=estimate(r.faceLandmarks[0],video.videoWidth,video.videoHeight);
-   if(estimateResult){
-    raw=estimateResult.value;const d=raw*cameraFactor;
-    if(sampleMethod!==estimateResult.method){samples=[];sampleMethod=estimateResult.method}
-    samples.push({d,t:now});samples=samples.filter(x=>now-x.t<2600).slice(-7);
-    dist=median(samples.map(x=>x.d));
-    const recent=samples.slice(-4),spread=(Math.max(...recent.map(x=>x.d))-Math.min(...recent.map(x=>x.d)))/dist;
-    const stable=recent.length>=3&&recent.at(-1).t-recent[0].t>=250&&spread<=.18;
-    $('calibrateCamera').disabled=!stable;
-    if(dist<20||dist>65)status('約 '+Math.round(dist)+' cm','warn',dist<20?'スマホを少し離してください。':'スマホを少し近づけてください。');
-    else if(stable&&!$('cameraDetails').open){lockDistance(dist);return}else if(stable){status('約 '+Math.round(dist)+' cm','good','補正ボタンを押すか、補正欄を閉じて距離を確定してください。')}
-    else status('約 '+Math.round(dist)+' cm','warn','その位置で少しだけ静止してください。');
-   }else{samples=samples.filter(x=>now-x.t<2600);$('calibrateCamera').disabled=true;status(dist?'約 '+Math.round(dist)+' cm（前回）':'距離を測定中','warn','顔全体が映るよう両目を開けてください。')}
-  }else if(now-lastFrame>1800){status('映像を待っています','warn','カメラの映像が取得できません。')}
- }catch(e){status('自動測定が不安定','warn','カメラの認識に失敗しました。手動設定または再測定も選べます。')}
- if(now-measureStarted>=4500){$('measureActions').hidden=false;$('remeasure').hidden=false;$('useEstimate').disabled=!(dist>=20&&dist<=65&&now-lastFrame<1800&&samples.length>=2);$('useEstimate').textContent=dist?'約'+Math.round(dist)+'cmで確定':'推定距離で確定'}
+   const r=detector.detectForVideo(video,now),e=estimate(r.faceLandmarks[0],video.videoWidth,video.videoHeight);
+   if(e){
+    raw=e.value;const d=raw*cameraFactor;
+    if(sampleMethod!==null&&sampleMethod!==e.method){restartMeasurements('距離の測定方法が変わったため、最初から測り直します。')}
+    sampleMethod=e.method;
+    if(lastValid&&now-lastValid>900&&(samples.length||rounds.length))restartMeasurements('顔の認識が途切れたため、最初から測り直します。');
+    lastValid=now;
+    if(d<20||d>65){if(samples.length||rounds.length)restartMeasurements('測定範囲を外れました。');dist=d;status('約 '+Math.round(d)+' cm','warn',d<20?'スマホを少し離してください。':'スマホを少し近づけてください。')}
+    else if(now-lastSample>=180||!lastSample){
+     lastSample=now;dist=d;
+     if(rounds.length===5){
+      if(!$('cameraDetails').open){lockDistance(mean(rounds));return}
+      if(Math.abs(d-mean(rounds))/mean(rounds)>.10){restartMeasurements('距離が変わったため、最初から測り直します。')}
+      else{raw=mean(rounds)/cameraFactor;$('calibrateCamera').disabled=false;status('約 '+Math.round(mean(rounds))+' cm','good','補正ボタンを押すか、補正欄を閉じてください。')}
+     }
+     if(rounds.length<5){
+      samples.push({d,t:now});
+      status('約 '+Math.round(d)+' cm','warn','スマホと顔を動かさずにお待ちください。');
+      if(samples.length>=3&&now-samples[0].t>=550){
+       const values=samples.map(x=>x.d);
+       if(spread(values)>.10){restartMeasurements('測定値のブレが大きいため、最初から測り直します。')}
+       else{
+        rounds.push(mean(values));samples=[];
+        if(rounds.length>1&&spread(rounds)>.10){restartMeasurements('5回の測定にブレがあるため、最初から測り直します。')}
+        else{
+         dist=mean(rounds);$('progress').textContent=`距離測定 ${rounds.length} / 5${retries?'（再計測 '+retries+'回）':''} ／ 平均 ${dist.toFixed(1)}cm`;
+         if(rounds.length===5){raw=dist/cameraFactor;$('calibrateCamera').disabled=false;if(!$('cameraDetails').open){lockDistance(dist);return}}
+        }
+       }
+      }
+     }
+    }
+   }else{
+    if(lastValid&&now-lastValid>900&&(samples.length||rounds.length))restartMeasurements('顔の認識が途切れたため、最初から測り直します。');
+    $('calibrateCamera').disabled=true;status('距離を測定中','warn','顔全体が映るよう両目を開けてください。');
+   }
+  }else if(now-lastFrame>1800){if(samples.length||rounds.length)restartMeasurements('映像が途切れたため、最初から測り直します。');status('映像を待っています','warn','カメラの映像が取得できません。')}
+ }catch(e){if(samples.length||rounds.length)restartMeasurements('認識エラーのため再計測します。');status('自動測定が不安定','warn','カメラの認識に失敗しました。手動設定または再測定も選べます。')}
+ if(now-measureStarted>=12000){$('measureActions').hidden=false;$('remeasure').hidden=false;$('useEstimate').hidden=true}
  if(active&&phase==='measuring')timer=setTimeout(loop,130);
 }
-$('useEstimate').onclick=()=>{if(!$('useEstimate').disabled)lockDistance(dist,'estimate')};
+$('useEstimate').hidden=true;
 $('useManual').onclick=()=>{if(confirm('目からスマホまで実際に約40cm離してください。自動測定ではなく40cmの仮定で検査します。'))lockDistance(40,'manual')};
-$('startLocked').onclick=()=>{if(phase!=='ready')return;phase='testing';$('test').dataset.phase=phase;$('startLocked').hidden=true;$('remeasure').hidden=true;$('questionSection').hidden=false;nextQuestion()};
+$('startLocked').onclick=()=>{if(phase!=='ready')return;phase='testing';$('test').dataset.phase=phase;$('startLocked').hidden=true;$('remeasure').hidden=true;$('questionSection').hidden=false;requestAnimationFrame(()=>nextQuestion())};
 $('remeasure').onclick=()=>{goSetup();$('start').click()};
 function diameter(v,d){return 2*d*10*Math.tan((5*Math.PI/(180*60))/(2*v))*pxPerMm()}
 function bounds(d){const max=Math.min($('arena').clientWidth,$('arena').clientHeight)-8;const ok=levels.map((v,i)=>({i,p:diameter(v,d)})).filter(x=>x.p<=max&&x.p*devicePixelRatio/5>=2.5);return ok.length?[ok[0].i,ok.at(-1).i]:null}
