@@ -160,6 +160,16 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{height:100dv
 @media(max-width:360px) and (max-height:650px){.poolpanel .compactchar .personline{font-size:8px}.poolpanel .compactchar .charhead .spritebox img{width:20px;height:20px}}
 @media(max-height:500px) and (min-width:550px){.poolpanel .compactchar .personline{font-size:8px}.poolpanel .compactchar .charhead .spritebox img{width:20px;height:20px}}
 
+
+/* Result image preview: a real image supports the iOS long-press menu. */
+#modal .savepreview{display:block;text-align:center;overflow:visible}
+#modal .savepreview p{margin:6px 0 10px;line-height:1.5;font-size:13px}
+#modal .savepreview img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);min-height:100px;object-fit:contain;margin:8px auto;border:1px solid #58657b;border-radius:5px;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;touch-action:auto;pointer-events:auto}
+#modal .savepreview .saveactions{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:10px}
+#modal .savepreview .saveactions a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid #52627b;border-radius:9px;color:var(--text);background:#202b40;text-decoration:none;font-weight:700;touch-action:manipulation}
+#modal .savepreview .saveactions button{min-height:38px}
+#modal .savepreview #imageStatus{min-height:1.2em;overflow-wrap:anywhere}
+
 </style></head><body><main><header><div><div class="eyebrow">GACHA × PARTY × AUTO RPG</div><div class="brand">GACHA QUEST</div><div class="subtitle">ガチャクエスト — 24ヶ月の勇者譚</div></div><button class="ghost small" id="help">遊び方</button></header><div id="app"></div></main><div id="dock"></div><div id="modalOverlay" hidden><div id="modal" role="dialog" aria-modal="true" aria-label="詳細情報" tabindex="-1"></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), app=$('app'), dock=$('dock'), modal=$('modal');
@@ -210,7 +220,7 @@ function spriteSVG(c){let key=spriteKey(c);if(SPRITE_CACHE.has(key))return SPRIT
 function spriteTag(c,cls='portrait'){return `<span class="spritebox ${cls}"><img alt="${esc(c.job)}" src="${spriteSVG(c)}"></span>`}
 function drawSpriteCanvas(g,c,x,y,scale=5){let px=makeSpritePixels(c),old=g.globalAlpha;if(c.dead)g.globalAlpha=.55;for(let yy=0;yy<16;yy++)for(let xx=0;xx<16;xx++){let col=px[yy][xx];if(!col)continue;g.fillStyle=col;g.fillRect(x+xx*scale,y+yy*scale,scale,scale)}g.globalAlpha=old}
 
-function draw(){clearTimeout(timer);state={screen:'gacha',pool:Array.from({length:10},(_,i)=>makeChar(i)),selected:[],pulls:state.pulls+1};let names=new Set;for(let c of state.pool){while(names.has(c.name))c.name=pick(FIRST);names.add(c.name)}state.screen='summon';state.revealIndex=0;state.revealPhase='charge';window.scrollTo(0,0);summonCharge()}
+function draw(){clearTimeout(timer);if(resultImageCache?.url)URL.revokeObjectURL(resultImageCache.url);resultImageCache=null;state={screen:'gacha',pool:Array.from({length:10},(_,i)=>makeChar(i)),selected:[],pulls:state.pulls+1};let names=new Set;for(let c of state.pool){while(names.has(c.name))c.name=pick(FIRST);names.add(c.name)}state.screen='summon';state.revealIndex=0;state.revealPhase='charge';window.scrollTo(0,0);summonCharge()}
 
 const SUMMON_TIMES=[480,560,700,1050,1450,1850,2350],SUMMON_HOLDS=[580,680,850,1150,1550,2000,2600];
 function summonStrip(){return `<div class="summonstrip">${state.pool.map((c,i)=>{let shown=i<state.revealIndex||i===state.revealIndex&&state.revealPhase==='show';return `<div class="summoncell ${shown?'':'hidden'} ${i===state.revealIndex?'current':''}" style="--rar:${shown?RAR[c.rarity][1]:'#58647c'};${shown?`border-color:${RAR[c.rarity][1]}`:''}"><span class="smallicon">${shown?spriteTag(c,'inline'):'◇'}</span><b style="color:var(--rar)">${shown?RAR[c.rarity][0]:i+1}</b></div>`}).join('')}</div>`}
@@ -322,8 +332,42 @@ function finish(){clearTimeout(timer);state.screen='result';let {parts,total}=ca
 function shareText(){let r=state.result;return `ガチャクエスト — 24ヶ月の勇者譚\n${r.title}｜RANK ${r.rank[0]}｜${r.total.toLocaleString()}点\n${state.party.map(c=>`${RAR[c.rarity][0]} ${c.job} ${c.name} Lv.${c.level}${c.dead?'（死亡）':''}`).join('\n')}\n四天王 ${state.bosses}/4｜生存 ${alive().length}/4｜${state.month}ヶ月\n${r.review.short}\n#ガチャクエスト`+'\nhttps://pasering.github.io/suppainu/gachaq.html'}
 async function copyResult(){try{await navigator.clipboard.writeText(shareText());$('sharemsg').textContent='コピーしました。'}catch{modal.innerHTML=`<h2>共有テキスト</h2><textarea style="width:100%;height:170px">${esc(shareText())}</textarea><button id="close">閉じる</button>`;modal.showModal();$('close').onclick=()=>modal.close()}}
 function resultCanvas(){let cv=document.createElement('canvas');cv.width=1000;cv.height=1050;let g=cv.getContext('2d'),grad=g.createLinearGradient(0,0,1000,1050);grad.addColorStop(0,'#26354c');grad.addColorStop(1,'#101725');g.fillStyle=grad;g.fillRect(0,0,1000,1050);g.strokeStyle='#caa86b';g.lineWidth=3;g.strokeRect(22,22,956,1006);let t=(s,x,y,size,col='#eee9db',align='center',weight='bold')=>{g.textAlign=align;g.fillStyle=col;g.font=`${weight} ${size}px sans-serif`;g.fillText(s,x,y)};t('GACHA QUEST',500,80,42,'#f0cf87');t('24ヶ月の勇者譚',500,118,24);t(state.result.title,500,180,36);t('RANK '+state.result.rank[0],500,230,30,'#f2cc78');t(state.result.total.toLocaleString(),500,325,85,'#ffe3a0');t(`第${state.month}ヶ月  /  四天王 ${state.bosses}/4  /  生存 ${alive().length}/4`,500,370,24);state.party.forEach((c,i)=>{let x=52+(i%2)*455,y=407+Math.floor(i/2)*190;g.fillStyle='#182335';g.fillRect(x,y,441,174);g.strokeStyle=RAR[c.rarity][1];g.strokeRect(x,y,441,174);drawSpriteCanvas(g,c,x+24,y+44,5);t(`${RAR[c.rarity][0]} ${c.reinc?'転生者 ':''}${c.job}`,x+120,y+32,21,RAR[c.rarity][1],'left');t(`${c.name}  Lv.${c.level}${c.dead?'  死亡':''}`,x+120,y+68,28,'#fff','left');t(`${c.p}  /  HP ${c.hp}/${c.maxHp}`,x+120,y+101,20,'#bdc9dc','left');t(`能力合計 ${sum(c.stats)}  /  活躍 ${c.contrib}回`,x+120,y+130,20,'#bdc9dc','left');if(c.uniques.length)t('✦ '+c.uniques.join(' / '),x+120,y+157,17,'#ffd38a','left')});g.fillStyle='#182335';g.fillRect(52,787,896,185);t('旅の総評',72,817,23,'#f0cf87','left');g.font='bold 23px sans-serif';let line='',lines=[];for(let ch of state.result.review.short){if(g.measureText(line+ch).width>850){lines.push(line);line=''}line+=ch}if(line)lines.push(line);lines.forEach((v,i)=>t(v,72,853+i*29,23,'#eee9db','left'));t(`#ガチャクエスト  |  成功 ${state.success}  /  名声 ${state.renown}`,500,1007,22,'#b5c2d5');return cv}
-function saveResult(){let a=document.createElement('a');a.download='gacha_quest_result.png';a.href=resultCanvas().toDataURL('image/png');a.click();$('sharemsg').textContent='画像を保存できます。'}
-async function shareResult(){let blob=await new Promise(r=>resultCanvas().toBlob(r,'image/png')),file=new File([blob],'gacha_quest_result.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:shareText()})}else if(navigator.share){await navigator.share({text:shareText()});$('sharemsg').textContent='画像は「結果画像を保存」から添付してください。'}else{await copyResult();$('sharemsg').textContent='画像は別途保存して投稿に添付してください。'}}catch(e){if(e.name!=='AbortError')$('sharemsg').textContent='共有できませんでした。画像保存とテキストコピーをご利用ください。'}}
+// Keep the PNG for this result only. Create it synchronously so sharing remains
+// inside the user's tap (important for Safari's transient user activation).
+let resultImageCache=null;
+function getResultImage(){
+ if(resultImageCache&&resultImageCache.result===state.result)return resultImageCache;
+ if(resultImageCache?.url)URL.revokeObjectURL(resultImageCache.url);
+ resultImageCache=null;
+ const data=resultCanvas().toDataURL('image/png');
+ if(!data.startsWith('data:image/png;base64,'))throw new Error('PNG generation failed');
+ const raw=atob(data.split(',')[1]),bytes=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ const blob=new Blob([bytes],{type:'image/png'}),file=typeof File==='function'?new File([blob],'gacha_quest_result.png',{type:'image/png'}):null;
+ const url=URL.createObjectURL(blob);
+ return resultImageCache={result:state.result,data,blob,file,url};
+}
+function supportsImageShare(img){try{return !!(img.file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[img.file]}))}catch{return false}}
+function imageMessage(message){const el=$('imageStatus')||$('sharemsg');if(el)el.textContent=message}
+function saveResult(){
+ try{
+  const img=getResultImage();
+  openInfo('リザルト画像を保存',`<div class="savepreview"><p>スマホでは下の画像を長押しして「写真に保存」などを選べます。<br>共有メニューやPNGダウンロードも利用できます。</p><img id="resultPreview" alt="ガチャクエストのリザルト画像"><div class="saveactions">${supportsImageShare(img)?'<button class="primary" id="imageShare">画像を保存・共有</button>':''}<a id="imageDownload" download="gacha_quest_result.png">PNGダウンロード</a></div><p class="tiny muted" id="imageStatus" aria-live="polite"></p></div>`);
+  // A data URL on a real IMG supports the native long-press image menu;
+  // use a separate Blob URL for downloading the original PNG.
+  $('resultPreview').src=img.data;$('imageDownload').href=img.url;
+  $('imageDownload').onclick=()=>imageMessage('ダウンロードされない場合は、上の画像を長押ししてください。');
+  if($('imageShare'))$('imageShare').onclick=()=>{try{navigator.share({files:[img.file]}).catch(e=>{if(e.name!=='AbortError')imageMessage('共有できませんでした。画像の長押しまたはPNGダウンロードをお試しください。')})}catch(e){imageMessage('共有できませんでした。画像の長押しまたはPNGダウンロードをお試しください。')}};
+ }catch(e){imageMessage('画像を生成できませんでした。もう一度お試しください。');console.error(e)}
+}
+async function shareResult(){
+ try{
+  const img=getResultImage();
+  if(supportsImageShare(img)){await navigator.share({files:[img.file],text:shareText()});return}
+  if(navigator.share){await navigator.share({text:shareText()});imageMessage('画像は「結果画像を保存」から保存してください。');return}
+  await copyResult();imageMessage('画像は「結果画像を保存」から保存してください。');
+ }catch(e){if(e.name!=='AbortError'){saveResult();imageMessage('共有できませんでした。画像の長押しまたはPNGダウンロードをお試しください。')}}
+}
 
 function selectedHero(c){let [r,col]=RAR[c.rarity];return `<article class="slot filled" style="--rar:${col}"><div class="herohead">${spriteTag(c,'selectedhero')}<div class="heroidentity"><span class="rarity" style="color:${col}">${r}${c.reinc?' 転生者':''}${c.uniques.length?' <span class="unique-mark" title="ユニークスキル所持" aria-label="ユニークスキル所持">✦</span>':''}</span><strong class="heroname">${c.name}</strong><div class="herojob">${c.job} ／ ${c.gender}</div><div class="heroperson">${c.p}</div></div></div><div class="heropower">能力 ${sum(c.stats)} ／ HP ${c.maxHp}</div><div class="herostats">${STAT.map((n,i)=>`<div class="stat"><span>${n}</span><b>${c.stats[i]}</b></div>`).join('')}</div><div class="heroskills"><div class="heroskillsline"><strong>技能：</strong>${c.skills.join('・')||'なし'}</div>${c.magic.length?`<div class="heroskillsline"><strong>魔法：</strong>${c.magic.join('・')}</div>`:''}${c.uniques.length?`<div class="herounique">✦ ${c.uniques.join('・')}</div>`:''}</div><div class="heroactions"><button class="ghost" data-detail="${c.id}">詳細</button><button class="ghost" data-select="${c.id}">外す</button></div></article>`}
 function poolLayout(){return {cols:5,rows:2,count:10}}
