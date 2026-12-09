@@ -279,7 +279,21 @@ header .brand{text-shadow:0 2px 5px #050917,0 0 14px #1b1830}header .subtitle,he
 .goalactions{display:flex;align-items:center;gap:6px;flex:none;min-width:0}.goalactions #goalButton{min-width:0;white-space:nowrap;border-color:#88764d;color:var(--gold);font-size:12px}.goalactions #start{white-space:nowrap}.goalintro{margin:0 0 8px}.goalchoices{display:grid;gap:7px}.goalchoice{display:grid;gap:3px;text-align:left;white-space:normal;width:100%;padding:9px 11px;background:#101827;border:1px solid #43516a;line-height:1.35;font-weight:400}.goalchoice.chosen{border-color:var(--gold);background:linear-gradient(120deg,#383125,#19243a)}.goalchoicehead{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:15px}.goalchoicehead strong{color:var(--gold)}.goalchoicehead>span{font-size:11px}.goaldesc{font-size:12px;color:#e4e9f4}.goalguide{font-size:11px;display:block;overflow-wrap:anywhere}.goalguide b{font-weight:800}.formationinfo{flex-wrap:wrap;justify-content:flex-start;column-gap:10px;row-gap:2px}
 @media(max-width:700px){#dock .goalactions{gap:4px}#dock .goalactions button{padding:6px 7px;font-size:11px;min-height:38px;min-width:0}#dock .dockinner:has(.goalactions)>div:first-child{min-width:0;flex:1;font-size:11px}#dock .dockinner:has(.goalactions)>div:first-child .tiny{display:none}.goalchoice{padding:7px 8px;gap:2px}.goalchoicehead{font-size:14px}.goaldesc{font-size:11px}.goalguide{font-size:10px}.formationinfo{column-gap:6px}}
 @media(max-width:360px){#dock .goalactions button{font-size:10px;padding:5px 5px}#dock .dockinner:has(.goalactions){gap:4px}}
-.reviewepithet{font-size:clamp(15px,3.8vw,21px);font-weight:900;color:#f0cf87;line-height:1.25;margin:0 0 3px;letter-spacing:.02em}.reviewtext{margin:0 0 5px;line-height:1.35}</style></head><body><main><header><div><div class="eyebrow">GACHA × PARTY × AUTO RPG</div><div class="brand">GACHA QUEST</div><div class="subtitle">ガチャクエスト — 24ヶ月の勇者譚</div></div><button class="ghost small" id="help">遊び方</button></header><div id="app"></div></main><div id="dock"></div><div id="modalOverlay" hidden><div id="modal" role="dialog" aria-modal="true" aria-label="詳細情報" tabindex="-1"></div></div><script>
+.reviewepithet{font-size:clamp(15px,3.8vw,21px);font-weight:900;color:#f0cf87;line-height:1.25;margin:0 0 3px;letter-spacing:.02em}.reviewtext{margin:0 0 5px;line-height:1.35}
+/* Live score reels and real score-delta effects. No layout expansion on phones. */
+.adventurehead{position:relative;isolation:isolate}.scorehud{position:relative;flex:1;min-width:0;text-align:center;align-self:center;line-height:1;z-index:2;pointer-events:none}.scorehud .scorelabel{font-size:9px;color:#e8c779;letter-spacing:.12em;font-weight:900;white-space:nowrap}.scorehud .score{font-size:clamp(20px,3.6vw,38px);line-height:1.12;letter-spacing:-.05em;color:#fff0b8;text-shadow:0 2px #86541f,0 0 10px #e8a73985;white-space:nowrap}.scorehud .scorechange{font-size:9px;font-weight:850;min-height:10px;color:#c9efb4;white-space:nowrap}.scorehud .scorechange.loss{color:#ff9ca8}.scorehud .scorechange:empty{visibility:hidden}.scorefx{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:5}.scorehud .scorefx{inset:-10px -5px -12px}.score-reel{display:inline-block;white-space:nowrap;transform-origin:50% 50%;font-variant-numeric:tabular-nums}.score-reel.rolling{animation:none!important;perspective:180px}.score-reel.rolling .score-digit{display:inline-block;animation:score-digit-spin 145ms linear infinite;animation-delay:calc(var(--digit-i)*-19ms);transform-origin:center;will-change:transform}.score-reel.turbo .score-digit{animation-duration:85ms}.score-reel .score-comma{display:inline-block;opacity:.85}@keyframes score-digit-spin{0%{transform:rotateX(0deg)}49%{transform:rotateX(90deg)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0deg)}}.score-reel.score-impact{animation:score-impact 530ms cubic-bezier(.12,.7,.25,1) both!important}.score-float{position:absolute;left:50%;top:50%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;font-weight:1000;line-height:1;color:#b6ffe0;text-shadow:0 2px 2px #09111d,0 0 5px #60bda6;will-change:transform,opacity;z-index:1}.score-float.tier1{font-size:19px;color:#ffe788;text-shadow:0 2px #6e420e,0 0 8px #ffb52a}.score-float.tier2{font-size:25px;color:#fff4bc;text-shadow:0 2px #a14c0e,0 0 10px #ff8e1a,0 0 18px #ffcb3a}.score-float.tier3{font-size:30px;color:#fff;text-shadow:0 2px #893719,0 0 8px #ffcd4e,0 0 17px #ff7a2e,0 0 23px #e48bff}.score-float.loss{color:#ff99a5;text-shadow:0 2px #672331,0 0 5px #c24862}.score-spark{position:absolute;left:50%;top:50%;width:5px;height:5px;background:#ffeac1;box-shadow:0 0 7px #ffae29;border-radius:50%;pointer-events:none}.score-finalstage{position:relative;isolation:isolate}.score-finalstage .scorefx{inset:-14px 4px}.score-finalstage .score-float{font-size:clamp(16px,3.5vw,26px)}.score-finalstage .score-float.tier2{font-size:clamp(23px,5vw,37px)}.score-finalstage .score-float.tier3{font-size:clamp(28px,6vw,44px)}.scorebox.score-settled:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 22px #f6cc7580;animation:score-ring 680ms ease-out both}.score-finalstage .score-reel.rolling{filter:brightness(1.08)}
+@keyframes score-reel-roll{0%{transform:perspective(170px) rotateX(-20deg) translateY(-2px)}50%{transform:perspective(170px) rotateX(14deg) translateY(2px)}100%{transform:perspective(170px) rotateX(-20deg) translateY(-2px)}}@keyframes score-impact{0%{transform:scale(.88)}20%{transform:scale(1.19);filter:brightness(1.5)}48%{transform:scale(.97)}72%{transform:scale(1.04)}100%{transform:scale(1);filter:none}}@keyframes score-ring{0%{opacity:1;transform:scale(.97)}100%{opacity:0;transform:scale(1.03)}}
+@media(max-width:520px){.adventurehead>.row{gap:4px}.adventurehead>.row>div:first-child{flex:0 0 auto}.adventurehead>.row>div:last-child{font-size:9px!important;line-height:1.3}.adventurehead>.row>div:last-child .tiny{font-size:9px}.adventurehead .monthtitle{font-size:20px}.adventurehead .monthtitle span{font-size:10px!important}.adventurehead .monthtitle+.tiny{font-size:9px}.scorehud .score{font-size:clamp(19px,5.5vw,26px)}.scorehud .scorelabel,.scorehud .scorechange{font-size:8px}.scorehud .score-float.tier2{font-size:21px}.scorehud .score-float.tier3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.score-reel.rolling,.score-reel.score-impact,.scorebox.score-settled:after{animation:none!important}}
+
+/* A fallen party receives a subdued, upward reveal rather than a victory impact. */
+#app .resultscore.wipe-result{border-color:#536071;background:linear-gradient(90deg,#0b101de8,#171d2cce,#0b101de8),var(--world) center 42%/cover no-repeat}
+#app .wipe-result .score{color:#c8ced9;text-shadow:0 2px 8px #090d18;animation:none;filter:none}
+#app .wipe-result .resultRank,#app .wipe-result .eyebrow{color:#a5aebb}
+#app .wipe-result .score.wipe-score-reveal{animation:wipe-score-rise 1800ms cubic-bezier(.16,.65,.3,1) both}
+@keyframes wipe-score-rise{0%{opacity:0;transform:translateY(24px)}18%{opacity:.08}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#app .wipe-result .score.wipe-score-reveal{animation:none!important}}
+</style></head><body><main><header><div><div class="eyebrow">GACHA × PARTY × AUTO RPG</div><div class="brand">GACHA QUEST</div><div class="subtitle">ガチャクエスト — 24ヶ月の勇者譚</div></div><button class="ghost small" id="help">遊び方</button></header><div id="app"></div></main><div id="dock"></div><div id="modalOverlay" hidden><div id="modal" role="dialog" aria-modal="true" aria-label="詳細情報" tabindex="-1"></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), app=$('app'), dock=$('dock'), modal=$('modal');
 const modalOverlay=$('modalOverlay');let previousFocus=null;
@@ -416,7 +430,7 @@ function goalProgress(){return `${goal().progress} ${state.bosses}/4`}
 function goalEnding(){let g=goal(),n=alive().length;if(!n)return `${state.month}ヶ月目に全滅。`;if(state.defeated)return `${g.success}${n===4?' 全員で生還。':` 生存${n}人。`}`;return state.attempted?`${g.failed}。${n}人が生還。`:`${g.name}の目標に届かず、${n}人で旅を終えた。`}
 function modeList(){let g=goalKey();return g==='royal'?FORMATION_MODES:[{key:'special',name:g==='tactic'?'策略特化':'交渉・融和特化',icon:GOALS[g].icon,desc:'ルート固有の重要な試練への適性を優先。'},{key:'survival',name:'安定・生存重視',icon:'🛡',desc:'回復・防御とルート適性の両立。'},{key:'events',name:'幅広いイベント重視',icon:'🧭',desc:'一般イベントと目標への適性を両立。'}]}
 
-function start(){clearTimeout(timer);state={...state,screen:'adventure',party:state.selected.map(id=>structuredClone(state.pool[id])),initialParty:state.selected.map(id=>structuredClone(state.pool[id])),month:0,goalPoints:0,renown:0,gold:150,morale:65,bosses:0,defeated:false,attempted:false,logs:[],seen:new Set(),success:0,fail:0,bossAttempts:[],paused:true,speed:180,ended:false};step();window.scrollTo(0,0)}
+function start(){clearTimeout(timer);liveScoreFx=null;state={...state,screen:'adventure',party:state.selected.map(id=>structuredClone(state.pool[id])),initialParty:state.selected.map(id=>structuredClone(state.pool[id])),month:0,goalPoints:0,renown:0,gold:150,morale:65,bosses:0,defeated:false,attempted:false,logs:[],seen:new Set(),success:0,fail:0,bossAttempts:[],paused:true,speed:180,ended:false};step();window.scrollTo(0,0)}
 function alive(){return state.party.filter(c=>!c.dead)}
 function changeHP(c,amount){if(c.dead)return;c.hp=clamp(Math.round(c.hp+amount),0,c.maxHp)}
 function casualties(risk,logs){let dead=[];for(let c of alive().filter(c=>c.hp<=0)){if(c.uniques.includes('不死鳥の加護')&&!c.revived){c.revived=true;c.hp=Math.round(c.maxHp*.65);logs.push(`${c.name}は不死鳥の加護で復活！`)}else if(Math.random()<risk||alive().every(x=>x.hp<=0)){c.dead=true;c.hp=0;dead.push(c.name)}else{c.hp=Math.round(c.maxHp*.13);logs.push(`${c.name}は瀕死で生還した。`)}}if(dead.length)logs.push(`死亡：${dead.join('、')}`)}
@@ -443,7 +457,47 @@ function skip(){clearTimeout(timer);state.skipping=true;state.paused=false;rende
 function bossStatus(){if(goalKey()!=='royal'){let g=goal();return `<div class="goalprogress tiny">${g.icon} ${g.name} ／ ${g.point} <b class="gold">${state.goalPoints}</b></div><div class="bossgrid">${g.stages.map((b,i)=>{let done=i<state.bosses||i===4&&state.defeated,ready=!done&&(i===4?state.bosses===4:i===state.bosses&&goalReady(i));return `<div class="boss ${done?'done':ready?'ready':''}"><b>${b[0]}</b><div>${done?g.done:i===4?(state.attempted?'失敗':ready?'24ヶ月目':'未解放'):ready?'実行可能':`${g.point}${GOAL_GATE[i]} / 名声${GOAL_RENOWN[i]}`}</div></div>`}).join('')}</div>`}return `<div class="bossgrid">${BOSSES.map((b,i)=>{let done=i<state.bosses||i===4&&state.defeated,ready=!done&&(i===4?state.bosses===4:i===state.bosses&&state.renown>=b.renown&&combatPower(state.party)>=b.power*.58);return `<div class="boss ${done?'done':ready?'ready':''}"><div style="font-size:17px">${done?'✓':i===4?'👑':ready?'⚔️':'🔒'}</div><b>${i===4?'魔王':'四天王 '+(i+1)}</b><div>${done?'討伐済':i===4?(state.attempted?'敗北':ready?'24ヶ月目':'未解放'):ready?'挑戦可能':`名声${b.renown}`}</div></div>`}).join('')}</div>`}
 function miniParty(){return `<div class="partymini">${state.party.map((c,i)=>`<div class="mini ${c.dead?'dead':''}" data-detail="${c.id}" role="button" style="cursor:pointer;--i:${i}">${spriteTag(c,'mini monthhop')}<span class="tiny" style="color:${RAR[c.rarity][1]}">${RAR[c.rarity][0]} ${c.job}</span><b>${c.name} Lv.${c.level}</b><div class="roleline">${c.p}</div><div class="hpbar"><i style="width:${c.hp/c.maxHp*100}%"></i></div><span class="tiny ${c.dead?'bad':'muted'}">${c.dead?'死亡':`HP ${c.hp}/${c.maxHp}`}</span></div>`).join('')}</div>`}
 function logHTML(rec){return `<div class="month"><div class="monthhead"><b class="gold">第 ${rec.month} ヶ月</b></div><div class="log">${rec.events.map(e=>`<div class="event ${e.ok?'good':'bad'} ${e.boss?'bosslog':''}" data-land="${sceneForEvent(e)}"><div class="row between"><b>${e.boss?'⚔️ ':''}${e.name}</b><span class="tiny ${e.ok?'good':'bad'}">${e.ok?'成功':'失敗'}</span></div><div class="desc">${e.desc}</div><div class="${e.ok?'good':'bad'}"><b>${e.result}</b></div>${e.actor?`<div class="tiny muted">${e.actor}</div>`:''}<div class="delta">${e.delta}</div>${e.changes?.length?`<div class="delta">${e.changes.join(' ／ ')}</div>`:''}${e.extra.length?`<div class="bad tiny">${e.extra.join(' ／ ')}</div>`:''}</div>`).join('')}</div><div class="tiny muted" style="margin-top:7px">${rec.note}</div></div>`}
-function renderAdventure(){let latest=state.logs.at(-1);setWorldScene(sceneForEvent(latest?.events.at(-1)));app.innerHTML=`<section class="panel adventurehead"><div class="row between" style="flex-wrap:nowrap"><div><div class="monthtitle">${state.month} <span class="muted" style="font-size:14px">/ 24ヶ月</span></div><div class="tiny muted">${state.ended?(!alive().length?'全滅した……':'旅の記録が完成'):state.skipping?'高速で冒険中…':'月ごとの冒険記録'}</div></div><div style="text-align:right;font-size:11px"><b class="gold">戦力 ${combatPower(state.party)}</b><div class="tiny">${goal().name} ／ 目標相性 ${affinityText(state.party)}</div><div>名声 ${state.renown} / ${state.gold}G / 士気 ${state.morale}</div></div></div><div class="progress"><i style="width:${state.month/24*100}%"></i></div>${bossStatus()}</section><section class="panel partysection ${state.skipping?'fast-hop':''}">${miniParty()}</section><section class="panel eventpanel"><div class="compacthead"><h2>第${state.month}ヶ月の記録</h2><button class="ghost" id="history">過去の記録</button></div><div class="eventlist" style="--events:${latest?.events.length||1}">${latest?latest.events.map((e,i)=>`<button class="event eventbrief ${e.ok?'good':'bad'} ${e.boss?'bosslog':''}" data-event="${i}" data-land="${sceneForEvent(e)}"><div class="row between"><b>${e.boss?'⚔ ':''}${e.name}</b><span class="tiny ${e.ok?'good':'bad'}">${e.ok?'成功':'失敗'} ›</span></div><div class="outcome">${e.result}</div><div class="delta">${[e.actor,e.delta,...(e.changes||[]),...(e.extra||[])].filter(Boolean).join(' ／ ')}</div></button>`).join(''):'<p class="muted">王都を旅立った。</p>'}</div>${latest?.note?`<button class="ghost small statusnote" id="monthNote" style="text-align:left;padding:4px 6px">${latest.note} ›</button>`:''}</section>`;dock.innerHTML=`<div class="dock"><div class="dockinner monthnav">${state.ended?'<button class="primary" id="next">最終結果を見る →</button>':state.skipping?'<button class="primary" id="stopSkip">Ⅱ 高速進行を停止</button>':'<button class="primary" id="next">次の月へ →</button><button class="ghost" id="skip">⏩ スキップ</button>'}</div></div>`;if($('next'))$('next').onclick=()=>state.ended?finish():step();if($('skip'))$('skip').onclick=skip;if($('stopSkip'))$('stopSkip').onclick=()=>{clearTimeout(timer);state.skipping=false;state.paused=true;renderAdventure()};$('history').onclick=()=>openHistory(state.logs.length-1);if($('monthNote'))$('monthNote').onclick=()=>openInfo('月末の記録',`<p>${latest.note}</p>`);document.querySelectorAll('[data-event]').forEach(el=>el.onclick=()=>{let e=latest.events[+el.dataset.event];openInfo(`第${latest.month}ヶ月：${e.name}`,logHTML({...latest,events:[e],note:''}))});bindCards()}
+// Display only: exact deltas come from the unchanged final-score formula.
+let liveScoreFx=null,scoreFxSerial=0;
+const scoreReduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scoreFmt(n){return Math.round(n).toLocaleString('ja-JP')}
+function scorePopup(layer,value,fast=false,final=false,delay=0){
+ if(!layer||!value||scoreReduced())return;
+ const a=Math.abs(value),tier=a>=3000?3:a>=1000?2:a>=300?1:0;
+ const id=scoreFxSerial++,sign=id%2?1:-1,slot=Math.floor(id/2)%4;
+ const x=sign*(final?Math.min(105,layer.clientWidth*.28):Math.min(53,layer.clientWidth*.43)),y=[-7,9,-15,17][slot];
+ const el=document.createElement('span');el.className=`score-float tier${tier}${value<0?' loss':''}`;el.textContent=(value>0?'+':'−')+scoreFmt(a);el.setAttribute('aria-hidden','true');layer.append(el);
+ const duration=fast?460:850,dx=x+sign*(tier*5+8),rise=fast?29:37;
+ const anim=el.animate([{transform:`translate(-50%,-50%) translate(${x*.43}px,${y+12}px) scale(.55)`,opacity:0},{transform:`translate(-50%,-50%) translate(${x}px,${y}px) scale(${tier>=2?1.15:1})`,opacity:1,offset:.20},{transform:`translate(-50%,-50%) translate(${dx}px,${y-rise*.55}px) scale(1)`,opacity:1,offset:.58},{transform:`translate(-50%,-50%) translate(${dx}px,${y-rise}px) scale(.86)`,opacity:0}],{duration,delay,easing:'ease-out',fill:'both'});anim.onfinish=()=>el.remove();
+ if(value>0&&tier>=2){for(let i=0;i<(tier===3?7:4);i++){const sp=document.createElement('i');sp.className='score-spark';layer.append(sp);const angle=(id*1.7+i*6.283/(tier===3?7:4)),r=18+tier*8;const sa=sp.animate([{transform:`translate(${x}px,${y}px) scale(.7)`,opacity:1},{transform:`translate(${x+Math.cos(angle)*r}px,${y+Math.sin(angle)*r}px) scale(.1)`,opacity:0}],{duration:fast?260:490,delay:delay+60,fill:'both',easing:'ease-out'});sa.onfinish=()=>sp.remove()}}
+ while(layer.querySelectorAll('.score-float').length>20)layer.querySelector('.score-float').remove();
+}
+function setRollingDigits(el,n){
+ const text=scoreFmt(n);if(el.childElementCount!==text.length||Array.from(el.children).some((c,i)=>(text[i]===',')!==c.classList.contains('score-comma'))){el.replaceChildren(...Array.from(text,(ch,i)=>{const d=document.createElement('span');d.className=ch===','?'score-comma':'score-digit';d.style.setProperty('--digit-i',i);d.textContent=ch;return d}))}else Array.from(el.children).forEach((d,i)=>{if(d.textContent!==text[i])d.textContent=text[i]});
+}
+function scoreRoll(el,from,to,duration,fast=false,impact=false){
+ if(!el)return;const token=(el._rollToken||0)+1;el._rollToken=token;el.classList.remove('score-impact','turbo','rolling');
+ if(scoreReduced()||from===to){el.textContent=scoreFmt(to);return}
+ el.classList.add('rolling');if(fast)el.classList.add('turbo');const start=performance.now();setRollingDigits(el,from);
+ function tick(t){if(el._rollToken!==token||!el.isConnected)return;const f=Math.max(0,Math.min(1,(t-start)/duration));setRollingDigits(el,from+(to-from)*(fast?f:1-Math.pow(1-f,2)));if(f<1)requestAnimationFrame(tick);else{el.textContent=scoreFmt(to);el.classList.remove('rolling','turbo');if(impact){el.classList.add('score-impact');el.closest('.scorebox')?.classList.add('score-settled')}}}requestAnimationFrame(tick);
+}
+function updateLiveScore(hud){
+ const result=calculateScore(),previous=liveScoreFx,month=state.month,fast=state.skipping,el=hud.querySelector('.score-reel'),layer=hud.querySelector('.scorefx'),change=hud.querySelector('.scorechange');
+ if(previous&&previous.month===month&&previous.total===result.total){return}
+ const prior=previous?.parts||[],byName=new Map(prior),deltas=result.parts.map(([k,v])=>v-(byName.get(k)||0)).filter(Boolean),base=previous?.total||0,delta=result.total-base;
+ liveScoreFx={month,total:result.total,parts:result.parts};change.textContent=delta?(delta>0?'+':'−')+scoreFmt(Math.abs(delta))+' pts':'';change.classList.toggle('loss',delta<0);
+ if(state.ended&&!alive().length){el._rollToken=(el._rollToken||0)+1;el.classList.remove('rolling','turbo','score-impact');el.textContent=scoreFmt(result.total);layer.replaceChildren();return}
+ const shown=Number(el.textContent.replace(/[^0-9]/g,''))||0;scoreRoll(el,shown,result.total,fast?155:580,fast,state.ended||Math.abs(delta)>=3000);
+ deltas.sort((a,b)=>Math.abs(b)-Math.abs(a)).forEach((v,i)=>scorePopup(layer,v,fast,false,i*(fast?13:58)));
+}
+function animateFinalScore(parts,total,fast){
+ const el=$('score'),layer=$('finalScoreFx');if(!el||!layer)return;
+ if(!alive().length){el.textContent=scoreFmt(total);if(!scoreReduced())el.classList.add('wipe-score-reveal');return}
+ if(scoreReduced()){el.textContent=scoreFmt(total);return}
+ const positive=parts.map(x=>x[1]).filter(v=>v!==0),duration=fast?1050:1650;positive.forEach((v,i)=>scorePopup(layer,v,fast,true,Math.round(i*(duration-270)/Math.max(1,positive.length-1))));scoreRoll(el,0,total,duration,fast,true);
+}
+
+function renderAdventure(){const existingHud=$('liveScoreHud');let latest=state.logs.at(-1);setWorldScene(sceneForEvent(latest?.events.at(-1)));app.innerHTML=`<section class="panel adventurehead"><div class="row between" style="flex-wrap:nowrap"><div><div class="monthtitle">${state.month} <span class="muted" style="font-size:14px">/ 24ヶ月</span></div><div class="tiny muted">${state.ended?(!alive().length?'全滅した……':'旅の記録が完成'):state.skipping?'高速で冒険中…':'月ごとの冒険記録'}</div></div><div id="liveScoreHud" class="scorehud"><div class="scorelabel">暫定 SCORE</div><div class="score score-reel">0</div><div class="scorechange"></div><div class="scorefx" aria-hidden="true"></div></div><div style="text-align:right;font-size:11px"><b class="gold">戦力 ${combatPower(state.party)}</b><div class="tiny">${goal().name} ／ 目標相性 ${affinityText(state.party)}</div><div>名声 ${state.renown} / ${state.gold}G / 士気 ${state.morale}</div></div></div><div class="progress"><i style="width:${state.month/24*100}%"></i></div>${bossStatus()}</section><section class="panel partysection ${state.skipping?'fast-hop':''}">${miniParty()}</section><section class="panel eventpanel"><div class="compacthead"><h2>第${state.month}ヶ月の記録</h2><button class="ghost" id="history">過去の記録</button></div><div class="eventlist" style="--events:${latest?.events.length||1}">${latest?latest.events.map((e,i)=>`<button class="event eventbrief ${e.ok?'good':'bad'} ${e.boss?'bosslog':''}" data-event="${i}" data-land="${sceneForEvent(e)}"><div class="row between"><b>${e.boss?'⚔ ':''}${e.name}</b><span class="tiny ${e.ok?'good':'bad'}">${e.ok?'成功':'失敗'} ›</span></div><div class="outcome">${e.result}</div><div class="delta">${[e.actor,e.delta,...(e.changes||[]),...(e.extra||[])].filter(Boolean).join(' ／ ')}</div></button>`).join(''):'<p class="muted">王都を旅立った。</p>'}</div>${latest?.note?`<button class="ghost small statusnote" id="monthNote" style="text-align:left;padding:4px 6px">${latest.note} ›</button>`:''}</section>`;if(existingHud)$('liveScoreHud').replaceWith(existingHud);updateLiveScore($('liveScoreHud'));dock.innerHTML=`<div class="dock"><div class="dockinner monthnav">${state.ended?'<button class="primary" id="next">最終結果を見る →</button>':state.skipping?'<button class="primary" id="stopSkip">Ⅱ 高速進行を停止</button>':'<button class="primary" id="next">次の月へ →</button><button class="ghost" id="skip">⏩ スキップ</button>'}</div></div>`;if($('next'))$('next').onclick=()=>state.ended?finish():step();if($('skip'))$('skip').onclick=skip;if($('stopSkip'))$('stopSkip').onclick=()=>{clearTimeout(timer);state.skipping=false;state.paused=true;renderAdventure()};$('history').onclick=()=>openHistory(state.logs.length-1);if($('monthNote'))$('monthNote').onclick=()=>openInfo('月末の記録',`<p>${latest.note}</p>`);document.querySelectorAll('[data-event]').forEach(el=>el.onclick=()=>{let e=latest.events[+el.dataset.event];openInfo(`第${latest.month}ヶ月：${e.name}`,logHTML({...latest,events:[e],note:''}))});bindCards()}
 function calculateScore(){
  const normal=state.logs.flatMap(r=>r.events).filter(e=>!e.boss),wins=normal.filter(e=>e.ok),survivors=alive();
  let streak=0,chain=0;for(const e of normal){if(e.ok){streak++;chain+=250*Math.min(5,streak-1)}else streak=0}
@@ -457,6 +511,121 @@ function calculateScore(){
  if(route==='royal')scaled.push(['危険を越えた武勲',wins.filter(e=>e.scoreHazard).length*130]);
  if(route==='peace')scaled.push(['共存への積み重ね',wins.length*45+survivors.length*300]);
  return{parts:scaled,total:sum(scaled.map(x=>x[1]))}}
+
+// Conditional epithets: each eligible theme has its own short narrative and three titles.
+// A stable hash chooses among similarly distinctive themes, never unrelated achievements.
+function chooseJourneyEpithet(ctx){
+ const {party,normal,wins,losses,survivors,front,heal,magic,explore,support,attack,roles,ratio,failedBoss,longest,lowStar,jobs,cats,mvp,sy}=ctx;
+ const route=goalKey(),month=state.month,done=state.defeated,attempt=state.attempted;
+ const pool=[];
+ const add=(ok,priority,titles,story)=>{if(ok)pool.push({priority,titles,story})};
+ const jobCount=(...js)=>party.filter(c=>js.includes(c.job)).length;
+ const pCount=(...ps)=>party.filter(c=>ps.includes(c.p)).length;
+ const unique=party.filter(c=>c.uniques.length).length;
+ const dead=4-survivors;
+ let losing=0,maxLosing=0;for(const e of normal){losing=e.ok?0:losing+1;maxLosing=Math.max(maxLosing,losing)}
+ const early=normal.slice(0,Math.floor(normal.length/2)),late=normal.slice(Math.floor(normal.length/2));
+ const rate=a=>a.length?a.filter(e=>e.ok).length/a.length:0;
+ const comeback=normal.length>=20&&rate(late)-rate(early)>=.25;
+ const collapse=normal.length>=20&&rate(early)-rate(late)>=.25;
+ const danger=wins.filter(e=>e.scoreHazard).length,lucky=wins.filter(e=>e.scoreLucky).length;
+ const revived=state.party.some(c=>c.revived);
+ const firstPass=state.bosses===4&&failedBoss===0;
+ if(!survivors){
+  add(month<=3,100,['伝説になる前に','旅立ちが最終章','序章で閉じた英雄譚'],'旅は始まったばかりだったが、全員が帰らぬ人となった。');
+  add(month>3&&month<=8,90,['短すぎた冒険譚','遠すぎた王都の外','消えた四つの灯火'],'まだ先の長い旅で、四人の足跡が途絶えた。');
+  add(attempt,110,['世界まであと一歩','最後の舞台に眠る者','届かなかった終着点'],'最終挑戦まで進んだが、誰一人帰還できなかった。');
+  add(month>=21&&ratio>=.75,100,['栄光の寸前、散る','輝きすぎた流星','あと一頁の物語'],'数々の試練を越え、旅の終盤で全員が力尽きた。');
+  add(failedBoss>=3,93,['越えられなかった壁','不屈ゆえの終幕','敗北を重ねた果て'],'重要な試練に何度も挑んだが、全員が命を落とした。');
+  add(collapse,94,['失速した英雄候補','折れた追い風','黄昏に消えた栄光'],'前半の勢いを失い、後半の苦戦の末に全滅した。');
+  add(longest>=10,92,['連勝の果ての静寂','勝利が途切れた日','栄光と墓標'],'長い連勝を刻んだ一行も、最後には帰れなかった。');
+  add(maxLosing>=4,90,['逆風に消えた四人','終わらない受難','敗北の連鎖'],'失敗が続く苦しい旅の末、四人とも力尽きた。');
+  add(heal===0,90,['傷を癒せぬ旅団','命知らずの終幕','薬箱なき遠征'],'回復手段を持たずに出発した一行は、帰還できなかった。');
+  add(month>=12&&state.bosses>=3,93,['道半ばの偉業','残された三つの勲章','遠征隊の墓碑'],'重要な試練を三つ以上越えたが、全員が旅の途中で散った。');
+  add(true,70,['帰らぬ四つの足跡','名もなき墓標','途絶えた旅路'],'傷を重ね、旅の途中で全員が命を落とした。');
+ }else if(done){
+  add(survivors===1,115,['最後の一人の伝説','一人で綴った最終章','四人分の帰還'],'仲間の死を背負い、ただ一人で使命を果たした。');
+  add(survivors===2,111,['半分の生還、全ての栄光','二つの灯火','残された二人の約束'],'二人を失いながら、残った二人が使命を果たした。');
+  add(survivors===3,109,['代償ある勝利','空席のある凱旋','四人目への勝利報告'],'仲間一人を失い、三人で使命を果たした。');
+  add(survivors===4&&normal.length>=35&&ratio===1,110,['奇跡を日常にした四人','失敗を知らぬ英雄譚','完璧なる旅路'],'通常の試練を一度も落とさず、全員で使命を果たした。');
+  add(survivors===4&&normal.length>=35&&ratio>=.95,100,['神話級の快進撃','勝利に愛された四人','奇跡の行進'],'ほとんどの試練を成功させ、全員で使命を果たした。');
+  add(lowStar>=3&&survivors===4,103,['無名からの大逆転','星の少ない英雄たち','レア度を超えた奇跡'],'N・Rの仲間を中心に、全員で偉業を成し遂げた。');
+  add(heal===0&&survivors===4,103,['命知らずの四人','回復薬なき凱旋','傷を恐れぬ英雄'],'回復可能な仲間なしで旅立ち、全員で使命を果たした。');
+  add(ratio<.70,101,['泥だらけの英雄','勝ち方を知らない勝者','失敗だらけの大団円'],'道中では何度もつまずいたが、最後に使命を果たした。');
+  add(front===0&&route==='royal',103,['盾なき魔王討伐隊','前衛不在の英雄譚','常識外れの討伐隊'],'前衛職なしの異色の編成で、魔王を打ち倒した。');
+  add(failedBoss>=3,101,['七転びの勇者','執念の大団円','最後に笑う挑戦者'],'幾度も重要な試練に阻まれながら、最後には成功した。');
+  add(comeback,102,['遅咲きの英雄たち','逆転の第二章','後半からの伝説'],'前半の苦戦を乗り越え、後半で成功率を大きく伸ばした。');
+  add(firstPass&&route==='royal',93,['五つの勝利、一本の道','魔王軍の天敵','四天王を越える者'],'四天王も魔王も初挑戦で打ち倒した。');
+  add(firstPass&&route==='tactic',93,['一手も無駄にしない者','五手先の勝利','完全なる封印計画'],'四つの攻略作戦も最終封印も初挑戦で成功した。');
+  add(firstPass&&route==='peace',93,['五つの約束','争いを終わらせる言葉','会談の申し子'],'四つの協定から最終会談まで初挑戦で合意した。');
+  add(route==='royal',80,['王道を貫く英雄','魔王の時代を終えた者','凱旋の鐘を鳴らす者'],'四天王を退け、魔王を打ち倒した。');
+  add(route==='tactic',80,['知略で時代を変えた者','封印の設計者','知恵が王冠を越えた日'],'知恵と策略で魔王の力を封じた。');
+  add(route==='peace',80,['境界を消した四人','和平の立役者','二つの世界の架け橋'],'人間と魔族の未来を結び、和平を実現した。');
+ }else{
+  add(attempt&&ratio>=.85,102,['勝利以外は手に入れた','最高の道中、最後の敗北','勲章だけが増えた旅'],'多くの功績を残しながら、最終挑戦だけは成功しなかった。');
+  add(attempt&&route==='royal',91,['あと一歩の英雄','魔王に届いた剣','玉座の前の敗者'],'四天王を倒して魔王に挑んだが、討伐には届かなかった。');
+  add(attempt&&route==='tactic',91,['封印まであと一手','未完の大術式','知略の最終問題'],'攻略作戦を完遂したが、最後の封印に失敗した。');
+  add(attempt&&route==='peace',91,['署名なき条約','握手まであと一歩','最後の交渉人'],'四つの協定を結んだが、和平条約は成立しなかった。');
+  add(!attempt&&ratio>=.88&&month===24,100,['世界は救わず、旅は大成功','脇役のはずが大活躍','旅こそが本編'],'最終挑戦には届かなかったが、道中で数多くの功績を残した。');
+  add(survivors===1,105,['ただ一人の帰還者','三つの記憶を連れて','一人分の足音'],'仲間を三人失い、ただ一人で帰還した。');
+  add(survivors===2,94,['二人だけの帰り道','半分になった旅団','残された二つの影'],'四人で出発し、二人だけが生還した。');
+  add(survivors===3,87,['一つ空いた席','三人の帰還報告','忘れられない仲間'],'使命には届かず、一人の仲間を失った。');
+  add(failedBoss>=4,96,['何度でも立ち向かう者','壁に挑み続けた旅団','懲りない挑戦者'],'重要な試練に何度も挑んだが、目標には届かなかった。');
+  add(!attempt&&state.bosses===0,91,['開かなかった第一の扉','足踏みする遠征隊','第一関門の住人'],'最初の重要な試練を突破できないまま旅を終えた。');
+  add(!attempt&&state.bosses===3,89,['最後の関門の前で','三つの勲章、空白の四つ目','未完の四重奏'],'三つの重要な試練を達成したが、最後の関門を越えられなかった。');
+  add(comeback,90,['後半戦の逆襲','遅れてきた快進撃','転んでからが本番'],'目標には届かなかったが、前半の苦戦から立ち直った。');
+  add(collapse,89,['序盤だけは伝説級','失われた追い風','尻すぼみの英雄候補'],'前半の成功を後半まで維持できず、使命には届かなかった。');
+  add(ratio<.5&&month===24,89,['しぶとさだけは一級品','負けても旅は終わらない','生還こそ勲章'],'失敗が成功を上回る苦しい旅を、最後の月まで続けた。');
+ }
+ if(survivors){
+  // Composition and achievement themes may describe both success and failure.
+  const base=done?98:88;
+  add(jobs.size===1,base+8,['同業者ギルドの遠征','四人四色、職業は一色','職人組合の大冒険'],'同じ職業の四人が力を合わせ、旅を続けた。');
+  add(jobs.size===2,base+2,['偏りこそ個性','二職の専門家集団','得意分野で押し通す者'],'二種類の職業で編成された一行だった。');
+  add(jobCount('鍛冶師','錬金術師')>=2,base,['移動式大工房','道具箱の勇者たち','職人魂の遠征'],'鍛冶と錬金の専門家を複数迎えた異色の旅団。');
+  add(jobCount('軍師','賢者')>=2,base,['参謀室ごと旅に出た','策は机上にあらず','知略の評議会'],'軍師・賢者を複数擁し、知略に個性のある一行だった。');
+  add(jobCount('商人','吟遊詩人')>=2,base,['旅する談話室','口八丁の旅団','歌と商談の遠征隊'],'商人や吟遊詩人を複数迎え、言葉を武器に旅をした。');
+  add(jobCount('盗賊','斥候')>=2,base,['影を渡る旅団','地図の裏側を知る者','抜け道の専門家'],'盗賊・斥候を複数擁する探索向きの編成だった。');
+  add(jobCount('魔物使い','ドルイド')>=2,base,['森の使節団','獣と大地の一行','人より自然に近い者'],'自然に通じる仲間を複数迎えた一行だった。');
+  add(heal>=3&&attack<=1,base+1,['歩く救護所','回復こそ正義','旅する診療班'],'回復手段に大きく偏った異色の編成だった。');
+  add(front>=3,base,['筋肉で道を拓く者','三枚以上の盾','前線ごと歩く旅団'],'前衛職を三人以上擁する重厚な編成だった。');
+  add(magic>=2,base,['歩く魔導書','魔力の四重奏','詠唱が響く旅路'],'魔法職を複数擁し、魔力に個性のある旅団だった。');
+  add(explore>=2,base,['地図を塗り替える者','冒険の先導者','寄り道の達人'],'探索職が複数いる、道を探すことに長けた編成だった。');
+  add(support>=2,base,['主役を支える主役','縁の下の遠征隊','裏方こそ花形'],'支援職を複数迎えた、裏方が光る編成だった。');
+  add(roles.size===4,base-3,['四者四様の旅','四つの武器、ひとつの道','専門家の寄り合い'],'四人が異なる役割を持つ多彩な編成だった。');
+  add(pCount('慎重','冷静','几帳面')>=3,base+1,['石橋を叩く旅団','計画書が先に旅立つ','用意周到な一行'],'慎重さや冷静さを備えた仲間が大半を占めた。');
+  add(pCount('温厚','献身的','誠実')>=3,base+1,['優しさを携える者','義理と人情の旅団','心を置き去りにしない四人'],'温厚・献身的・誠実な仲間が大半を占めた。');
+  add(pCount('短気','頑固','野心家','利己的')>=3,base+1,['意見が多すぎる四人','個性の衝突事故','我が道を行く者たち'],'強い自己主張を持つ性格の仲間が大半を占めた。');
+  add(pCount('楽天的','自由奔放','好奇心旺盛')>=3,base+1,['予定は未定の旅団','好奇心が羅針盤','自由すぎる遠征隊'],'楽天的・自由奔放・好奇心旺盛な仲間が大半を占めた。');
+  add(unique>=2,base+2,['規格外の寄り合い','才能の見本市','異能を携えた者たち'],'ユニークスキルを持つ仲間が二人以上いた。');
+  add(revived,base+5,['死神の見落とし','不死鳥と歩いた旅','命の二周目'],'旅の途中で不死鳥の加護による復活を経験した。');
+  add(lucky>=5,base+1,['幸運の常連客','運命に好かれた旅団','棚から勲章'],'幸運な成果を五回以上引き当てた。');
+  add(longest>=18,base+4,['止まらない快進撃','連勝街道の旅人','勢いは誰にも止められない'],'通常の試練で長い連続成功を記録した。');
+  add(danger>=15,base+1,['修羅場の常連','危険と踊る者','武勇の積み重ね'],'危険な試練を十五件以上成功させた。');
+  add(mvp&&mvp.contrib>=12&&mvp.contrib>=wins.length*.45,base+3,['主役は一人、仲間は三人','一人分ではない功績','一行のエース'],'一人の仲間が通常イベントの成功で突出した活躍を見せた。');
+  const specialty={
+   '戦闘':[['戦場の切り札','武勲を拾う者','剣が語る旅'],'戦いを得意とし、敵との戦闘で何度も功績を残した。'],
+   '防衛':[['人々の盾','背中を預ける者','動く城壁'],'防衛や救助で何度も力を発揮した。'],
+   '魔法戦':[['魔法の切り札','魔力の演奏会','術式で拓く道'],'魔法を使う戦いで何度も成功した。'],
+   '罠・遺跡':[['迷宮の解答者','罠師泣かせ','古代の謎をほどく者'],'罠や遺跡の攻略で何度も成果を上げた。'],
+   '探索':[['未知を拓く者たち','道なき道の案内人','地図の余白を埋める者'],'探索で何度も成果を上げた。'],
+   '交渉':[['言葉の勇者','剣より雄弁な者','交渉卓の達人'],'交渉で何度も成功を収めた。'],
+   '医療':[['命をつなぐ手','旅する医療団','傷を希望に変える者'],'医療の試練で何度も人を助ける力を発揮した。'],
+   '自然':[['森と大地の友','風と歩く一行','自然の声を聞く者'],'自然に関する試練を何度も乗り越えた。'],
+   '技術':[['旅する工房','工具箱の英雄','直して拓く道'],'修理や製作で何度も成果を残した。'],
+   '知識':[['歩く図書館','知恵袋の旅団','謎解きの専門家'],'知識を活かす試練で何度も成功した。'],
+   '信仰':[['祈りの守護者','聖なる旅路','闇を祓う者'],'信仰や退魔に関する試練で何度も力を示した。'],
+   '仲間・指揮':[['絆の指揮官','連携の達人','四人でひとつの力'],'仲間との協力や指揮に関わる試練で何度も成功した。']};
+  for(const x of cats){const item=specialty[x.cat];if(item)add(x.w.length>=3&&x.w.length>=x.l.length*2,base-2+Math.min(5,x.w.length-3),item[0],item[1]);}
+  add(true,50,['旅路の記録者','それぞれの足跡','名を刻む旅人'],'得意と不得意を抱えながら、自分たちの旅を終えた。');
+ }
+ const max=Math.max(...pool.map(x=>x.priority)),eligible=pool.filter(x=>x.priority>=max-5);
+ // Hash recorded journey only: no Math.random(), so scoring/game RNG is untouched.
+ const signature=JSON.stringify([route,party.map(c=>[c.name,c.job,c.p,c.rarity,c.stats]),normal.map(e=>[e.name,e.ok]),state.bossAttempts,state.month]);
+ let h=2166136261;for(let i=0;i<signature.length;i++)h=Math.imul(h^signature.charCodeAt(i),16777619)>>>0;
+ const chosen=eligible[h%eligible.length],epithet=chosen.titles[Math.floor(h/eligible.length)%chosen.titles.length];
+ return {epithet,story:chosen.story};
+}
 
 function adventureReview(){
  const party=state.initialParty||state.selected.map(id=>state.pool[id]),sy=synergy(party),events=state.logs.flatMap(r=>r.events.map(e=>({...e,month:r.month}))),normal=events.filter(e=>!e.boss),wins=normal.filter(e=>e.ok),losses=normal.filter(e=>!e.ok),survivors=alive().length;
@@ -474,29 +643,7 @@ function adventureReview(){
  const lowStar=party.filter(c=>c.rarity<=1).length, jobs=new Set(party.map(c=>c.job));
  const groups={ '戦闘':['戦場の切り札','敵陣を切り開く戦いぶりが持ち味。'], '防衛':['人々の盾','危機にある人々を守ることに力を発揮した。'], '魔法戦':['魔法の切り札','魔法の力を武器に難局を切り開いた。'], '罠・遺跡':['迷宮の解答者','仕掛けを見破る知恵が旅を支えた。'], '探索':['未知を拓く者たち','危険を察知し、未知の道を切り開いた。'], '交渉':['言葉の勇者','剣よりも言葉が頼りになる一行だった。'], '医療':['命をつなぐ手','傷ついた者を救う力が旅の柱となった。'], '自然':['森と大地の友','自然を味方につけることに長けていた。'], '技術':['旅する工房','道具と技術で道を切り開いた。'], '知識':['歩く図書館','知識と観察眼が旅の鍵となった。'], '信仰':['祈りの守護者','祈りと浄化の力が旅を支えた。'], '仲間・指揮':['絆の指揮官','仲間をまとめる力が旅の原動力になった。']};
  const forte=best&&best.w.length>=2?groups[best.cat]:null;
- let epithet,story;
- if(!survivors){
-  if(state.month<=6){epithet='伝説になる前に';story='志半ば、旅はあまりにも早く幕を閉じた。'}
-  else if(state.month>=21&&ratio>=.75){epithet='栄光の寸前、散る';story='数々の試練を越えながら、最後の一歩で力尽きた。'}
-  else if(failedBoss>=3){epithet='越えられなかった壁';story='何度も強敵に挑んだが、ついに全員が力尽きた。'}
-  else {epithet='帰らぬ四つの足跡';story='傷を重ね、旅の途中で全員が命を落とした。'}
- }else if(state.defeated){
-  if(survivors===1){epithet='最後の一人の伝説';story='仲間の死を背負い、ただ一人で使命を果たした。'}
-  else if(survivors<4){epithet='代償ある勝利';story='仲間を失いながらも、残された者たちが使命を果たした。'}
-  else if(normal.length>=35&&ratio>=.95){epithet='奇跡を日常にした四人';story='ほとんどの試練を成功させ、全員で使命を果たした。'}
-  else if(lowStar>=3){epithet='無名からの大逆転';story='低レアの仲間を中心に、全員で偉業を成し遂げた。'}
-  else if(heal===0){epithet='命知らずの四人';story='回復役なしで危険を越え、全員で使命を果たした。'}
-  else if(ratio<.70){epithet='泥だらけの英雄';story='道中では何度もつまずいたが、最後に世界を変えた。'}
-  else if(front===0&&goalKey()==='royal'){epithet='盾なき魔王討伐隊';story='前衛職なしの異色の編成で、魔王を打ち倒した。'}
-  else if(failedBoss>=3){epithet='七転びの勇者';story='幾度も重要な試練に阻まれながら、最後には成功した。'}
-  else {epithet=goalKey()==='royal'?'王道を貫く英雄':goalKey()==='tactic'?'知略で時代を変えた者':'境界を消した四人';story=goalKey()==='royal'?'四天王を退け、魔王を打ち倒した。':goalKey()==='tactic'?'知恵と策略で魔王の力を封じた。':'争いを終わらせ、人間と魔族の未来を結んだ。'}
- }else if(state.attempted&&ratio>=.85){epithet='勝利以外は手に入れた';story='道中では圧倒的な成果を残したが、最後の試練だけは越えられなかった。'}
- else if(state.attempted){epithet='あと一歩の英雄';story='最後の試練にたどり着いたが、使命達成には届かなかった。'}
- else if(ratio>=.88&&state.month===24){epithet='世界は救わず、旅は大成功';story='最終目標には届かなかったが、道中で数多くの功績を残した。'}
- else if(survivors===1){epithet='ただ一人の帰還者';story='仲間を失い、ただ一人で旅を終えた。'}
- else if(failedBoss>=4){epithet='何度でも立ち向かう者';story='重要な試練に何度も挑んだが、最後まで突破できなかった。'}
- else if(jobs.size<=2){epithet='偏りこそ個性';story='似た職業の仲間たちで、得意分野を武器に旅を続けた。'}
- else {epithet=forte?forte[0]:type+'の旅人';story='得意と不得意を抱えながら、旅を終えた。'}
+ const {epithet,story}=chooseJourneyEpithet({party,normal,wins,losses,survivors,front,heal,magic,explore,support,attack,roles,ratio,failedBoss,longest,lowStar,jobs,cats,mvp,sy});
  let flavor=forte?forte[1]:'';
  if(mvp&&mvp.contrib>=8&&mvp.contrib>=wins.length*.35)flavor=`${mvp.job}の${mvp.name}が一行を支えた。`;
  else if(longest>=15)flavor=`${longest}連続成功という勢いを見せた。`;
@@ -565,7 +712,7 @@ function poolLayout(){return {cols:5,rows:2,count:10}}
 function compactCard(c,selectable){let [r,col]=RAR[c.rarity],sel=state.selected?.includes(c.id);return `<article class="char compactchar rare${c.rarity} ${sel&&selectable?'selected':''} ${c.dead?'dead':''}" style="--rar:${col}"><div class="row between" style="flex-wrap:nowrap"><span class="rarity">${r}${c.reinc?' 転生者':''}${c.uniques.length?' <span class="unique-mark" title="ユニークスキル所持" aria-label="ユニークスキル所持">✦</span>':''}</span><span class="tiny muted">${selectable?c.role:c.dead?'死亡':`Lv.${c.level}`}</span></div><div class="charhead">${spriteTag(c,'portrait')}<div class="chartext"><div class="name">${c.name}</div><div class="jobline">${c.job}<span class="jobgender"> ／ ${c.gender}</span></div><div class="personline">${c.p}</div></div></div><div class="power">能力 ${sum(c.stats)} ${selectable?'':` ／ HP ${c.hp}/${c.maxHp}`}</div><div class="stats">${STAT.map((n,i)=>`<div class="stat"><span>${n}</span><b>${c.stats[i]}</b></div>`).join('')}</div><div class="skillhint">${[...c.skills,...c.magic].slice(0,3).join('・')}</div><div class="uniquehint">${c.uniques.length?'✦ '+c.uniques.join(' / '):''}</div><div class="charbuttons"><button class="ghost" data-detail="${c.id}">詳細</button>${selectable?`<button class="${sel?'primary':''}" data-select="${c.id}" ${!sel&&state.selected.length>=4?'disabled':''}>${sel?'✓ 外す':'＋ 編成'}</button>`:''}</div></article>`}
 function openInfo(title,body,extra=''){modal.innerHTML=`<div class="row between detailhead"><h2 class="heading" style="margin:0">${title}</h2><button class="small" id="close">閉じる</button></div><div class="detailbody">${body}</div>${extra}`;modal.setAttribute('aria-label',title);modal.showModal();$('close').onclick=()=>modal.close()}
 function openHistory(i){if(!state.logs.length)return;i=clamp(i,0,state.logs.length-1);openInfo('冒険の記録',logHTML(state.logs[i]),`<div class="historynav detailfoot"><button id="historyPrev" ${i===0?'disabled':''}>‹ 前月</button><span>${i+1} / ${state.logs.length}</span><button id="historyNext" ${i===state.logs.length-1?'disabled':''}>次月 ›</button></div>`);$('historyPrev').onclick=()=>openHistory(i-1);$('historyNext').onclick=()=>openHistory(i+1)}
-function renderFinal(animate=false){setWorldScene(endingScene());let {parts,total}=calculateScore(),{rank,title}=state.result;app.innerHTML=`<section class="panel scorebox resultscore ${rank[2]}"><div class="eyebrow gold">03 / FINAL RESULT</div><h2>${title}</h2><div class="gold resultRank">RANK ${rank[0]} — ${rank[1]}</div><div class="score" id="score">${animate?'0':total.toLocaleString()}</div><div class="muted tiny">第${state.month}ヶ月 / 生存 ${alive().length}/4 / ${goalProgress()} / ${goal().name}</div></section><section class="panel reviewpanel"><div class="compacthead"><h2>旅の総評</h2></div><div class="reviewbody" tabindex="0" aria-label="旅の総評の全文"><div class="reviewepithet">「${esc(state.result.review.epithet)}」</div><p class="reviewtext">${esc(state.result.review.story)}</p><div class="reviewdetails">${state.result.review.details.map(d=>`<div class="reviewitem"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></div>`).join('')}</div>${state.result.review.deaths.length?`<div class="reviewnotable reviewdeaths"><h3>命を落とした仲間</h3>${state.result.review.deaths.map(d=>`<div class="reviewevent"><b class="bad">第${d.month}ヶ月　${esc(d.job)}の${esc(d.name)}</b><p>${esc(d.event)} — ${esc(d.reason)}。</p><p class="muted">${esc(d.result)}</p></div>`).join('')}</div>`:''}${state.result.review.notable.length?`<div class="reviewnotable"><h3>冒険のピックアップ（${state.result.review.notable.length}件）</h3>${state.result.review.notable.map(e=>`<div class="reviewevent"><div class="row between" style="gap:3px"><b>第${e.month}ヶ月　${esc(e.name)}</b><span class="tiny ${e.ok?'good':'bad'}">${e.ok?'成功':'失敗'}</span></div><p>${esc(e.result)}</p>${e.deaths?.length?`<p class="bad">死亡：${e.deaths.map(d=>esc(d.name)).join('・')}</p>`:''}</div>`).join('')}</div>`:''}</div></section><section class="panel resultpanel"><div class="compacthead"><h2>旅を終えた仲間たち</h2><div class="row" style="gap:4px"><button id="scoreDetails" class="ghost">内訳</button><button id="journey" class="ghost">冒険記録</button></div></div><div class="resultgrid">${state.party.map(c=>compactCard(c,false)).join('')}</div></section><section class="panel resultactions"><div class="row"><button id="copy">テキストコピー</button><button id="save">画像保存</button><button id="share">共有</button></div><div id="sharemsg" class="tiny muted statusnote"></div></section>`;dock.innerHTML='<div class="dock"><div class="dockinner"><div><b>冒険終了</b><div class="tiny muted">新しい仲間で再挑戦</div></div><button class="primary" id="again">もう一度召喚する</button></div></div>';$('again').onclick=draw;bindCards();$('copy').onclick=copyResult;$('save').onclick=saveResult;$('share').onclick=shareResult;$('scoreDetails').onclick=()=>openInfo('スコア内訳',`<div class="scoreparts">${parts.map(([k,v])=>`<div><span class="tiny muted">${k}</span><b>${v.toLocaleString()}</b></div>`).join('')}</div>${bossStatus()}`);$('journey').onclick=()=>{openInfo('冒険の軌跡',`<div class="row"><span class="chip good">成功 ${state.success}</span><span class="chip bad">失敗 ${state.fail}</span><span class="chip">名声 ${state.renown}</span><span class="chip">資金 ${state.gold}G</span></div>${state.bossAttempts.map(b=>`<div class="notice">${b.month}ヶ月目 / ${goalKey()==='royal'?BOSSES[b.idx].name:goal().stages[b.idx][1]} <b class="${b.ok?'good':'bad'}">${b.ok?(goalKey()==='royal'?'討伐':'達成'):'失敗'}</b></div>`).join('')}<button id="allHistory" style="width:100%;margin-top:8px">全${state.logs.length}ヶ月の記録を見る</button>`);$('allHistory').onclick=()=>openHistory(0)};if(animate){let el=$('score'),start=performance.now();function tick(t){if(!el.isConnected)return;let f=Math.min(1,(t-start)/1200);el.textContent=Math.round(total*(1-Math.pow(1-f,3))).toLocaleString();if(f<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}}
+function renderFinal(animate=false){setWorldScene(endingScene());let {parts,total}=calculateScore(),{rank,title}=state.result;app.innerHTML=`<section class="panel scorebox resultscore ${!alive().length?'wipe-result':rank[2]}"><div class="eyebrow gold">03 / FINAL RESULT</div><h2>${title}</h2><div class="gold resultRank">RANK ${rank[0]} — ${rank[1]}</div><div class="score-finalstage"><div class="score score-reel" id="score">${animate&&alive().length?'0':total.toLocaleString()}</div><div class="scorefx" id="finalScoreFx" aria-hidden="true"></div></div><div class="muted tiny">第${state.month}ヶ月 / 生存 ${alive().length}/4 / ${goalProgress()} / ${goal().name}</div></section><section class="panel reviewpanel"><div class="compacthead"><h2>旅の総評</h2></div><div class="reviewbody" tabindex="0" aria-label="旅の総評の全文"><div class="reviewepithet">「${esc(state.result.review.epithet)}」</div><p class="reviewtext">${esc(state.result.review.story)}</p><div class="reviewdetails">${state.result.review.details.map(d=>`<div class="reviewitem"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></div>`).join('')}</div>${state.result.review.deaths.length?`<div class="reviewnotable reviewdeaths"><h3>命を落とした仲間</h3>${state.result.review.deaths.map(d=>`<div class="reviewevent"><b class="bad">第${d.month}ヶ月　${esc(d.job)}の${esc(d.name)}</b><p>${esc(d.event)} — ${esc(d.reason)}。</p><p class="muted">${esc(d.result)}</p></div>`).join('')}</div>`:''}${state.result.review.notable.length?`<div class="reviewnotable"><h3>冒険のピックアップ（${state.result.review.notable.length}件）</h3>${state.result.review.notable.map(e=>`<div class="reviewevent"><div class="row between" style="gap:3px"><b>第${e.month}ヶ月　${esc(e.name)}</b><span class="tiny ${e.ok?'good':'bad'}">${e.ok?'成功':'失敗'}</span></div><p>${esc(e.result)}</p>${e.deaths?.length?`<p class="bad">死亡：${e.deaths.map(d=>esc(d.name)).join('・')}</p>`:''}</div>`).join('')}</div>`:''}</div></section><section class="panel resultpanel"><div class="compacthead"><h2>旅を終えた仲間たち</h2><div class="row" style="gap:4px"><button id="scoreDetails" class="ghost">内訳</button><button id="journey" class="ghost">冒険記録</button></div></div><div class="resultgrid">${state.party.map(c=>compactCard(c,false)).join('')}</div></section><section class="panel resultactions"><div class="row"><button id="copy">テキストコピー</button><button id="save">画像保存</button><button id="share">共有</button></div><div id="sharemsg" class="tiny muted statusnote"></div></section>`;dock.innerHTML='<div class="dock"><div class="dockinner"><div><b>冒険終了</b><div class="tiny muted">新しい仲間で再挑戦</div></div><button class="primary" id="again">もう一度召喚する</button></div></div>';$('again').onclick=draw;bindCards();$('copy').onclick=copyResult;$('save').onclick=saveResult;$('share').onclick=shareResult;$('scoreDetails').onclick=()=>openInfo('スコア内訳',`<div class="scoreparts">${parts.map(([k,v])=>`<div><span class="tiny muted">${k}</span><b>${v.toLocaleString()}</b></div>`).join('')}</div>${bossStatus()}`);$('journey').onclick=()=>{openInfo('冒険の軌跡',`<div class="row"><span class="chip good">成功 ${state.success}</span><span class="chip bad">失敗 ${state.fail}</span><span class="chip">名声 ${state.renown}</span><span class="chip">資金 ${state.gold}G</span></div>${state.bossAttempts.map(b=>`<div class="notice">${b.month}ヶ月目 / ${goalKey()==='royal'?BOSSES[b.idx].name:goal().stages[b.idx][1]} <b class="${b.ok?'good':'bad'}">${b.ok?(goalKey()==='royal'?'討伐':'達成'):'失敗'}</b></div>`).join('')}<button id="allHistory" style="width:100%;margin-top:8px">全${state.logs.length}ヶ月の記録を見る</button>`);$('allHistory').onclick=()=>openHistory(0)};if(animate)animateFinalScore(parts,total,!!state.skipping)}
 let layoutTimer;window.addEventListener('resize',()=>{clearTimeout(layoutTimer);layoutTimer=setTimeout(()=>{if(state.screen==='gacha'&&state.pool.length&&!modal.hasAttribute('open')){renderGacha();}},100)});
 
 
